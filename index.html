@@ -57,252 +57,7 @@ html.ajd-opening-enabled .ajd-opening{position:fixed;inset:0;z-index:2147483647;
 })();
 </script>
 
-<script data-ajd-appearance-v2>
-/* AJD appearance controls: device-local only; never touches app records. */
-(() => {
-  'use strict';
-  if (window.__ajdAppearanceV2) return;
-  window.__ajdAppearanceV2 = true;
-  const app = "repair";
-
-  const storageKey = 'ajd_glass_appearance_v2';
-  const root = document.documentElement;
-  const nativeModes = {
-    break:{key:'theme_pref',ultra:'ultra-dark',fallback:'auto',selector:'#theme-select'},
-    study:{key:'study_brightness_mode',ultra:'ultra-dark',fallback:'system',selector:'#study-appearance-select'},
-    repair:{key:'ajd_theme_preference',ultra:'ultra-dark',fallback:'system',selector:'#themeMode, #themeSelectSetting'},
-    hub:{key:'theme_pref',ultra:'ultra-dark',fallback:'system',selector:'#theme-select'},
-    download:{key:'ajd-download-theme',ultra:'ultra',fallback:'system',selector:'.theme-select'},
-    garage:{key:'garage_appearance_v1',ultra:'ultra-dark',fallback:'system',selector:'#garageAppearanceSelect'},
-    restaurant:{key:'nibblespot_appearance',ultra:'ultra-dark',fallback:'system',selector:'.appearance-choice[data-appearance]'}
-  };
-  const native = nativeModes[app] || null;
-  let storageWorks = true;
-  function read(key) { try { return localStorage.getItem(key); } catch (_) { storageWorks=false; return null; } }
-  function write(key, value) { try { localStorage.setItem(key, value); return true; } catch (_) { storageWorks=false; return false; } }
-  function nativeChoice() { return native ? (read(native.key) || native.fallback) : null; }
-  let state = {enabled:false,level:8,amoled:nativeChoice() === native?.ultra,previous:native?.fallback || null};
-  try {
-    const saved = JSON.parse(read(storageKey) || 'null');
-    if (saved && typeof saved === 'object') {
-      state.enabled = false; // Glass stays off until enabled this session.
-      state.level = Number.isFinite(Number(saved.level)) ? Math.max(0, Math.min(100, Number(saved.level))) : 8;
-      state.amoled = typeof saved.amoled === 'boolean' ? saved.amoled : state.amoled;
-      state.previous = typeof saved.previous === 'string' ? saved.previous : state.previous;
-    } else if (app === 'finance') {
-      const old = read('finance_liquid_glass_appearance_v1');
-      if (old === 'off' || old === 'on') state.enabled = false;
-    }
-  } catch (_) {}
-  if (native) state.amoled = nativeChoice() === native.ultra;
-  let lastNativeChoice = nativeChoice();
-  let nativeBusy = false, dialog = null, opener = null;
-  function currentIsLight() {
-    if (state.amoled) return false;
-    const mode = root.getAttribute('data-appearance') || root.getAttribute('data-theme') || '';
-    if (mode === 'light') return true;
-    if (['dark','ultra-dark','ultra'].includes(mode)) return false;
-    if (root.classList.contains('dark')) return false;
-    if (['auto','system'].includes(mode)) return !matchMedia('(prefers-color-scheme: dark)').matches;
-    if (document.body) {
-      const color = getComputedStyle(document.body).backgroundColor;
-      const parts = color.match(/[\d.]+/g);
-      if (parts && parts.length >= 3 && (parts.length < 4 || Number(parts[3]) > .1))
-        return .2126*Number(parts[0]) + .7152*Number(parts[1]) + .0722*Number(parts[2]) > 150;
-    }
-    return !matchMedia('(prefers-color-scheme: dark)').matches;
-  }
-  function persist() {
-    write(storageKey, JSON.stringify(state));
-    if (app === 'finance') write('finance_liquid_glass_appearance_v1', state.enabled ? 'on' : 'off');
-  }
-  function apply() {
-    root.classList.toggle('ajd-glass-on', state.enabled);
-    root.classList.toggle('ajd-amoled', state.amoled);
-    root.classList.toggle('ajd-glass-light', currentIsLight());
-    root.style.setProperty('--ajd-glass-alpha', String((0.015 + state.level * .0018).toFixed(3)));
-    root.style.setProperty('--ajd-glass-light-alpha', String((0.020 + state.level * .0017).toFixed(3)));
-    root.style.setProperty('--ajd-glass-blur', (state.level * .025).toFixed(1) + 'px');
-    const summary = document.getElementById('ajdAppearanceSummary');
-    if (summary) summary.textContent = 'Glass ' + (state.enabled ? 'on' : 'off') + ' · AMOLED ' + (state.amoled ? 'on' : 'off');
-    if (!dialog) return;
-    dialog.querySelector('#ajdGlassEnabled').checked = state.enabled;
-    const range = dialog.querySelector('#ajdGlassTint');
-    range.value = String(state.level); range.disabled = !state.enabled;
-    range.setAttribute('aria-valuetext', state.level === 0 ? 'Clear' : state.level === 100 ? 'Tinted' : state.level + ' percent tint');
-    dialog.querySelector('#ajdGlassLevel').textContent = state.level === 0 ? 'Clear' : state.level === 100 ? 'Tinted' : state.level + '% tint';
-    dialog.querySelector('#ajdAmoledEnabled').checked = state.amoled;
-    dialog.querySelector('#ajdGlassDemo').classList.toggle('ajd-demo-off', !state.enabled);
-    dialog.querySelector('#ajdAppearanceSaveStatus').textContent = storageWorks ? 'Saved on this browser or device.' : 'This browser could not save the preference; changes apply for this session.';
-  }
-  function syncRepairMode(mode) {
-    const dark = mode === 'dark' || mode === 'ultra-dark' || (mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-    root.classList.toggle('dark',dark); root.classList.toggle('ultra-dark',mode === 'ultra-dark');
-    root.style.colorScheme = dark ? 'dark' : 'light';
-    if (typeof window.setThemeMode === 'function') window.setThemeMode(mode);
-    else if (window.AJDTools?.theme) window.AJDTools.theme();
-    else if (typeof window.applySharedAppearance === 'function') window.applySharedAppearance();
-    document.querySelectorAll('#themeMode,#themeSelectSetting').forEach(el=>{el.value=mode});
-  }
-  function setNative(mode) {
-    if (!native) return;
-    nativeBusy = true;
-    try {
-      if (app === 'study' && typeof window.setStudyAppearance === 'function') {
-        window.setStudyAppearance(mode); const el=document.querySelector(native.selector); if(el)el.value=mode;
-      } else if (app === 'garage' && window.GarageAppearance) window.GarageAppearance.set(mode);
-      else if (app === 'restaurant' && window.NibbleSpotTheme) window.NibbleSpotTheme.set(mode);
-      else if (app === 'repair') { write(native.key,mode); syncRepairMode(mode); }
-      else {
-        const el=document.querySelector(native.selector);
-        if (el && el.tagName === 'SELECT') { el.value=mode; el.dispatchEvent(new Event('change',{bubbles:true})); }
-        else { write(native.key,mode); root.setAttribute(app==='study'||app==='garage'?'data-appearance':'data-theme',mode); }
-      }
-    } finally { lastNativeChoice=mode; nativeBusy=false; }
-  }
-  function setAmoled(on) {
-    if (on && !state.amoled && native) {
-      const previous=nativeChoice(); state.previous=previous === native.ultra ? native.fallback : previous;
-      setNative(native.ultra);
-    } else if (!on && state.amoled && native) {
-      setNative(state.previous && state.previous !== native.ultra ? state.previous : native.fallback);
-    }
-    state.amoled=on; persist(); apply();
-  }
-  const style = document.createElement('style');
-  style.id = 'ajd-appearance-v2-style';
-  style.textContent = `
-  @media screen {
-    html.ajd-amoled.ajd-amoled,html.ajd-amoled.ajd-amoled body {
-      color-scheme:dark!important;background-color:#000!important;background-image:none!important;
-      --bg:#000!important;--bg-color:#000!important;--page:#000!important;--darkbg:#000!important;
-      --card-bg:#0b0b0d!important;--panel:#0b0b0d!important;--paper:#0b0b0d!important;--surface:#0b0b0d!important;
-      --bg-panel:#0b0b0d!important;--surface-raised:#121216!important;--input-bg:#101014!important;--field:#101014!important;
-      --text:#f4f5f8!important;--text-primary:#f4f5f8!important;--ink:#f4f5f8!important;--text-muted:#b1b6c1!important;
-      --muted:#b1b6c1!important;--text-secondary:#b1b6c1!important;--border:#303036!important;--border-color:#303036!important;--line:#303036!important;
-    }
-    html.ajd-amoled.ajd-amoled body {background:#000!important;color:#f4f5f8}
-    @media (prefers-reduced-transparency:reduce),(prefers-contrast:more) {
-      .ajd-glass-demo-bar {background:#263444!important;backdrop-filter:none!important}
-    }
-    .ajd-appearance-access {display:flex;justify-content:flex-end;width:100%;max-width:1200px;margin:8px auto 12px;padding:0 12px;box-sizing:border-box}
-    button.ajd-appearance-trigger {display:inline-flex!important;align-items:center;justify-content:center;gap:7px;width:auto!important;min-width:0!important;min-height:40px!important;padding:9px 13px!important;border:1px solid rgba(135,155,177,.38)!important;border-radius:13px!important;background:rgba(30,43,59,.94)!important;color:#f3f7fc!important;font:700 13px/1.2 system-ui,-apple-system,sans-serif!important;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.13)!important}
-    html.ajd-glass-light button.ajd-appearance-trigger {background:rgba(255,255,255,.94)!important;color:#263746!important;border-color:rgba(70,85,110,.3)!important}
-    button.ajd-appearance-trigger:focus-visible,dialog.ajd-appearance-dialog :focus-visible {outline:3px solid #8dd8eb!important;outline-offset:3px!important}
-    dialog.ajd-appearance-dialog {position:fixed!important;inset:0!important;margin:auto!important;width:min(480px,calc(100vw - 24px))!important;max-width:none!important;max-height:min(90dvh,760px)!important;overflow:auto!important;padding:0!important;border:1px solid #526276!important;border-radius:25px!important;background:#111b29!important;color:#f4f7fb!important;box-shadow:0 24px 80px #0009!important;font:15px/1.45 system-ui,-apple-system,sans-serif!important;z-index:2147483000!important}
-    dialog.ajd-appearance-dialog::backdrop {background:rgba(0,0,0,.72);backdrop-filter:blur(5px)}
-    .ajd-appearance-inner {padding:22px!important;display:grid;gap:16px}
-    .ajd-appearance-head {display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-    .ajd-appearance-head h2 {margin:0!important;color:#f7f9fc!important;font:800 21px/1.2 system-ui,-apple-system,sans-serif!important}
-    .ajd-appearance-head p,.ajd-appearance-help {margin:5px 0 0!important;color:#b8c5d4!important;font:13px/1.45 system-ui,-apple-system,sans-serif!important}
-    dialog.ajd-appearance-dialog button.ajd-close {display:grid;place-items:center;flex:none;width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important;padding:0!important;border:1px solid #526276!important;border-radius:50%!important;background:#28384b!important;color:white!important;font:24px/1 system-ui!important;cursor:pointer}
-    .ajd-appearance-row {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 14px;border:1px solid #35475d;border-radius:16px;background:#1b2a3b}
-    .ajd-appearance-row strong {display:block;color:#f5f8fc;font-size:14px}.ajd-appearance-row small {display:block;color:#b7c4d1;font-size:12px;margin-top:3px}
-    .ajd-appearance-switch {position:relative;display:inline-flex!important;align-items:center;flex:none;width:52px;height:32px;margin:0!important;cursor:pointer}
-    .ajd-appearance-switch input {position:absolute!important;inset:0!important;width:52px!important;height:32px!important;min-height:0!important;margin:0!important;opacity:0;z-index:1;cursor:pointer}
-    .ajd-appearance-track {width:52px;height:32px;border-radius:99px;background:#596573;border:1px solid #8290a0;position:relative}
-    .ajd-appearance-track:after {content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 5px #0006;transition:transform .18s ease}
-    .ajd-appearance-switch input:checked + .ajd-appearance-track {background:#317d76;border-color:#63bfb5}
-    .ajd-appearance-switch input:checked + .ajd-appearance-track:after {transform:translateX(20px)}
-    .ajd-appearance-switch input:focus-visible + .ajd-appearance-track {outline:3px solid #8dd8eb;outline-offset:3px}
-    .ajd-glass-demo {height:190px;position:relative;overflow:hidden;border:1px solid #526276;border-radius:19px;background:#1a2533}
-    .ajd-glass-demo-scroll {height:100%;overflow:auto;padding:15px;overscroll-behavior:contain}
-    .ajd-glass-demo-art {min-height:135px;padding:18px;border-radius:13px;background:radial-gradient(circle at 75% 20%,#a6dfd6 0,transparent 34%),linear-gradient(140deg,#477b9e,#9c7394 55%,#d4a67c);color:#fff;font-weight:800;display:flex;align-items:end}
-    .ajd-glass-demo-copy {padding:14px 4px 56px;color:#d1deea;font-size:13px}
-    .ajd-glass-demo-bar {position:absolute;left:10px;right:10px;bottom:10px;padding:10px 13px;border:1px solid #ffffff52;border-radius:99px;background:rgba(20,32,43,var(--ajd-glass-alpha));color:#fff;box-shadow:inset 0 1px 0 #ffffff35;-webkit-backdrop-filter:blur(var(--ajd-glass-blur)) saturate(130%);backdrop-filter:blur(var(--ajd-glass-blur)) saturate(130%);font-size:13px;font-weight:650}
-    .ajd-demo-off .ajd-glass-demo-bar {background:#263444;-webkit-backdrop-filter:none;backdrop-filter:none}
-    .ajd-appearance-range-head {display:flex;justify-content:space-between;gap:12px;align-items:center;color:#f3f7fc;font-size:14px;font-weight:700}
-    .ajd-appearance-range-head output {color:#b8dfe0;font-size:12px}
-    dialog.ajd-appearance-dialog input[type=range] {appearance:auto!important;-webkit-appearance:auto!important;width:100%!important;min-height:36px!important;height:36px!important;margin:2px 0!important;padding:0!important;border:0!important;background:transparent!important;accent-color:#6dc1bb;cursor:pointer}
-    .ajd-appearance-range-ends {display:flex;justify-content:space-between;color:#b6c2d0;font-size:11px}
-    .ajd-appearance-status {color:#aebdca;font-size:12px;line-height:1.4;margin:0}
-    @media(prefers-reduced-motion:reduce){.ajd-appearance-track:after{transition:none}}
-    @media(forced-colors:active){.ajd-appearance-track{forced-color-adjust:auto;border:2px solid ButtonText}.ajd-appearance-track:after{background:ButtonText}}
-  }
-  @media print {.ajd-appearance-access,button.ajd-appearance-trigger,dialog.ajd-appearance-dialog,#ajdAppearanceSettingsCard {display:none!important}}
-  `;
-  document.head.appendChild(style);
-  apply();
-  function buildDialog() {
-    if (dialog) return;
-    dialog=document.createElement('dialog'); dialog.className='ajd-appearance-dialog'; dialog.id='ajdAppearanceDialog';
-    dialog.setAttribute('aria-labelledby','ajdAppearanceTitle');
-    dialog.innerHTML=`<div class="ajd-appearance-inner">
-      <div class="ajd-appearance-head"><div><h2 id="ajdAppearanceTitle">Liquid Glass</h2><p>Make the look your own.</p></div><button class="ajd-close" type="button" aria-label="Close appearance settings">×</button></div>
-      <div class="ajd-appearance-row"><span><strong>Liquid Glass</strong><small>Translucent navigation and controls</small></span><label class="ajd-appearance-switch"><input id="ajdGlassEnabled" type="checkbox" role="switch" aria-label="Enable Liquid Glass"><span class="ajd-appearance-track" aria-hidden="true"></span></label></div>
-      <div class="ajd-glass-demo" id="ajdGlassDemo" aria-label="Live Liquid Glass preview"><div class="ajd-glass-demo-scroll" tabindex="0" aria-label="Scroll preview content"><div class="ajd-glass-demo-art">Your apps, your style.</div><div class="ajd-glass-demo-copy">Scroll this preview to see the controls float over the content.</div></div><div class="ajd-glass-demo-bar" aria-hidden="true">☰ &nbsp; ⌕ &nbsp; Search</div></div>
-      <div><div class="ajd-appearance-range-head"><label for="ajdGlassTint">Glass tint</label><output id="ajdGlassLevel" for="ajdGlassTint">8% tint</output></div><input type="range" id="ajdGlassTint" min="0" max="100" step="1" value="8" aria-describedby="ajdGlassDescription"><div class="ajd-appearance-range-ends"><span>Clear</span><span>Tinted</span></div><p class="ajd-appearance-help" id="ajdGlassDescription">Clear is more transparent; tinted adds opacity and contrast.</p></div>
-      <div class="ajd-appearance-row"><span><strong>AMOLED black</strong><small>Use a true black background</small></span><label class="ajd-appearance-switch"><input id="ajdAmoledEnabled" type="checkbox" role="switch" aria-label="Enable AMOLED black"><span class="ajd-appearance-track" aria-hidden="true"></span></label></div>
-      <p class="ajd-appearance-status" id="ajdAppearanceSaveStatus" role="status"></p>
-    </div>`;
-    document.body.appendChild(dialog);
-    const close=()=>{if(typeof dialog.close==='function')dialog.close();else{dialog.removeAttribute('open');if(opener?.isConnected)opener.focus()}};
-    dialog.querySelector('.ajd-close').addEventListener('click',close);
-    dialog.addEventListener('click',event=>{if(event.target===dialog)close()});
-    dialog.addEventListener('close',()=>{if(opener?.isConnected)opener.focus()});
-    dialog.querySelector('#ajdGlassEnabled').addEventListener('change',event=>{state.enabled=event.target.checked;persist();apply()});
-    dialog.querySelector('#ajdGlassTint').addEventListener('input',event=>{state.level=Number(event.target.value);persist();apply()});
-    dialog.querySelector('#ajdAmoledEnabled').addEventListener('change',event=>setAmoled(event.target.checked));
-    apply();
-  }
-  function openAppearance(event) {
-    opener=event.currentTarget; buildDialog();
-    if (!dialog.open) { if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open',''); }
-    dialog.querySelector('.ajd-close').focus();
-  }
-  function mount() {
-    if (document.getElementById('ajdAppearanceTrigger')) return;
-    const button=document.createElement('button');button.type='button';button.id='ajdAppearanceTrigger';
-    button.className='ajd-appearance-trigger';button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls','ajdAppearanceDialog');
-    button.textContent='⚙︎';button.title='Appearance settings';button.setAttribute('aria-label','Appearance settings: Liquid Glass and AMOLED');button.addEventListener('click',openAppearance);
-    let mounted=false;
-    if (app === 'finance') {
-      const view=document.getElementById('mainSettingsView');
-      if(view){const card=document.createElement('div');card.id='ajdAppearanceSettingsCard';card.className='settings-card';card.innerHTML='<div class="settings-card-heading"><h3>✨ Liquid Glass &amp; AMOLED</h3><p>Adjust glass transparency or choose a true-black background on this device.</p></div><p class="settings-muted-note" id="ajdAppearanceSummary"></p>';card.appendChild(button);view.prepend(card);mounted=true;}
-    } else if (app === 'break') {
-      const settings=document.getElementById('settings-panel');if(settings){settings.appendChild(button);mounted=true;}
-    } else if (app === 'study') {
-      const setting=document.getElementById('study-appearance-select')?.closest('.setting');if(setting){setting.insertAdjacentElement('afterend',button);mounted=true;}
-    } else if (app === 'hub') {
-      const group=document.getElementById('theme-select')?.closest('.form-group');if(group){group.insertAdjacentElement('afterend',button);mounted=true;}
-    } else if (app === 'download') {
-      const header=document.querySelector('.header-inner');if(header){header.appendChild(button);mounted=true;}
-    } else if (app === 'garage') {
-      const panel=document.getElementById('garageAppearanceSelect')?.closest('section');if(panel){panel.appendChild(button);mounted=true;}
-    } else if (app === 'restaurant') {
-      const settings=document.querySelector('#nibbleSettingsOverlay .nibble-settings-body');if(settings){settings.appendChild(button);mounted=true;}
-    } else if (app === 'fitness') {
-      const settings=document.querySelector('#settings-modal > div');if(settings){settings.insertBefore(button,settings.children[1] || null);mounted=true;}
-    } else if (app === 'repair') {
-      const section=document.querySelector('.deskLinks');if(section){section.appendChild(button);mounted=true;}
-    }
-    if(!mounted){const row=document.createElement('div');row.className='ajd-appearance-access no-print';row.appendChild(button);const header=document.querySelector('body > header,.container > header,.wrap > header,main > header,header');if(header)header.insertAdjacentElement('afterend',row);else document.body.prepend(row);}
-    apply();
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
-  document.addEventListener('change',event=>{
-    if(!native || nativeBusy || !event.target.matches?.(native.selector))return;
-    const value=event.target.value;
-    if(value===native.ultra && !state.amoled){state.previous=lastNativeChoice && lastNativeChoice!==native.ultra ? lastNativeChoice : native.fallback;state.amoled=true;persist();apply()}
-    else if(value!==native.ultra && state.amoled){state.amoled=false;state.previous=value;persist();apply()}
-    lastNativeChoice=value;
-  });
-  if(app==='restaurant')document.addEventListener('click',event=>{
-    const option=event.target.closest?.('.appearance-choice[data-appearance]');if(!option||nativeBusy)return;
-    const value=option.dataset.appearance;
-    if(value===native.ultra&&!state.amoled){state.previous=lastNativeChoice && lastNativeChoice!==native.ultra ? lastNativeChoice : native.fallback;state.amoled=true;persist();apply()}
-    else if(value!==native.ultra&&state.amoled){state.amoled=false;state.previous=value;persist();apply()}
-    lastNativeChoice=value;
-  });
-  window.addEventListener('storage',event=>{
-    if(event.key===storageKey && event.newValue){try{const next=JSON.parse(event.newValue);state={...state,...next,level:Math.max(0,Math.min(100,Number(next.level)||0))};apply()}catch(_){}}
-    if(native && event.key===native.key && !nativeBusy){const mode=event.newValue||native.fallback;state.amoled=mode===native.ultra;lastNativeChoice=mode;if(app==='repair')syncRepairMode(mode);apply()}
-    if(app==='finance' && event.key==='finance_liquid_glass_appearance_v1'){state.enabled=event.newValue!=='off';apply()}
-  });
-  const media=matchMedia('(prefers-color-scheme: dark)');media.addEventListener?.('change',()=>apply());
-  new MutationObserver(()=>{const light=currentIsLight();if(root.classList.contains('ajd-glass-light')!==light)root.classList.toggle('ajd-glass-light',light)}).observe(root,{attributes:true,attributeFilter:['class','data-theme','data-appearance']});
-})();
-</script>
+<script src="/ajd-admin-appearance.js?v=20261216"></script>
 
 <link rel="stylesheet" href="/ajd-admin-entry-popups.css?v=20261031-1">
 <script src="/ajd-admin-entry-popups.js?v=20261031-1" defer></script>
@@ -385,7 +140,8 @@ html body[data-active-tab] #ajdAdminOverview{overflow:visible}
  html.ajd-glass-on body[data-active-tab]>header.ajd-compact-header{background:var(--surface)!important}
 }
 </style>
-<style media="print">#deskTabs{display:none}</style></head>
+<style media="print">#deskTabs{display:none}</style><link rel="stylesheet" media="screen" href="/ajd-admin-workspace.css?v=20261216">
+</head>
 <body data-active-tab="repairs" class="admin-locked admin-auth-checking bg-slate-100 text-slate-900 dark:bg-black dark:text-slate-100 min-h-screen antialiased">
 <div class="ajd-opening" aria-hidden="true"><div class="ajd-opening-inner">
   <div class="ajd-opening-art"><div class="ajd-opening-mark"><span class="ajd-opening-fallback">AJD</span><img src="/ajd-logo.svg" alt="" onerror="this.style.display='none'"></div></div>
@@ -434,15 +190,15 @@ html body[data-active-tab] #ajdAdminOverview{overflow:visible}
 </div>
 <div id="repairsWorkArea" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 <div id="intakePanel" class="hidden lg:col-span-5 dark-card p-4 sm:p-5 rounded-3xl space-y-4 blue-glow lg:sticky lg:top-20" aria-label="New repair check-in">
-<div class="flex justify-between items-center gap-3 border-b border-slate-700/20 pb-3"><div><p class="ajd-repair-toolbar-kicker">NEW CUSTOMER CHECK-IN</p><h2 class="text-base font-black">📝 Check-In New Repair</h2></div><button class="ajd-intake-close btn bg-slate-200 dark:bg-slate-800" type="button" onclick="closeNewRepairForm()" aria-label="Close new repair form">✕ Close</button></div><form id="intakeForm" class="space-y-3" onsubmit="handleCreateRepair(event)"><div class="grid grid-cols-2 gap-2"><div><label class="lbl">Customer Name *</label><input id="intakeName" class="field" required placeholder="Kayla Smith"></div><div><label class="lbl">Phone Number (Optional)</label><input id="intakePhone" class="field" type="tel" placeholder="(305) 555-0147"></div></div><div><label class="lbl">Device Make, Model & Model Number *</label><input id="intakeDevice" class="field" required placeholder="iPhone 14 Pro Max"></div><div><label class="lbl">Issue Description *</label><input id="intakeIssue" class="field" required placeholder="Cracked OLED display"></div><div><label class="lbl">Repair Type / Automatic Labor</label><select id="intakeRepairType" class="field" onchange="applyLaborPreset('intake')"></select></div><div><label class="lbl">Parts (internal only)</label><div id="intakePartsList" class="space-y-2"></div><button type="button" class="btn bg-slate-200 dark:bg-slate-800 mt-2" onclick="AJDAdminPopups.openPart('intake')">+ Add Part</button></div><div class="grid grid-cols-2 gap-2"><div><label class="lbl">Labor Charge ($) — editable</label><input id="intakeLaborCharge" class="field" type="number" min="0" step=".01" value="0" oninput="recalculate('intake')" required></div><div><label class="lbl text-blue-500">Calculated Customer Total ($)</label><input id="intakeTotalAmount" class="field font-black text-blue-500" readonly value="0.00"></div></div><div><label class="lbl">Discount — select percentage or enter amount</label><div id="intakeDiscountButtons" class="flex flex-wrap gap-1 mb-2"></div><input id="intakeDiscount" class="field" type="number" min="0" step=".01" value="0" oninput="setManualPercent('intake','Discount');recalculate('intake')"><p class="mini mt-1">Discount applies before the final total rounds up to a whole dollar.</p></div><div><label class="lbl">Required Deposit — percentage or custom amount</label><div id="intakeDepositButtons" class="flex flex-wrap gap-1 mb-2"></div><input id="intakeDeposit" class="field" type="number" min="0" step=".01" value="0" oninput="setManualPercent('intake','Deposit');recalculate('intake')"><p class="mini mt-1">A required deposit is not considered paid until marked collected.</p></div><div><label class="lbl">Payment Status</label><select id="intakePaymentStatus" class="field"><option value="unpaid">🔴 Unpaid</option><option value="deposit_paid">🟡 Deposit Paid</option><option value="paid_in_full">🟢 Paid in Full</option></select></div><div class="flex flex-col sm:flex-row gap-2"><button type="button" class="btn bg-slate-200 dark:bg-slate-800 sm:w-auto" onclick="closeNewRepairForm()">Cancel</button><button class="btn flex-1 py-3 bg-blue-600 text-white" type="submit">➕ Register Repair Ticket</button></div></form></div>
+<div class="flex justify-between items-center gap-3 border-b border-slate-700/20 pb-3"><div><p class="ajd-repair-toolbar-kicker">CUSTOMER CHECK-IN</p><h2 class="text-base font-black">New repair</h2></div><button class="ajd-intake-close btn bg-slate-200 dark:bg-slate-800" type="button" onclick="closeNewRepairForm()" aria-label="Close new repair form">✕ Close</button></div><form id="intakeForm" class="space-y-3" onsubmit="handleCreateRepair(event)"><div class="grid grid-cols-2 gap-2"><div><label class="lbl" for="intakeName">Customer Name *</label><input id="intakeName" class="field" required placeholder="Kayla Smith"></div><div><label class="lbl" for="intakePhone">Phone Number (Optional)</label><input id="intakePhone" class="field" type="tel" placeholder="(305) 555-0147"></div></div><div><label class="lbl" for="intakeDevice">Device Make, Model & Model Number *</label><input id="intakeDevice" class="field" required placeholder="iPhone 14 Pro Max"></div><div><label class="lbl" for="intakeIssue">Issue Description *</label><input id="intakeIssue" class="field" required placeholder="Cracked OLED display"></div><div><label class="lbl" for="intakeRepairType">Repair Type / Automatic Labor</label><select id="intakeRepairType" class="field" onchange="applyLaborPreset('intake')"></select></div><div><label class="lbl">Parts (internal only)</label><div id="intakePartsList" class="space-y-2"></div><button type="button" class="btn bg-slate-200 dark:bg-slate-800 mt-2" onclick="AJDAdminPopups.openPart('intake')">+ Add Part</button></div><div class="grid grid-cols-2 gap-2"><div><label class="lbl" for="intakeLaborCharge">Labor Charge ($) — editable</label><input id="intakeLaborCharge" class="field" type="number" min="0" step=".01" value="0" oninput="recalculate('intake')" required></div><div><label class="lbl text-blue-500">Calculated Customer Total ($)</label><input id="intakeTotalAmount" class="field font-black text-blue-500" readonly value="0.00"></div></div><div><label class="lbl">Discount — select percentage or enter amount</label><div id="intakeDiscountButtons" class="flex flex-wrap gap-1 mb-2"></div><input id="intakeDiscount" class="field" type="number" min="0" step=".01" value="0" oninput="setManualPercent('intake','Discount');recalculate('intake')"><p class="mini mt-1">Discount applies before the final total rounds up to a whole dollar.</p></div><div><label class="lbl">Required Deposit — percentage or custom amount</label><div id="intakeDepositButtons" class="flex flex-wrap gap-1 mb-2"></div><input id="intakeDeposit" class="field" type="number" min="0" step=".01" value="0" oninput="setManualPercent('intake','Deposit');recalculate('intake')"><p class="mini mt-1">A required deposit is not considered paid until marked collected.</p></div><div><label class="lbl" for="intakePaymentStatus">Payment status</label><select id="intakePaymentStatus" class="field" onchange="recalculate('intake')"><option value="unpaid">🔴 Unpaid</option><option value="deposit_paid">🟡 Deposit Paid</option><option value="paid_in_full">🟢 Paid in Full</option></select><div class="ajd-due"><span>Balance at pickup</span><output id="intakeBalance" aria-live="polite">$0.00</output></div></div><div class="flex flex-col sm:flex-row gap-2"><button type="button" class="btn bg-slate-200 dark:bg-slate-800 sm:w-auto" onclick="closeNewRepairForm()">Cancel</button><button class="btn flex-1 py-3 bg-blue-600 text-white" type="submit">➕ Register Repair Ticket</button></div></form></div>
 <div id="repairListPanel" class="lg:col-span-12 space-y-3"><div class="dark-card p-3 rounded-2xl flex flex-col sm:flex-row gap-2"><input id="repairSearchInput" aria-label="Search repair tickets" type="search" class="field flex-1" placeholder="Search customer, ticket ID, device..." oninput="renderRepairs()"><select id="repairStatusFilter" aria-label="Filter by repair status" class="field sm:w-auto" onchange="renderRepairs()"><option value="all">Active Repair Tickets</option><option value="pending">⏳ Checked In</option><option value="in-progress">⚙️ In Repair</option><option value="completed">✅ Ready Pickup</option></select></div><div id="repairsContainer" class="space-y-3"><div class="dark-card p-8 rounded-3xl text-center">Loading repair history...</div></div></div></div></section>
 <section id="viewHistory" class="hidden space-y-3"><div class="dark-card p-5 rounded-3xl"><h2 class="font-black text-lg">🗂️ Repair History</h2><p class="mini">Picked-up and declined repairs stay here with their original details and recorded payments. Reopen a repair when the customer returns.</p><div class="flex flex-col sm:flex-row gap-2 mt-3"><input class="field flex-1" id="historySearchInput" placeholder="Search customer, device, invoice or ticket..." oninput="renderHistory()"><select id="historyStatusFilter" class="field sm:w-auto" onchange="renderHistory()" aria-label="Filter repair history"><option value="all">All History</option><option value="declined">Repair Declined</option><option value="picked_up">Picked Up</option></select></div></div><div id="historyContainer" class="space-y-3"></div></section>
-<section id="viewInvoices" class="hidden"><div class="dark-card p-5 rounded-3xl space-y-4"><div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 border-b border-slate-700/20 pb-3"><div><h2 class="font-black text-lg">🧾 Customer Invoices &amp; Receipts</h2><p class="mini mt-1">Send a full-page invoice before payment. Issue a payment receipt after a deposit or full payment is recorded.</p></div><label class="w-full sm:max-w-xs"><span class="sr-only">Search invoices</span><input class="field" id="invoiceSearchInput" type="search" placeholder="Search invoice #, customer, device…" oninput="renderInvoicesList()"></label></div><div id="invoicesListContainer" class="ajd-invoice-list"></div></div></section>
-<section id="viewStore" class="hidden space-y-4"><div class="dark-card p-5 rounded-3xl"><h2 class="font-black">📥 Customer Requests Inbox</h2><p class="mini">Review store purchases and online repair requests in one inbox. New requests refresh automatically.</p></div><div class="dark-card p-5 rounded-3xl space-y-3"><div class="flex flex-wrap justify-between items-center gap-2"><h3 class="font-black">📦 Customer Purchase Requests</h3><button type="button" class="btn bg-slate-200 dark:bg-slate-800" onclick="fetchStoreOrders()">↻ Refresh Requests</button></div><p class="mini">Choose Approve, Await Restock, or Decline to update a request. Add a shop note directly on the request if needed. Approving reserves available stock; the other statuses do not.</p><div id="storeOrders" class="space-y-3" aria-live="polite" aria-label="Customer purchase requests"></div></div><div class="dark-card p-5 rounded-3xl"><div class="flex justify-between"><h3 class="font-black">Incoming Ticket Requests</h3><span id="requestsCountBadge" class="mini">0 Pending</span></div><div id="purchaseRequestsContainer" class="space-y-3 mt-3"></div></div><div class="dark-card p-5 rounded-3xl space-y-3"><div class="flex items-center justify-between gap-2"><div><h3 class="font-black">📨 Online Repair Requests</h3><p class="mini">Requests submitted through request.html; approve and bring details into Check-In.</p></div><button class="btn bg-slate-200 dark:bg-slate-800" onclick="fetchOnlineRepairRequests()">↻ Refresh</button></div><p id="onlineRepairRequestsStatus" class="mini">Sign in to load online repair requests.</p><div id="onlineRepairRequestsList" class="space-y-3"></div></div></section>
+<section id="viewInvoices" class="hidden"><div class="dark-card p-5 rounded-3xl space-y-4"><div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 border-b border-slate-700/20 pb-3"><div><h2 class="font-black text-lg">Invoices &amp; receipts</h2><p class="mini mt-1">Send a full-page invoice before payment. Issue a payment receipt after a deposit or full payment is recorded.</p></div><label class="w-full sm:max-w-xs"><span class="sr-only">Search invoices</span><input class="field" id="invoiceSearchInput" type="search" placeholder="Search invoice #, customer, device…" oninput="renderInvoicesList()"></label></div><div class="ajd-doc-filters"><label for="invoiceStatus">Payment status</label><select class="field" id="invoiceStatus" onchange="renderInvoicesList()"><option value="all">All payments</option><option value="unpaid">Unpaid</option><option value="deposit_paid">Deposit paid</option><option value="paid_in_full">Paid in full</option></select></div><div id="invoicesListContainer" class="ajd-invoice-list"></div></div></section>
+<section id="viewStore" class="hidden space-y-4"><div class="dark-card p-5 rounded-3xl"><h2 class="font-black">Customer requests</h2><p class="mini">Review store purchases and online repair requests in one inbox. New requests refresh automatically.</p></div><div class="dark-card p-5 rounded-3xl space-y-3"><div class="flex flex-wrap justify-between items-center gap-2"><h3 class="font-black">📦 Customer Purchase Requests</h3><button type="button" class="btn bg-slate-200 dark:bg-slate-800" onclick="fetchStoreOrders()">↻ Refresh Requests</button></div><p class="mini">Choose Approve, Await Restock, or Decline to update a request. Add a shop note directly on the request if needed. Approving reserves available stock; the other statuses do not.</p><div id="storeOrders" class="space-y-3" aria-live="polite" aria-label="Customer purchase requests"></div></div><div class="dark-card p-5 rounded-3xl"><div class="flex justify-between"><h3 class="font-black">Incoming Ticket Requests</h3><span id="requestsCountBadge" class="mini">0 Pending</span></div><div id="purchaseRequestsContainer" class="space-y-3 mt-3"></div></div><div class="dark-card p-5 rounded-3xl space-y-3"><div class="flex items-center justify-between gap-2"><div><h3 class="font-black">📨 Online Repair Requests</h3><p class="mini">Requests submitted through request.html; approve and bring details into Check-In.</p></div><button class="btn bg-slate-200 dark:bg-slate-800" onclick="fetchOnlineRepairRequests()">↻ Refresh</button></div><p id="onlineRepairRequestsStatus" class="mini">Sign in to load online repair requests.</p><div id="onlineRepairRequestsList" class="space-y-3"></div></div></section>
 <section id="viewInventory" class="hidden space-y-4">
-<div class="dark-card p-5 rounded-3xl space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><h2 class="font-black text-lg">🛍️ Store Management</h2><div class="flex gap-2 flex-wrap"><a href="/inventory" class="btn bg-slate-200 dark:bg-slate-800">📦 Parts Inventory</a><a href="/store" target="_blank" class="btn bg-blue-600 text-white">↗ Customer Storefront</a></div></div><p class="mini">Manage the shared product catalog and purchase requests. Cloud edits require an authenticated admin account and Supabase policies; until then, the editor will display a permission error rather than falsely claim to save.</p><p id="inventoryCloudStatus" class="text-xs font-bold text-amber-500">Checking cloud inventory…</p></div>
+<div class="dark-card p-5 rounded-3xl space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><h2 class="font-black text-lg">Store management</h2><div class="flex gap-2 flex-wrap"><a href="/inventory" class="btn bg-slate-200 dark:bg-slate-800">📦 Parts Inventory</a><a href="/store" target="_blank" class="btn bg-blue-600 text-white">↗ Customer Storefront</a></div></div><p class="mini">Manage the shared product catalog and purchase requests. Cloud edits require an authenticated admin account and Supabase policies; until then, the editor will display a permission error rather than falsely claim to save.</p><p id="inventoryCloudStatus" class="text-xs font-bold text-amber-500">Checking cloud inventory…</p></div>
 <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 items-start"><form id="productForm" class="dark-card ajd-store-form rounded-3xl p-5 space-y-3 lg:col-span-3" onsubmit="saveStoreProduct(event)">
-<h3 class="font-black text-lg">➕ Add / Edit Store Item</h3>
+<h3 class="font-black text-lg">Product details</h3>
 <div class="ajd-catalog-intro">
 <h4>✨ Find your device in a few taps</h4>
 <p>Start with a category, choose Apple, Samsung or another brand, then pick the series and model. Your item name fills automatically and stays fully editable. Use <b>Other / Unlisted</b> for any device not in the list.</p>
@@ -502,7 +258,7 @@ html body[data-active-tab] #ajdAdminOverview{overflow:visible}
 </section></main>
 <footer class="max-w-7xl mx-auto px-4 pb-7 pt-3 text-center text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800"><span>© <span id="footerYear"></span> AJD's Wireless Repairs</span> <span aria-hidden="true"> · </span><a class="font-semibold text-blue-600 dark:text-blue-400 hover:underline" data-shop-tel href="tel:7869707779"><span data-shop-phone>(786) 970-7779</span></a><span data-shop-email-container hidden> <span aria-hidden="true"> · </span><a class="font-semibold text-blue-600 dark:text-blue-400 hover:underline" data-shop-mailto href="#"><span data-shop-email></span></a></span></footer>
 <div id="adminInstallHelp" class="modal hidden no-print" role="dialog" aria-modal="true" aria-labelledby="adminInstallHelpTitle" onclick="if(event.target===this)closeAdminInstallHelp()"><div class="modal-inner dark-card rounded-3xl p-6 shadow-2xl space-y-4"><div class="flex items-center justify-between gap-3"><h2 id="adminInstallHelpTitle" class="text-lg font-black">⬇ Install Admin Dashboard</h2><button type="button" class="btn bg-slate-200 dark:bg-slate-800" onclick="closeAdminInstallHelp()">✕</button></div><p id="adminInstallHelpText" class="text-sm text-slate-600 dark:text-slate-300"></p><p class="mini">The installed dashboard still requires an approved admin login. Customer and repair data are not cached offline.</p><button type="button" class="btn bg-blue-600 text-white w-full" onclick="closeAdminInstallHelp()">Got It</button></div></div><dialog id="repairDeclineDialog" class="dark-card rounded-3xl shadow-2xl p-6" aria-labelledby="repairDeclineTitle" aria-describedby="repairDeclineDescription" style="width:min(440px,calc(100% - 28px));color:inherit;border:1px solid #64748b55"><form method="dialog" class="space-y-4"><h2 id="repairDeclineTitle" class="font-black text-lg">Mark Repair Declined?</h2><p id="repairDeclineDescription" class="text-sm">This ticket will move to Repair History with its quote, parts, invoice number and recorded payments. Reopen Repair brings it back when the customer returns.</p><div class="flex flex-wrap justify-end gap-2"><button type="submit" value="cancel" class="btn bg-slate-200 dark:bg-slate-800" autofocus>Keep Repair Active</button><button type="submit" value="confirm" class="btn bg-amber-600 text-white">Mark Repair Declined</button></div></form></dialog><div id="invoiceModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="invoiceModalTitle" onclick="handleBackdropClick(event,'invoiceModal')"><div class="modal-inner dark-card rounded-3xl shadow-2xl"><div class="ajd-receipt-toolbar no-print"><div><h3 id="invoiceModalTitle" class="ajd-receipt-toolbar-title">🧾 Printable Customer Receipt</h3><p class="ajd-receipt-toolbar-note">AJD's Wireless Repairs · 80mm thermal / Save as PDF</p></div><div class="ajd-receipt-buttons"><button id="receiptPrintButton" type="button" class="btn bg-blue-600 text-white" onclick="window.AJDReceipts?.print()">🖨 Print Receipt</button><button id="receiptPdfButton" type="button" class="btn bg-emerald-600 text-white" onclick="window.AJDReceipts?.downloadPDF()">⬇ Download PDF</button><button id="receiptPrintViewButton" type="button" class="btn bg-slate-200 dark:bg-slate-800" onclick="window.AJDReceipts?.printView()" title="Open a printable view if your browser blocks printing">↗ Print View</button><button type="button" class="btn bg-slate-200 dark:bg-slate-800" onclick="closeInvoiceModal()" aria-label="Close document preview">✕</button></div></div><div id="invoicePrintSheet" class="thermal-paper" role="document" aria-label="Customer invoice receipt"></div><p id="receiptReadyMessage" class="ajd-receipt-help no-print" role="status" aria-live="polite"></p></div></div>
-<div id="editRepairModal" class="modal hidden" onclick="handleBackdropClick(event,'editRepairModal')"><div class="modal-inner dark-card rounded-3xl p-5 shadow-2xl space-y-3"><div class="flex justify-between"><h3 class="font-black">✏️ Edit Repair Ticket <span id="editTicketBadge" class="text-blue-500"></span></h3><button onclick="closeEditModal()">✕</button></div><form id="editRepairForm" class="space-y-3" onsubmit="handleUpdateRepair(event)"><input type="hidden" id="editRepairId"><div class="grid grid-cols-2 gap-2"><div><label class="lbl">Customer Name *</label><input id="editCustomerName" class="field" required></div><div><label class="lbl">Phone Number (Optional)</label><input id="editCustomerPhone" class="field"></div></div><div><label class="lbl">Device Make, Model & Number *</label><input id="editMakeModel" class="field" required></div><div><label class="lbl">Issue Description *</label><input id="editIssue" class="field" required></div><div><label class="lbl">Repair Type / Automatic Labor</label><select id="editRepairType" class="field" onchange="applyLaborPreset('edit')"></select></div><div><label class="lbl">Parts (internal only)</label><div id="editPartsList" class="space-y-2"></div><button type="button" class="btn bg-slate-200 dark:bg-slate-800 mt-2" onclick="AJDAdminPopups.openPart('edit')">+ Add Part</button></div><div class="grid grid-cols-2 gap-2"><div><label class="lbl">Labor Charge ($) — editable</label><input id="editLaborCost" class="field" type="number" min="0" step=".01" oninput="recalculate('edit')"></div><div><label class="lbl">Calculated Customer Total ($)</label><input id="editTotalAmount" class="field font-black text-blue-500" readonly></div></div><div><label class="lbl">Discount</label><div id="editDiscountButtons" class="flex flex-wrap gap-1 mb-2"></div><input id="editDiscount" class="field" type="number" min="0" step=".01" oninput="setManualPercent('edit','Discount');recalculate('edit')"></div><div><label class="lbl">Required Deposit</label><div id="editDepositButtons" class="flex flex-wrap gap-1 mb-2"></div><input id="editDepositAmount" class="field" type="number" min="0" step=".01" oninput="setManualPercent('edit','Deposit');recalculate('edit')"></div><div class="grid grid-cols-2 gap-2"><div><label class="lbl">Payment Status</label><select id="editPaymentStatus" class="field" onchange="recalculate('edit')"><option value="unpaid">🔴 Unpaid</option><option value="deposit_paid">🟡 Deposit Paid</option><option value="paid_in_full">🟢 Paid in Full</option></select></div><div class="bg-slate-100 dark:bg-slate-900 p-3 rounded-xl"><span class="mini">PICKUP BALANCE</span><p id="editPickupBalanceDisplay" class="font-black text-rose-500">$0.00</p></div></div><button class="btn bg-blue-600 text-white w-full py-3">Save Ticket Changes</button></form></div></div>
+<div id="editRepairModal" role="dialog" aria-modal="true" aria-label="Edit repair and payment" class="modal hidden" onclick="handleBackdropClick(event,'editRepairModal')"><div class="modal-inner dark-card rounded-3xl p-5 shadow-2xl space-y-3"><div class="flex justify-between"><h3 class="font-black">✏️ Edit Repair Ticket <span id="editTicketBadge" class="text-blue-500"></span></h3><button onclick="closeEditModal()">✕</button></div><form id="editRepairForm" class="space-y-3" onsubmit="handleUpdateRepair(event)"><input type="hidden" id="editRepairId"><div class="grid grid-cols-2 gap-2"><div><label class="lbl" for="editCustomerName">Customer Name *</label><input id="editCustomerName" class="field" required></div><div><label class="lbl" for="editCustomerPhone">Phone Number (Optional)</label><input id="editCustomerPhone" class="field"></div></div><div><label class="lbl" for="editMakeModel">Device Make, Model & Number *</label><input id="editMakeModel" class="field" required></div><div><label class="lbl" for="editIssue">Issue Description *</label><input id="editIssue" class="field" required></div><div><label class="lbl" for="editRepairType">Repair Type / Automatic Labor</label><select id="editRepairType" class="field" onchange="applyLaborPreset('edit')"></select></div><div><label class="lbl">Parts (internal only)</label><div id="editPartsList" class="space-y-2"></div><button type="button" class="btn bg-slate-200 dark:bg-slate-800 mt-2" onclick="AJDAdminPopups.openPart('edit')">+ Add Part</button></div><div class="grid grid-cols-2 gap-2"><div><label class="lbl" for="editLaborCost">Labor Charge ($) — editable</label><input id="editLaborCost" class="field" type="number" min="0" step=".01" oninput="recalculate('edit')"></div><div><label class="lbl" for="editTotalAmount">Calculated Customer Total ($)</label><input id="editTotalAmount" class="field font-black text-blue-500" readonly></div></div><div><label class="lbl">Discount</label><div id="editDiscountButtons" class="flex flex-wrap gap-1 mb-2"></div><input id="editDiscount" class="field" type="number" min="0" step=".01" oninput="setManualPercent('edit','Discount');recalculate('edit')"></div><div><label class="lbl">Required Deposit</label><div id="editDepositButtons" class="flex flex-wrap gap-1 mb-2"></div><input id="editDepositAmount" class="field" type="number" min="0" step=".01" oninput="setManualPercent('edit','Deposit');recalculate('edit')"></div><div class="grid grid-cols-2 gap-2"><div><label class="lbl" for="editPaymentStatus">Payment status</label><select id="editPaymentStatus" class="field" onchange="recalculate('edit')"><option value="unpaid">🔴 Unpaid</option><option value="deposit_paid">🟡 Deposit Paid</option><option value="paid_in_full">🟢 Paid in Full</option></select></div><div class="bg-slate-100 dark:bg-slate-900 p-3 rounded-xl"><span class="mini">PICKUP BALANCE</span><p id="editPickupBalanceDisplay" class="font-black text-rose-500">$0.00</p></div></div><button class="btn bg-blue-600 text-white w-full py-3">Save Ticket Changes</button></form></div></div>
 <div id="linksManagerModal" class="modal hidden" onclick="handleBackdropClick(event,'linksManagerModal')"><div class="modal-inner dark-card rounded-3xl p-5 shadow-2xl space-y-4"><div class="flex justify-between items-center"><div><h3 class="font-black">🔗 Links Manager</h3><p class="mini">Add, edit, or remove shortcuts in the Links dropdown.</p></div><button class="btn" onclick="closeLinksManager()">✕</button></div><div id="managedLinksList" class="space-y-2 max-h-64 overflow-y-auto"></div><form id="linkEditorForm" onsubmit="saveManagedLink(event)" class="space-y-2 border-t border-slate-700/20 pt-3"><input id="managedLinkId" type="hidden"><div class="grid grid-cols-3 gap-2"><div><label class="lbl">Emoji (optional)</label><input class="field" id="managedLinkIcon" placeholder="🔗" maxlength="8"></div><div class="col-span-2"><label class="lbl">Link Name *</label><input class="field" id="managedLinkLabel" required maxlength="100" placeholder="Customer Storefront"></div></div><div><label class="lbl">URL or page *</label><input class="field" id="managedLinkUrl" required maxlength="2048" placeholder="/store or https://..."></div><div class="flex gap-2"><button class="btn bg-blue-600 text-white flex-1">Save Link</button><button class="btn bg-slate-200 dark:bg-slate-800" type="button" onclick="resetLinkEditor()">Clear</button></div></form><p id="managedLinksSyncNote" class="mini"></p></div></div>
 
 <!-- Supabase Auth Account Settings: kept separate from the public business contact email. -->
@@ -1080,7 +836,10 @@ function highlight(prefix,kind){$(prefix+kind+'Buttons').querySelectorAll('butto
 function setManualPercent(prefix,kind){percentage[prefix][kind]=null;highlight(prefix,kind)}
 function applyPercent(prefix,kind,v){percentage[prefix][kind]=v;highlight(prefix,kind);recalculate(prefix)}
 function totals(prefix){const parts=getParts(prefix),partCost=cents(parts.reduce((s,p)=>s+p.cost,0)),labor=cents($(prefix==='intake'?'intakeLaborCharge':'editLaborCost').value),sub=partCost+labor;const discountField=$(prefix+'Discount');let discount=percentage[prefix].Discount===null?cents(discountField.value):cents(sub*percentage[prefix].Discount/100);discount=Math.min(discount,cents(sub));if(percentage[prefix].Discount!==null)discountField.value=discount.toFixed(2);const total=ceilDollar(sub-discount);const depField=$(prefix==='intake'?'intakeDeposit':'editDepositAmount');let deposit=percentage[prefix].Deposit===null?cents(depField.value):cents(total*percentage[prefix].Deposit/100);deposit=Math.min(deposit,total);if(percentage[prefix].Deposit!==null)depField.value=deposit.toFixed(2);return{parts,partCost,labor,discount,total,deposit}}
-function recalculate(prefix){const t=totals(prefix);$(prefix+'TotalAmount').value=t.total.toFixed(2);if(prefix==='edit'){const status=$('editPaymentStatus').value;const paid=status==='paid_in_full'?t.total:status==='deposit_paid'?t.deposit:0;$('editPickupBalanceDisplay').textContent=money(Math.max(0,t.total-paid))}return t}
+function recalculate(prefix){const t=totals(prefix);$(prefix+'TotalAmount').value=t.total.toFixed(2);if(prefix==='intake'){
+ const due=payment({amount:t.total,deposit_amount:t.deposit,payment_status:$('intakePaymentStatus').value}).balance;
+ $('intakeBalance').textContent=money(due);
+ }if(prefix==='edit'){const status=$('editPaymentStatus').value;const paid=status==='paid_in_full'?t.total:status==='deposit_paid'?t.deposit:0;$('editPickupBalanceDisplay').textContent=money(Math.max(0,t.total-paid))}return t}
 function payment(job){const total=cents(job.amount),required=cents(job.deposit_amount),paid=job.payment_status==='paid_in_full'?total:job.payment_status==='deposit_paid'?Math.min(total,required):0;return{total,required,paid,balance:cents(Math.max(0,total-paid))}}
 async function handleCreateRepair(e){e.preventDefault();const t=recalculate('intake');const job=norm({id:shortId(),customer_name:$('intakeName').value.trim(),customer_phone:$('intakePhone').value.trim(),make_model:$('intakeDevice').value.trim(),issue:$('intakeIssue').value.trim(),repair_type:$('intakeRepairType').value,parts:t.parts,part_note:t.parts.map(p=>p.name).filter(Boolean).join(', '),part_cost:t.partCost,labor_cost:t.labor,discount:t.discount,amount:t.total,deposit_amount:t.deposit,payment_status:$('intakePaymentStatus').value,payment_info:'Zelle / Cash: '+shopPhone,status:'pending',created_at:new Date().toISOString()});await saveJob(job);$('intakeForm').reset();$('intakePartsList').innerHTML='';addPartRow('intake');percentage.intake={Discount:null,Deposit:null};highlight('intake','Discount');highlight('intake','Deposit');recalculate('intake');closeNewRepairForm();toast('Ticket '+job.id+' created')}
 function renderRepairs(){const q=($('repairSearchInput').value||'').toLowerCase(),filter=$('repairStatusFilter').value;const data=repairs.filter(r=>([r.customer_name,r.id,r.invoice_number,r.make_model,r.issue].some(v=>String(v||'').toLowerCase().includes(q)))&&!['picked_up','declined'].includes(r.status)&&(filter==='all'||r.status===filter));$('repairsContainer').innerHTML=data.length?data.map(r=>{const p=payment(r);return `<div class="dark-card p-4 sm:p-5 rounded-3xl space-y-3"><div class="flex justify-between items-start gap-2"><div><div class="flex gap-2 flex-wrap items-center"><h3 class="text-sm font-black">${esc(r.customer_name)}</h3><span class="text-[10px] font-mono font-black text-blue-500" title="Internal repair ticket: ${esc(r.id)}">${esc(receiptNumber(r)||"Awaiting invoice")}</span></div><p class="text-xs font-black text-blue-500">${esc(r.make_model)}</p></div><select class="field !w-auto" aria-label="Repair status" onchange="updateJobStatus('${esc(r.id)}',this.value)"><option value="pending" ${r.status==='pending'?'selected':''}>Checked In</option><option value="in-progress" ${r.status==='in-progress'?'selected':''}>In Repair</option><option value="completed" ${r.status==='completed'?'selected':''}>Ready Pickup</option><option value="picked_up">Picked Up → History</option><option value="declined">⊘ Repair Declined → History</option></select></div><p class="text-xs"><b>Issue:</b> ${esc(r.issue)}</p><div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-50 dark:bg-slate-950 p-3 rounded-2xl text-xs"><div><span class="mini uppercase">Total</span><p class="font-black">${money(p.total)}</p></div><div><span class="mini uppercase">Required Deposit</span><p class="font-black text-blue-500">${money(p.required)}</p></div><div><span class="mini uppercase">Payment</span><select class="field !p-1" aria-label="Payment status" onchange="updatePaymentStatus('${esc(r.id)}',this.value)"><option value="unpaid" ${r.payment_status==='unpaid'?'selected':''}>Unpaid</option><option value="deposit_paid" ${r.payment_status==='deposit_paid'?'selected':''}>Deposit Paid</option><option value="paid_in_full" ${r.payment_status==='paid_in_full'?'selected':''}>Paid in Full</option></select></div><div><span class="mini uppercase">Balance</span><p class="font-black ${p.balance?'text-rose-500':'text-emerald-500'}">${money(p.balance)}</p></div></div><div class="flex gap-2 flex-wrap border-t border-slate-700/20 pt-3"><button type="button" class="btn bg-blue-600 text-white" data-repair-document="invoice" onclick="openInvoiceModal('${esc(r.id)}','invoice')">Invoice</button><button type="button" class="btn bg-slate-200 dark:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed" data-repair-document="receipt" onclick="openInvoiceModal('${esc(r.id)}','receipt')" ${p.paid>0?'':'disabled title="Record a deposit or full payment to issue a receipt"'}>Receipt</button><button class="btn bg-slate-200 dark:bg-slate-800" onclick="openEditModal('${esc(r.id)}')">Edit</button><button type="button" class="btn bg-blue-600 text-white" onclick="AJDStorePhotoManager.open('${esc(p.id)}')">📷 Manage Photos</button><button class="btn text-rose-500 ml-auto" onclick="deleteRepair('${esc(r.id)}')">Delete</button></div></div>`}).join(''):'<div class="dark-card p-8 rounded-3xl text-center text-xs">No repair tickets found.</div>';updateMetricsSummary()}
@@ -1146,8 +905,8 @@ function renderHistory(){
    </div>
    <div class="flex flex-wrap gap-2">
     <button type="button" class="btn bg-blue-600 text-white" data-history-action="edit" data-repair-id="${esc(r.id)}">View / Edit</button>
-    <button type="button" class="btn bg-slate-200 dark:bg-slate-800" data-history-action="invoice" data-repair-id="${esc(r.id)}">📄 Invoice</button>
-    <button type="button" class="btn bg-slate-200 dark:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed" data-history-action="receipt" data-repair-id="${esc(r.id)}" ${p.paid>0?'':'disabled title="Record a deposit or full payment to issue a receipt"'}>🧾 Receipt</button>
+    <button type="button" class="btn bg-slate-200 dark:bg-slate-800" data-history-action="invoice" data-repair-id="${esc(r.id)}">Invoice</button>
+    <button type="button" class="btn bg-slate-200 dark:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed" data-history-action="receipt" data-repair-id="${esc(r.id)}" ${p.paid>0?'':'disabled title="Record a deposit or full payment to issue a receipt"'}>Receipt</button>
     <button type="button" class="btn bg-emerald-600 text-white" data-history-action="reopen" data-repair-id="${esc(r.id)}">↶ Reopen Repair</button>
    </div></article>`;
  }).join(''):'<p class="mini text-center p-8">No repairs match this history view.</p>';
@@ -1162,18 +921,19 @@ $('historyContainer').addEventListener('click',event=>{
 });
 function renderInvoicesList(){
  const q=($('invoiceSearchInput')?.value||'').trim().toLowerCase();
- const filtered=repairs.filter(r=>[r.invoice_number,r.id,r.customer_name,r.make_model,r.customer_phone].some(value=>String(value||'').toLowerCase().includes(q)));
+ const status=$('invoiceStatus').value;
+ const filtered=repairs.filter(r=>(status==='all'||(r.payment_status||'unpaid')===status)&&[r.invoice_number,r.id,r.customer_name,r.make_model,r.customer_phone].some(value=>String(value||'').toLowerCase().includes(q)));
  const container=$('invoicesListContainer');
  container.innerHTML=filtered.length?filtered.map(r=>{
    const p=payment(r);
    const number=receiptNumber(r),label=number||'Awaiting Cloud Sync';
    return `<article class="ajd-invoice-entry" aria-label="Documents for ${esc(r.customer_name)}">
      <span class="ajd-invoice-row-label">
-       <span class="ajd-invoice-no ${number?'':'ajd-invoice-pending'}">🧾 ${esc(label)}</span>
+       <span class="ajd-invoice-no ${number?'':'ajd-invoice-pending'}">${esc(label)}</span>
        <span class="ajd-invoice-name">${esc(r.customer_name)}</span>
-       <span class="ajd-invoice-description">${esc(r.make_model)} · ${money(p.total)} total · ${money(p.balance)} due</span>
+       <span class="ajd-invoice-description">${esc(r.make_model)} · ${money(p.total)} total · ${money(p.paid)} paid · ${money(p.balance)} due</span>
      </span>
-     <div class="ajd-invoice-actions"><button type="button" class="ajd-invoice-open" data-invoice-ticket="${esc(r.id)}" data-document-kind="invoice">📄 Invoice</button><button type="button" class="ajd-invoice-open ajd-invoice-receipt" data-invoice-ticket="${esc(r.id)}" data-document-kind="receipt" ${p.paid>0?'':'disabled title="Record a deposit or full payment to issue a receipt"'}>🧾 Receipt</button></div>
+     <div class="ajd-invoice-actions"><button type="button" class="ajd-invoice-open" data-invoice-ticket="${esc(r.id)}" data-document-kind="invoice">Invoice</button><button type="button" class="ajd-invoice-open ajd-invoice-receipt" data-invoice-ticket="${esc(r.id)}" data-document-kind="receipt" ${p.paid>0?'':'disabled title="Record a deposit or full payment to issue a receipt"'}>Receipt</button></div>
    </article>`;
  }).join(''):'<p class="mini text-center py-8">No matching invoices or receipts yet.</p>';
  container.onclick=e=>{

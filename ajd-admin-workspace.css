@@ -1,0 +1,105 @@
+/* Screen only. Keep the document canvas and print rules independent. */
+:root{--paper:#f4f5f8;--surface:#fff;--ink:#191b20;--muted:#565e6a;--edge:#181d281c;--blue:#075ab8;--chip:#e6f0ff;--rgb:255,255,255;--field-edge:#c5cad2}
+html.dark{--paper:#101113;--surface:#1d1e22;--ink:#f6f6f8;--muted:#b9bdc7;--edge:#ffffff20;--blue:#91c5ff;--chip:#203954;--rgb:30,31,35;--field-edge:#50535d}
+html.ultra-dark{--paper:#000;--surface:#0e0e0f}
+html:root body[data-page]{
+ --bg:var(--paper);--panel:var(--surface);--panel2:var(--paper);--text:var(--ink);--border:var(--edge);
+ --ajd-bg:var(--paper);--ajd-card:var(--surface);--ajd-elev:var(--paper);--ajd-text:var(--ink);--ajd-muted:var(--muted);--ajd-border:var(--edge);--ajd-link:var(--blue);
+ background:var(--paper)!important;color:var(--ink)!important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+body[data-page] [hidden]{display:none!important}
+html:root body[data-page] :is(.panel,.inv-item,.inv-empty),
+html:root body[data-active-tab] :is(#viewHistory,#viewStore,#viewInventory,#viewInvoices) .dark-card,
+html:root body :is(#intakePanel .ajd-entry-repair-card,.ajd-entry-shell,#productForm,#editRepairModal>.modal-inner,#accountSettingsModal>.modal-inner,#invoiceModal>.modal-inner,#repairDeclineDialog){
+ background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--edge)!important;border-radius:21px!important;box-shadow:none!important;min-width:0
+}
+html:root body :is(#intakeForm,#editRepairForm,#accountSettingsModal,#productForm,#viewHistory,#viewInvoices,#viewInventory,.ajd-entry-panel,#appContent,.inv-dialog) :is(.field,input:not([type=checkbox],[type=radio],[type=file],[type=range],[type=hidden]),select,textarea){
+ box-sizing:border-box;max-width:100%;min-width:0;border-radius:12px!important;color:var(--ink)!important;background:var(--paper)!important;border:1px solid var(--field-edge)!important;min-height:46px;font-size:16px!important;padding:10px 12px
+}
+body :is(#intakeForm,#editRepairForm,#productForm,#viewInventory,#viewInvoices,#appContent) :is(.grid,.flex,.tools-grid,.row)>*{min-width:0}
+html body :is(#intakePanel,#editRepairModal,#productForm,#viewInventory,#viewInvoices,.ajd-entry-panel,#accountSettingsModal) :is(.lbl,.mini,.ajd-receipt-toolbar-note){color:var(--muted)!important;font-size:13px;letter-spacing:0;text-transform:none;line-height:1.45}
+html body :is(#intakeForm,#editRepairForm,#productForm) .lbl{display:block;margin-bottom:6px;font-weight:600}
+html body :is(#intakeForm,#editRepairForm) :is(.bg-slate-100,.bg-slate-50){background:var(--paper)!important}
+html body :is(#intakePanel,#editRepairModal,#viewInvoices,#viewInventory,#viewStore,.ajd-entry-header,#appContent) :is(h2,h3){font-weight:650;letter-spacing:-.025em;line-height:1.25}
+html body :is(.ajd-entry-shell,#intakePanel,#editRepairModal,#accountSettingsModal,#viewInvoices,#viewInventory,#invoiceModal .ajd-receipt-buttons,.inv-toolbar,.inv-form-actions,#appContent) :is(.btn,button:not(.ajd-appearance-trigger),.button){
+ min-height:44px;font-weight:600;box-shadow:none;border-radius:16px;white-space:normal
+}
+html body :is(#intakeForm,#editRepairForm,#productForm,.ajd-entry-shell,#accountSettingsModal,#invoiceModal .ajd-receipt-buttons,#viewInventory,#viewInvoices,#appContent) :is(.btn.bg-blue-600,.btn.bg-emerald-600,.ajd-invoice-open:not(.ajd-invoice-receipt),#saveButton,#heroNewButton,#saveContacts,button[type=submit]:not(.secondary)){
+ background:#0963cb!important;color:white!important;border:0!important;box-shadow:none!important
+}
+html body :is(#intakePanel,#editRepairModal,#viewInventory,#viewInvoices,#invoiceModal,#appContent,.ajd-entry-shell) :is(.secondary,.btn.bg-slate-200,.ajd-invoice-receipt,.inv-hero-secondary){
+ background:var(--chip)!important;color:var(--blue)!important;border-color:transparent!important;box-shadow:none!important
+}
+html body :is(#invoiceModal,#viewInvoices,#appContent,.ajd-entry-shell) button:disabled{opacity:.52!important;cursor:not-allowed}
+.ajd-due,.ajd-doc-filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;font-size:14px;font-weight:600}
+.ajd-due{background:var(--paper);border-radius:14px;margin-top:14px;padding:14px}
+.ajd-due output,#editPickupBalanceDisplay{color:var(--blue)!important;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums}
+#viewInvoices .ajd-doc-filters select{width:auto;flex:0 1 220px}
+#viewInvoices .ajd-invoice-entry{background:var(--paper);color:var(--ink);border:1px solid var(--edge);border-radius:17px;box-shadow:none;transform:none;overflow-wrap:anywhere}
+#viewInvoices .ajd-invoice-description,#invoiceModal .ajd-receipt-toolbar-note{font-size:13px;color:var(--muted)}
+#viewInvoices .ajd-invoice-name{color:var(--ink);font-size:16px}
+#viewInvoices .ajd-invoice-no{color:var(--blue);font-size:13px}
+#invoiceModal .ajd-receipt-buttons,#viewInvoices .ajd-invoice-actions{display:flex;flex-wrap:wrap;gap:8px;max-width:100%}
+#invoiceModal .ajd-receipt-toolbar-title{color:var(--ink);font-size:18px}
+#invoiceModal .modal-inner{max-width:100%}
+#invoiceModal .ajd-receipt-buttons .btn,#viewInvoices .ajd-invoice-open{font-size:14px}
+html:root body[data-page]>header,.ajd-entry-shell>.ajd-entry-header,#invoiceModal .ajd-receipt-toolbar{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--edge)!important;box-shadow:none!important}
+html body[data-page]>header :is(#ajdMenuToggle,#ajdQuickLinksButton){background:var(--paper)!important;border:1px solid var(--edge)!important;color:var(--ink)!important;box-shadow:none!important}
+#invoiceModal .ajd-receipt-toolbar{padding:12px;border-radius:18px}
+html body[data-page] :is(.shop-heading,.inv-hero){display:block;background:none!important;border:0!important;box-shadow:none!important;color:var(--ink)!important;padding:12px 0!important;overflow:visible}
+html body[data-page] .inv-hero::before,html body[data-page] .inv-hero::after,.inv-stat-icon{display:none}
+html body[data-page] :is(.shop-heading h1,#invPageTitle){font-size:clamp(27px,4vw,36px);font-weight:700;line-height:1.2;letter-spacing:-.04em;color:var(--ink)!important;margin:0 0 12px}
+.shop-heading nav,.inv-hero-buttons{display:flex;flex-wrap:wrap;gap:8px}
+.shop-heading nav a,#appContent .inv-hero-secondary,#appContent #ajdAppearanceTrigger{display:inline-flex;align-items:center;min-height:44px!important;padding:8px 14px!important;border-radius:24px!important;color:var(--blue)!important;background:var(--surface)!important;border:1px solid var(--edge)!important;box-shadow:none!important;font-size:14px!important;font-weight:600;text-decoration:none}
+#appContent #appearance #ajdAppearanceTrigger{background:var(--chip)!important;justify-self:start}
+#appContent .panel{scroll-margin-top:95px}
+#appContent .panel:target{outline:2px solid var(--blue);outline-offset:2px}
+#appContent .inv-stat{padding:16px;min-width:0;overflow-wrap:anywhere}
+#appContent .inv-stat strong{color:var(--ink);font-size:clamp(21px,2.3vw,28px)}
+#appContent .inv-stat :is(p,small){color:var(--muted);letter-spacing:0;text-transform:none}
+#appContent .inv-stat:is(:before,:after){display:none}
+body[data-page] :focus-visible,.ajd-entry-shell :focus-visible{outline:3px solid var(--blue)!important;outline-offset:2px}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ html.ajd-glass-on body[data-page]>header.ajd-compact-header,html.ajd-glass-on body .ajd-entry-shell>.ajd-entry-header,html.ajd-glass-on body #invoiceModal .ajd-receipt-toolbar{
+ background:linear-gradient(150deg,#ffffff22,transparent 45%),rgba(var(--rgb),calc(.73 + var(--ajd-glass-alpha)))!important;
+ -webkit-backdrop-filter:saturate(165%) blur(22px)!important;backdrop-filter:saturate(165%) blur(22px)!important;box-shadow:inset 0 1px 1px #ffffff52,0 4px 16px #0000000d!important}
+}
+@media(max-width:650px){
+ #viewInvoices .ajd-invoice-entry{flex-direction:column;align-items:stretch;padding:14px}
+ #viewInvoices .ajd-invoice-actions button,#invoiceModal .ajd-receipt-buttons button{flex:1 1 40%}
+ #viewInvoices .ajd-doc-filters select{flex:1 1 100%}
+ html body #editRepairForm .grid:has(#editPaymentStatus){grid-template-columns:1fr}
+ html body #appContent .inv-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html body #appContent .inv-stat:last-child{grid-column:1/-1}
+ html body #appContent .inv-hero-buttons>*{min-width:0;max-width:100%;white-space:normal}
+ html body #appContent :is(.panel,.inv-toolbar,.inv-item,.tools-stack,.row)>*{min-width:0;max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}body[data-page] *,body .ajd-entry-shell *{animation:none!important;transition:none!important}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+ html.ajd-glass-on body[data-page]>header.ajd-compact-header,html.ajd-glass-on body .ajd-entry-shell>.ajd-entry-header,html.ajd-glass-on body #invoiceModal .ajd-receipt-toolbar{background:var(--surface)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+html body[data-page] .inv-hero{min-height:0!important}
+html body[data-page] .inv-hero-buttons{display:flex;flex-wrap:wrap;gap:10px}
+html body[data-page] .inv-hero-buttons>*{flex:0 1 auto!important;width:auto!important;min-height:44px!important;padding:10px 14px!important;font-size:14px!important}
+#campaignSettings{margin:14px 0;border-radius:18px;border:1px solid var(--edge);background:var(--surface)}
+#campaignSettings summary{padding:16px;cursor:pointer;font-weight:600;color:var(--blue)}
+#campaignSettings #ajdPromoManager{margin:0;box-shadow:none;border:none!important}
+#campaignSettings .ajd-promos-kicker{display:none}
+html body :is(#intakeForm,#editRepairForm) [id$="Buttons"]:has(.pct){display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:6px}
+html body :is(#intakeForm,#editRepairForm) .pct{background:var(--paper);color:var(--ink);border-color:var(--edge);font-size:13px}
+html body :is(#intakeForm,#editRepairForm) .pct.active{background:#0963cb;color:white}
+html body :is(#intakeForm,#editRepairForm,#editorForm) .ajdp-panel{background:var(--paper);color:var(--ink);border-color:var(--edge)}
+/* Keep the close action within reach on long repair forms. */
+#intakePanel .ajd-entry-repair-card>div:first-child,#editRepairModal .modal-inner>div:first-child{
+ position:sticky;top:0;z-index:5;background:var(--surface);border-radius:16px;padding:10px 12px;align-items:center;gap:8px
+}
+#intakePanel .ajd-entry-repair-card>div:first-child button,#editRepairModal .modal-inner>div:first-child button{min-height:44px;min-width:44px;flex-shrink:0}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ html.ajd-glass-on :is(#intakePanel .ajd-entry-repair-card,#editRepairModal .modal-inner)>div:first-child{
+ background:rgba(var(--rgb),calc(.75 + var(--ajd-glass-alpha)));backdrop-filter:blur(20px) saturate(155%);-webkit-backdrop-filter:blur(20px) saturate(155%);box-shadow:inset 0 1px #ffffff33,0 3px 12px #00000009
+ }
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+ html.ajd-glass-on :is(#intakePanel .ajd-entry-repair-card,#editRepairModal .modal-inner)>div:first-child{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+:is(#intakePanel,#editRepairModal) :is(input,select,textarea,button){scroll-margin-block:110px 24px}

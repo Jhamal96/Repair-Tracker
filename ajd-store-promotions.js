@@ -113,7 +113,9 @@ async function startAdmin(){
 const content=$('appContent');if(!content)return;
 const section=element('section','ajd-promo-manager panel');section.id='ajdPromoManager';
 section.innerHTML='<div class="ajd-promo-manager-head"><div><span class="ajd-promos-kicker">STORE CAMPAIGNS</span><h2>Featured products & advertising</h2><p>Choose published products for the animated top section of your customer store. Arrange your featured items, preview their actual images, and open or copy a direct storefront product link.</p></div><a href="/store#ajdFeatured" target="_blank" rel="noopener">↗ Preview Store</a></div><div class="ajd-promo-manager-controls"><label>Published product<select id="promoProduct"><option value="">Select a store item…</option></select></label><label>Headline (optional)<input id="promoHeadline" maxlength="100" placeholder="Featured this week"></label><label>Caption (optional)<input id="promoSubtitle" maxlength="240" placeholder="Short message for shoppers"></label><button id="promoAdd" type="button">＋ Feature Product</button></div><p id="promoStatus" role="status" aria-live="polite"></p><div id="promoSelected" class="ajd-promo-selected"></div>';
-content.insertBefore(section,content.children[1]||null);
+const campaigns=$('campaignSettings');
+if(campaigns) campaigns.append(section);
+else content.insertBefore(section,content.children[1]||null);
 
 const speedPanel=element('div','ajd-carousel-speed-settings');
 speedPanel.innerHTML='<div class="ajd-carousel-speed-heading"><strong>⏱ Carousel timing</strong><span>Choose how quickly slides change. Settings apply to the customer storefront.</span></div><div class="ajd-carousel-speed-fields"><label>Product photo carousel <select id="ajdProductSpeed" aria-label="Product photo carousel seconds"></select></label><label>Featured ad carousel <select id="ajdFeaturedSpeed" aria-label="Featured ad carousel seconds"></select></label><button type="button" id="ajdSaveSpeed">Save Timing</button></div><p id="ajdSpeedStatus" role="status" aria-live="polite"></p>';
