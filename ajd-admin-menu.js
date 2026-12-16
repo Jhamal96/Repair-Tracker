@@ -6,20 +6,20 @@
   const PAGE_TABS=new Set(['repairs','history','invoices','store','inventory']);
   const LABELS={repairs:'Repairs',todo:'To-do List',history:'Repair History',invoices:'Invoices & Receipts',store:'Customer Requests',inventory:'Store Management',parts:'Inventory Tracker',expenses:'Business Expenses',plans:'Planned Purchases',links:'Manage Links',editor:'Link Editor',sync:'Cloud Synchronization',settings:'Settings'};
   const sections=[
-    {name:'REPAIR WORKSPACE',items:[
+    {name:'Repairs',items:[
       {id:'repairs',icon:'💻',label:'Repairs',description:'Active repair tickets',tab:'repairs'},
       {id:'todo',icon:'☑',label:'To-do List',description:'Shop reminders, follow-ups & daily tasks',url:'/todo'},
       {id:'history',icon:'🗂️',label:'Repair History',description:'Picked-up & declined repairs; reopen anytime',tab:'history'},
       {id:'invoices',icon:'🧾',label:'Invoices & Receipts',description:'Send invoices and record payments',tab:'invoices'},
       {id:'store',icon:'📥',label:'Customer Requests',description:'New inquiries and orders',tab:'store'}
     ]},
-    {name:'BUSINESS & INVENTORY',items:[
+    {name:'Business & inventory',items:[
       {id:'parts',icon:'📦',label:'Inventory Tracker',description:'Parts, accessories & stock alerts',url:'/inventory'},
       {id:'inventory',icon:'🛍️',label:'Store Management',description:'Products, prices and stock',tab:'inventory'},
       {id:'expenses',icon:'💼',label:'Business Expenses',description:'Track spending and export',url:'/expenses'},
       {id:'plans',icon:'🛒',label:'Planned Purchases',description:'Shopping wish list and budget',url:'/planned-purchases'}
     ]},
-    {name:'ADMIN & SETTINGS',items:[
+    {name:'Admin & settings',items:[
       {id:'links',icon:'🔗',label:'Manage Links',description:'View, organize & remove shortcuts',url:'/links'},
       {id:'editor',icon:'✎',label:'Link Editor',description:'Add or edit a shortcut',url:'/link-editor'},
       {id:'sync',icon:'☁️',label:'Cloud Synchronization',description:'Monitor & publish pending updates',url:'/cloud-sync'},
@@ -31,7 +31,7 @@
       {id:'backup',icon:'⬇️',label:'Export Backup',description:'Save a local copy of your data',action:'backup',mainOnly:true},
       {id:'signout',icon:'↪️',label:'Sign Out',description:'Lock your admin dashboard',action:'signout',mainOnly:true}
     ]},
-    {name:'CUSTOMER-FACING PAGES',items:[
+    {name:'Customer pages',items:[
       {id:'storefront',icon:'🏪',label:'Public Storefront',description:'View the customer store',url:'/store'},
       {id:'request',icon:'🔧',label:'Request a Repair',description:'Customer service form',url:'/request'},
       {id:'tracking',icon:'📦',label:'Track a Repair',description:'Customer ticket lookup',url:'/track'}
@@ -50,12 +50,42 @@
       document.documentElement.classList.add('ajd-installed');
     }
   }
+  const paths={
+    repairs:'M8 2h8q2 0 2 2v16q0 2-2 2H8q-2 0-2-2V4q0-2 2-2M11 18h2',
+    todo:'M20 11v9H4V4h11M9 10l3 3 9-9',
+    history:'M3 5v5h5M3 10a9 9 0 1 1 2 8M12 7v6l3 2',
+    invoices:'M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6M9 12h4',
+    store:'M3 13l3-9h12l3 9v7H3zM3 13h5l2 3h4l2-3h5',
+    parts:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5',
+    inventory:'M3 10l2-6h14l2 6q-2 4-6 1-3 3-6 0-4 3-6-1M5 13v7h14v-7M10 20v-5h4v5',
+    expenses:'M3 5h18v14H3zM3 10h18M7 15h3',
+    plans:'M2 4h3l3 12h11l3-9H6M10 20h.2M18 20h.2',
+    links:'M10 14l4-4M8 10l-3 3a4 4 0 0 0 6 6l3-3M16 14l3-3a4 4 0 0 0-6-6l-3 3',
+    editor:'M4 16L17 3l4 4-13 13-5 1zM14 6l4 4',
+    sync:'M20 4v6h-6M20 10a8 8 0 0 0-15-2M4 20v-6h6M4 14a8 8 0 0 0 15 2',
+    settings:'M4 7h4m5 0h7M4 17h8m5 0h3M8 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M12 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0',
+    notifications:'M4 17h16l-2-4V9a6 6 0 1 0-12 0v4zM10 20q2 3 4 0',
+    downloads:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+    account:'M8 8a4 4 0 1 0 8 0 4 4 0 1 0-8 0M4 21a8 6 0 0 1 16 0',
+    install:'M4 4h16v16H4zM7 12h10M12 7v10',
+    backup:'M12 15V3M7 8l5-5 5 5M4 14v6h16v-6',
+    signout:'M10 4H4v16h6M9 12h12m-5-5 5 5-5 5',
+    request:'M5 3h14v18H5zM8 12h8M12 8v8',
+    search:'M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0M15 15l6 6'
+  };
+  paths.storefront=paths.inventory;paths.tracking=paths.search;
+  function lineIcon(key){
+    const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+    for(const [k,v] of Object.entries({width:21,height:21,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':1.7,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))svg.setAttribute(k,v);
+    path.setAttribute('d',paths[key]||paths.links);svg.append(path);return svg;
+  }
   function isDrawerOpen(){return document.body.classList.contains('ajd-menu-open')}
   function setDrawer(open,restoreFocus=true){
     if(!drawer)return;
     if(open&&isMain&&document.body.classList.contains('admin-locked'))return;
     if(open){
       previousFocus=document.activeElement;
+      search.value='';filterMenu();drawer.querySelector('.ajd-drawer-scroll').scrollTop=0;
       window.AJDCloudHealth?.closePanel();
       closeLegacyPanels();
       document.body.classList.add('ajd-menu-open');
@@ -209,7 +239,7 @@
     };
     const drawQuickLinks=()=>{
       quickPanel.replaceChildren();
-      const heading=make('div','ajd-quick-links-header','🔗 Quick Links');quickPanel.appendChild(heading);
+      const heading=make('div','ajd-quick-links-header','Quick links');quickPanel.appendChild(heading);
       let saved=[];
       try{const parsed=JSON.parse(localStorage.getItem('ajd_managed_links_v1')||'[]');if(Array.isArray(parsed))saved=parsed}catch(_){}
       if(!saved.length)saved=[
@@ -265,7 +295,7 @@
     logo.alt="AJD's Wireless Repairs logo";
     logo.width=45;logo.height=45;logo.decoding='async';
     const brandCopy=make('div');
-    brandCopy.append(make('strong','',"AJD's Wireless Repairs"),make('p','','Admin Command Center'));
+    brandCopy.append(make('strong','',"AJD's Wireless Repairs"),make('p','','Admin menu'));
     const close=make('button','ajd-drawer-close');
     close.id='ajdMenuClose';close.type='button';close.setAttribute('aria-label','Close navigation menu');
     const closeIcon=document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -283,7 +313,7 @@
     close.appendChild(closeIcon);
     brand.append(logo,brandCopy,close);
     const searchWrap=make('label','ajd-drawer-search');
-    searchWrap.append(make('span','', '⌕'));
+    searchWrap.append(lineIcon('search'));
     search=make('input');
     search.id='ajdMenuSearch';search.type='search';search.autocomplete='off';
     search.placeholder='Search tools and pages…';search.setAttribute('aria-label','Search menu options');
@@ -301,7 +331,7 @@
         node.dataset.ajdId=item.id;
         node.dataset.ajdSearch=(item.label+' '+item.description+' '+group.name).toLocaleLowerCase();
         if(item.installedOnly)node.setAttribute('data-ajd-install','');
-        node.append(make('span','ajd-menu-icon',item.icon));
+        const icon=make('span','ajd-menu-icon');icon.append(lineIcon(item.id));node.append(icon);
         const copy=make('span','ajd-menu-text');
         copy.append(make('b','',item.label),make('small','',item.description));
         node.append(copy,make('span','ajd-menu-chevron','›'));
