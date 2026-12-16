@@ -72,6 +72,7 @@
    setText('todoSyncStatus',busy?'Saving your change…':loading?'Refreshing your list…':errorText?'Could not sync. Your last loaded list is shown.':loaded?'Saved securely · '+tasks.length+' task'+(tasks.length===1?'':'s'):'Loading your tasks…');
   }
   if(isMain&&dialog){
+   if(loaded&&!open.length)closePopup();
    const menuCount=document.querySelector('[data-ajd-id="todo"] .ajd-menu-chevron');
    if(menuCount)menuCount.textContent=loaded?String(open.length):'›';
    setText('todoPopupSummary',loaded?(open.length?open.length+' open task'+(open.length===1?'':'s')+' for your shop'+(open.filter(overdue).length?' · '+open.filter(overdue).length+' overdue':'')+'. Check off anything you finish.':'You’re all caught up. Keep your next shop reminder here.'):'Let’s check what’s on your list.');
@@ -82,7 +83,7 @@
  }
  async function refresh(){
   if(!active||!authorized()||busy)return;
-  const epoch=generation,version=++readVersion;loading=true;render();
+  const epoch=generation,version=++readVersion;let success=false;loading=true;render();
   try{
    const sb=client();if(!sb)throw Error('The connection is unavailable.');
    // Page through the API limit instead of silently hiding older tasks.
@@ -93,13 +94,19 @@
     rows.push(...(data||[]));if(!data||data.length<500)break;start+=500;
    }
    if(epoch!==generation||version!==readVersion||!authorized())return;
+   // Only newly opened tasks should interrupt a dismissed dashboard during polling.
+   if(isMain&&loaded){
+    const known=new Set(tasks.filter(t=>!t.completed).map(t=>t.id));
+    if(rows.some(t=>!t.completed&&!known.has(t.id)))popupRequested=true;
+   }
    tasks=rows;loaded=true;
    if(errorText)notify('');
+   success=true;
   }catch(error){
    if(epoch!==generation||version!==readVersion||!authorized())return;
    notify('Your to-do list could not refresh. Check your connection and retry. '+(error.message||''),true);
   }finally{
-   if(epoch===generation&&version===readVersion&&authorized()){loading=false;render();maybeShowPopup()}
+   if(epoch===generation&&version===readVersion&&authorized()){loading=false;render();if(success)maybeShowPopup()}
   }
  }
  async function mutate(id,changes,kind='update'){
@@ -151,22 +158,25 @@
   const retry=node('button','↻ Retry','todo-popup-retry');retry.id='todoPopupRetry';retry.type='button';retry.hidden=true;retry.addEventListener('click',()=>{void refresh()});
   const progress=node('p',undefined,'todo-popup-loading');progress.id='todoPopupLoading';progress.setAttribute('role','status');
   const list=node('div',undefined,'todo-list');list.id='todoPopupList';
-  const note=node('p','This reminder returns whenever you open the dashboard or come back to Repairs.','todo-popup-note');body.append(feedback,retry,progress,list,note);
+  const note=node('p','Only unfinished tasks appear here.','todo-popup-note');body.append(feedback,retry,progress,list,note);
   const foot=node('div',undefined,'todo-popup-footer');const manage=node('a','＋ Add / Edit Tasks');manage.href='/todo';const done=node('button','Continue to Dashboard');done.id='todoPopupContinue';done.type='button';done.addEventListener('click',closePopup);foot.append(manage,done);dialog.append(head,summary,body,foot);document.body.append(dialog);
   dialog.addEventListener('close',()=>{if(returnFocus?.isConnected&&!document.body.classList.contains('admin-locked'))returnFocus.focus({preventScroll:true})});
  }
  function closePopup(){if(dialog?.open)dialog.close()}
  function maybeShowPopup(){
-  if(!isMain||!popupRequested||!active||!authorized()||document.visibilityState==='hidden')return;
+  if(!isMain||!loaded||!active||!authorized())return;
+  if(!tasks.some(task=>!task.completed)){popupRequested=false;return}
+  if(!popupRequested||document.visibilityState==='hidden')return;
+  if(document.querySelector('dialog[open]:not(#ajdTodoReminder),.modal:not(.hidden),.ajd-entry-overlay:not([hidden]),#intakePanel:not(.hidden)'))return;
   popupRequested=false;
   if(!dialog.open){returnFocus=document.activeElement;dialog.showModal()}
  }
  function requestPopup(){
-  popupRequested=true;if(!active||!authorized())return;maybeShowPopup();void refresh();
+  popupRequested=true;if(!active||!authorized())return;void refresh();
  }
  function checkAccess(){
   const allowed=authorized();
-  if(allowed&&!active){active=true;generation++;loaded=false;errorText='';render();maybeShowPopup();void refresh()}
+  if(allowed&&!active){active=true;generation++;loaded=false;errorText='';render();void refresh()}
   else if(!allowed&&active){
    active=false;generation++;readVersion++;tasks=[];loaded=false;loading=false;busy=false;popupRequested=isMain;closePopup();resetForm();
    for(const id of ['todoList','todoPopupList'])$(id)?.replaceChildren();
@@ -192,7 +202,7 @@
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){checkAccess();if(isMain)requestPopup();else void refresh()}});
   window.addEventListener('online',()=>{if(active)void refresh()});
   window.addEventListener('storage',event=>{if(event.key==='ajd_todos_changed'&&active)void refresh()});
-  refreshTimer=setInterval(()=>{if(active&&document.visibilityState==='visible'&&(isEditor||dialog?.open))void refresh()},30000);
+  refreshTimer=setInterval(()=>{if(active&&document.visibilityState==='visible'&&(isEditor||dialog?.open||document.body.dataset.activeTab==='repairs'))void refresh()},30000);
   window.addEventListener('pagehide',()=>{if(dialog?.open)dialog.close()});
   checkAccess();
  }
