@@ -65,47 +65,7 @@ html:not(.dark) #orderForm .purchase-form-status.is-success{color:#047857}
 #orderForm .ajd-honeypot{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;overflow:hidden!important;pointer-events:none!important}
 #orderForm #sendBtn:disabled{cursor:not-allowed;opacity:.65}
 @media(max-width:550px){#orderForm.modal{padding:18px;max-height:94dvh}}
-</style><script>try{if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||navigator.userAgent.includes('AJD-Android-App'))document.documentElement.classList.add('ajd-installed')}catch(e){}</script><link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AJD's Wireless Repairs"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" sizes="180x180" href="/admin-icon-192.png?v=20261024-logo2"><link rel="stylesheet" href="./ajd-public-refresh.css"><link rel="stylesheet" href="/ajd-logo.css?v=20261026-home1"><link rel="stylesheet" href="/ajd-store-cart.css?v=20261106-centered1"><script src="/ajd-store-cart.js?v=optional-email-20261024-cart1" defer></script>
-<!-- AJD opening animation: decorative and never blocks the page. -->
-<style>
-:root{--ajd-open-bg:#f1f7fa;--ajd-open-glow:#cde6ef;--ajd-open-accent:#287e9a;--ajd-open-ink:#173648;}
-@media(prefers-color-scheme:dark){
-  :root:not([data-theme="light"]):not([data-appearance="light"]){--ajd-open-bg:#111b23;--ajd-open-glow:#287e9a44;--ajd-open-ink:#f2f4f7;}
-}
-:root[data-theme="dark"],:root[data-appearance="dark"],:root.dark{--ajd-open-bg:#111b23;--ajd-open-glow:#287e9a44;--ajd-open-ink:#f2f4f7;}
-:root[data-theme="ultra-dark"],:root[data-theme="ultra"],:root[data-appearance="ultra-dark"],:root.ultra-dark{--ajd-open-bg:#050505;--ajd-open-glow:#287e9a33;--ajd-open-ink:#f5f5f5;}
-.ajd-opening{display:none;}
-html.ajd-opening-enabled .ajd-opening{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 36%,var(--ajd-open-glow),transparent 43%),var(--ajd-open-bg);color:var(--ajd-open-ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;animation:ajd-opening-exit 1.55s ease forwards;}
-.ajd-opening-inner{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:min(90vw,480px);padding:24px;animation:ajd-opening-rise .68s cubic-bezier(.2,.8,.2,1) both;}
-.ajd-opening-art{position:relative;display:grid;place-items:center;width:116px;height:116px;margin-bottom:22px;}
-.ajd-opening-art:before,.ajd-opening-art:after{content:"";position:absolute;inset:4px;border:1px solid var(--ajd-open-accent);border-radius:37%;opacity:.18;animation:ajd-opening-orbit 1.4s ease-out both;}
-.ajd-opening-art:after{inset:-6px;border-radius:42%;opacity:.10;animation-delay:.08s;}
-.ajd-opening-mark{position:relative;display:grid;place-items:center;width:86px;height:86px;border-radius:25px;background:var(--ajd-open-bg);box-shadow:0 14px 36px #0002;overflow:hidden;animation:ajd-opening-mark .8s cubic-bezier(.2,.8,.2,1) both;}
-.ajd-opening-fallback{font-weight:850;font-size:22px;letter-spacing:-.07em;color:var(--ajd-open-accent);}
-.ajd-opening-mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--ajd-open-bg);}
-.ajd-opening-mark svg{width:50px;height:50px;stroke:var(--ajd-open-accent);}
-.ajd-opening-name{font-size:clamp(22px,5vw,31px);font-weight:800;line-height:1.12;letter-spacing:-.045em;}
-.ajd-opening-caption{margin-top:9px;opacity:.68;font-size:13px;line-height:1.4;}
-.ajd-opening-dots{display:flex;gap:6px;margin-top:21px;color:var(--ajd-open-accent);}
-.ajd-opening-dots i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.34;animation:ajd-opening-dot .8s ease-in-out infinite alternate;}
-.ajd-opening-dots i:nth-child(2){animation-delay:.13s}.ajd-opening-dots i:nth-child(3){animation-delay:.26s}
-@keyframes ajd-opening-exit{0%,68%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
-@keyframes ajd-opening-rise{from{opacity:0;transform:translateY(11px)}to{opacity:1;transform:translateY(0)}}
-@keyframes ajd-opening-mark{from{opacity:0;transform:scale(.87) rotate(-4deg)}to{opacity:1;transform:scale(1) rotate(0)}}
-@keyframes ajd-opening-orbit{from{opacity:0;transform:scale(.8) rotate(-12deg)}to{transform:scale(1) rotate(8deg)}}
-@keyframes ajd-opening-dot{to{opacity:1;transform:translateY(-3px)}}
-@media(prefers-reduced-motion:reduce),print{html.ajd-opening-enabled .ajd-opening{display:none!important;}}
-</style>
-<script>
-(function(){
-  try {
-    if ((window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || /Electron\//i.test(navigator.userAgent)) return;
-    if (document.referrer && new URL(document.referrer).origin === location.origin) return;
-    document.documentElement.classList.add('ajd-opening-enabled');
-  } catch (_) { /* The page works normally if the optional animation cannot start. */ }
-})();
-</script>
-
+</style><script>try{if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||navigator.userAgent.includes('AJD-Android-App'))document.documentElement.classList.add('ajd-installed')}catch(e){}</script><link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AJD's Wireless Repairs"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" sizes="180x180" href="/admin-icon-192.png?v=20261024-logo2"><link rel="stylesheet" href="/ajd-logo.css?v=20261026-home1"><link rel="stylesheet" href="/ajd-store-cart.css?v=20261106-centered1"><script src="/ajd-store-cart.js?v=optional-email-20261024-cart1" defer></script>
 <script data-ajd-appearance-v2>
 /* AJD appearance controls: device-local only; never touches app records. */
 (() => {
@@ -119,7 +79,7 @@ html.ajd-opening-enabled .ajd-opening{position:fixed;inset:0;z-index:2147483647;
   const nativeModes = {
     break:{key:'theme_pref',ultra:'ultra-dark',fallback:'auto',selector:'#theme-select'},
     study:{key:'study_brightness_mode',ultra:'ultra-dark',fallback:'system',selector:'#study-appearance-select'},
-    repair:{key:'ajd_theme_preference',ultra:'ultra-dark',fallback:'dark',selector:'#themeMode, #themeSelectSetting'},
+    repair:{key:'ajd_theme_preference',ultra:'ultra-dark',fallback:'system',selector:'#themeMode, #themeSelectSetting'},
     hub:{key:'theme_pref',ultra:'ultra-dark',fallback:'system',selector:'#theme-select'},
     download:{key:'ajd-download-theme',ultra:'ultra',fallback:'system',selector:'.theme-select'},
     garage:{key:'garage_appearance_v1',ultra:'ultra-dark',fallback:'system',selector:'#garageAppearanceSelect'},
@@ -329,8 +289,9 @@ html.ajd-opening-enabled .ajd-opening{position:fixed;inset:0;z-index:2147483647;
     if (document.getElementById('ajdAppearanceTrigger')) return;
     const button=document.createElement('button');button.type='button';button.id='ajdAppearanceTrigger';
     button.className='ajd-appearance-trigger';button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls','ajdAppearanceDialog');
-    button.textContent='⚙';button.title='Appearance settings';button.setAttribute('aria-label','Appearance settings: Liquid Glass and AMOLED');button.addEventListener('click',openAppearance);
+    button.innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0M13 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg>';button.title='Appearance settings';button.setAttribute('aria-label','Appearance settings: Liquid Glass and AMOLED');button.addEventListener('click',openAppearance);
     let mounted=false;
+    const slot=document.querySelector('#storeSettings');if(slot){slot.append(button);mounted=true;}
     if (app === 'finance') {
       const view=document.getElementById('mainSettingsView');
       if(view){const card=document.createElement('div');card.id='ajdAppearanceSettingsCard';card.className='settings-card';card.innerHTML='<div class="settings-card-heading"><h3>✨ Liquid Glass &amp; AMOLED</h3><p>Adjust glass transparency or choose a true-black background on this device.</p></div><p class="settings-muted-note" id="ajdAppearanceSummary"></p>';card.appendChild(button);view.prepend(card);mounted=true;}
@@ -379,17 +340,124 @@ html.ajd-opening-enabled .ajd-opening{position:fixed;inset:0;z-index:2147483647;
 })();
 </script>
 
-<link rel="stylesheet" href="/ajd-store-promotions.css?v=20261106-speed1"><script src="/ajd-store-promotions.js?v=20261106-speed1" defer></script></head><body class="ajd-public ajd-public-store">
-<div class="ajd-opening" aria-hidden="true"><div class="ajd-opening-inner">
-  <div class="ajd-opening-art"><div class="ajd-opening-mark"><span class="ajd-opening-fallback">AJD</span><img src="/ajd-logo.svg" alt="" onerror="this.style.display='none'"></div></div>
-  <div class="ajd-opening-name">AJD&#x27;s Wireless Repairs</div>
-  <div class="ajd-opening-caption">Here for every device.</div>
-  <div class="ajd-opening-dots"><i></i><i></i><i></i></div>
-</div></div>
-
-<header><div class="wrap"><nav><div class="brand"><a class="ajd-home-link" href="/store" aria-label="Back to customer store" title="Back to customer store"><img class="logo ajd-brand-mark" src="/ajd-logo.svg?v=20261024-logo2" width="52" height="52" alt="AJD's Wireless Repairs logo" decoding="async"></a><div><strong>AJD's Wireless Repairs</strong><div class="muted small">Devices • Repairs • Accessories</div></div></div><div class="install-actions"><a href="tel:7869707779" data-shop-tel>☎ <span data-shop-phone>786-970-7779</span></a><button id="cartHeaderButton" class="ajd-cart-header" type="button" aria-label="Open shopping cart"><span aria-hidden="true">🛒</span><span>Cart</span><span id="cartBadge" class="ajd-cart-badge">0</span></button><button id="installStoreButton" type="button" onclick="installStoreApp()" aria-label="Install AJD's Wireless Repairs app">⬇ Install App</button></div></nav></div></header><nav class="ajd-site-nav " aria-label="Customer site navigation"><span class="ajd-nav-kicker">AJD • SERVICE HUB</span><div class="ajd-site-nav-links"><a href="/store" aria-current="page">⌂ Store</a><a href="/request">✦ Repair Request</a><a href="/track">▣ Track Repair</a></div></nav>
-<main class="wrap"><section class="hero" aria-labelledby="ajdStoreHeroTitle"><div class="ajd-hero-copy"><span class="ajd-hero-badge">WELCOME TO OUR TECH STORE</span><h1 id="ajdStoreHeroTitle">Good tech.<br>Great service.<br><span style="color:#67e8f9">That's AJD.</span></h1><p class="muted">Discover phones, tablets, laptops, and everyday accessories. Browse the latest items we have listed, then send a purchase request and we'll follow up to confirm availability.</p><div class="ajd-public-actions"><a class="ajd-primary" href="#shopProducts">Explore Products <span aria-hidden="true">↗</span></a><a class="ajd-secondary" href="/request">Request a Repair →</a></div><div class="ajd-trust-list" aria-label="Shopping features"><span>✓ Product details</span><span>✓ Availability updates</span><span>✓ Request before buying</span></div></div><div class="ajd-device-stage" aria-hidden="true"><div class="ajd-device-orbit"></div><div class="ajd-device-phone"><div class="ajd-device-screen"><span class="ajd-device-icon">✦</span></div></div><div class="ajd-floating-note one"><b>✦</b> Phones &amp; tablets</div><div class="ajd-floating-note two"><b>✓</b> Repairs &amp; accessories</div></div></section>
-<div class="ajd-feature-bar" aria-label="How AJD helps"><div class="ajd-feature"><span class="ajd-feature-icon">📱</span><div><strong>Find your next device</strong><small>Browse available tech and accessories.</small></div></div><div class="ajd-feature"><span class="ajd-feature-icon">🔧</span><div><strong>Need something repaired?</strong><small>Tell us about the issue online.</small></div></div><div class="ajd-feature"><span class="ajd-feature-icon">📦</span><div><strong>Stay in the loop</strong><small>Check progress using your repair ticket.</small></div></div></div><div class="ajd-shop-heading"><h2 id="shopProducts">Explore our collection</h2><p class="muted small">Browse products and request what catches your eye</p></div><div class="filters"><input id="search" placeholder="Search phones, tablets, accessories..." aria-label="Search products"><select id="category" aria-label="Filter category"><option value="all">All categories</option></select><select id="brandFilter" aria-label="Filter by manufacturer"><option value="all">All brands</option></select></div><p class="muted small" id="cloudStatus">Loading products from our store…</p><div id="products" class="grid"></div></main>
+<link rel="stylesheet" href="/ajd-store-promotions.css?v=20261106-speed1"><script src="/ajd-store-promotions.js?v=20261106-speed1" defer></script><style>
+/* Storefront shares the admin palette. Keep product photos and prices opaque. */
+:root{--page:#f4f5f8;--surface:#fff;--surface-raised:#fafbfc;--text:#191b20;--muted:#565e6a;--border:#181d281c;--border-strong:#c5cad2;--accent:#075ab8;--accent-text:#075ab8;--accent-soft:#e6f0ff;--glass:255,255,255}
+html.dark{--page:#101113;--surface:#1d1e22;--surface-raised:#26282d;--text:#f6f6f8;--muted:#b9bdc7;--border:#ffffff20;--border-strong:#50535d;--accent:#1265cc;--accent-text:#91c5ff;--accent-soft:#203954;--glass:30,31,35}
+html.ultra-dark{--page:#000;--surface:#0e0e0f}
+body,button{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body>header{background:var(--surface);backdrop-filter:none;z-index:3}
+body>header .wrap{padding-block:12px}
+.brand strong,h1,h3,.price{letter-spacing:-.035em}
+.brand .small{margin-top:3px}
+#cartHeaderButton,#storeSettings button{border-radius:30px!important;min-height:44px!important;box-shadow:none}
+#cartHeaderButton{background:var(--accent);font-weight:600}
+#cartHeaderButton span:first-child{display:flex}
+#storeSettings button{color:var(--text)!important;background:var(--page)!important;width:44px!important;font-size:21px!important;padding:0!important}
+@media(prefers-reduced-transparency:no-preference){
+ html.ajd-glass-on body.ajd-public-store>header{background:rgba(var(--glass),calc(.62 + var(--ajd-glass-alpha)))!important;backdrop-filter:blur(22px) saturate(150%)!important;-webkit-backdrop-filter:blur(22px) saturate(150%)!important;box-shadow:inset 0 1px #ffffff44,0 4px 24px #1017240a}
+ html.ajd-glass-on body.ajd-public-store>header *{text-shadow:none!important}
+}
+.service,.utilities{display:flex;align-items:center;gap:20px;font-size:14px;font-weight:600}
+.service{justify-content:flex-start;padding-block:10px}
+.service>a,.utilities>*{color:var(--muted);min-height:44px;display:inline-flex;align-items:center}
+.service [aria-current]{background:var(--accent-soft);color:var(--accent-text);padding:0 18px;border-radius:24px}
+.utilities{margin-left:auto}
+#installStoreButton,#resetFilters{color:var(--accent-text);background:none;padding:0;font-weight:600}
+main.wrap{padding-top:8px}
+#ajdFeatured{margin:0 0 30px}
+#ajdFeatured[hidden],.ajd-promos-heading{display:none}
+#ajdFeatured .ajd-promo-card{background:radial-gradient(ellipse at 22% 40%,var(--accent-soft),transparent 60%),var(--surface);color:var(--text);border:1px solid var(--border);min-height:0}
+#ajdFeatured .ajd-promo-carousel{background:var(--surface)}
+#ajdFeatured .ajd-promo-card:before{display:none}
+#ajdFeatured .ajd-promo-art{min-height:0;padding:24px}
+#ajdFeatured .ajd-promo-art img{height:265px;border-radius:18px;filter:none}
+#ajdFeatured .ajd-promo-copy{padding:32px 32px 54px 0}
+#ajdFeatured .ajd-promo-label{color:var(--accent-text);font-size:12px}
+#ajdFeatured h3{font-size:clamp(26px,3vw,40px);margin:10px 0}
+#ajdFeatured p{color:var(--muted);-webkit-line-clamp:2;margin:0}
+#ajdFeatured .ajd-promo-actions{justify-content:flex-start}
+#ajdFeatured .ajd-promo-actions button,.card .ajd-store-card-actions button{background:var(--accent);color:white;border:0;min-height:44px;font-size:14px;font-weight:600;border-radius:24px}
+#ajdFeatured .ajd-promo-actions .ajd-promo-secondary,.card .ajd-store-card-actions button+button{background:var(--accent-soft);color:var(--accent-text)}
+.intro h1{font-size:clamp(26px,3.2vw,38px);margin:12px 0 6px}
+.intro p{line-height:1.5;margin:0;font-size:15px}
+.filters{grid-template-columns:2fr 1fr 1fr;margin-bottom:0}
+.filters>*{min-width:0}
+.lookup{position:relative}
+.lookup svg{position:absolute;left:15px;top:14px;color:var(--muted)}
+#search{padding-left:44px}
+.filters :is(input,select){background:var(--surface);height:48px;border-radius:15px}
+.summary{display:flex;align-items:center;justify-content:space-between;min-height:50px}
+#resetFilters{min-height:44px}
+.empty{grid-column:1/-1}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.card{min-width:0;overflow-wrap:anywhere;border-radius:22px;box-shadow:0 4px 16px #171e3205}
+.card .ajd-gallery-stage,.card img.photo{background:var(--surface-raised)}
+.card img.photo{height:240px;padding:14px}
+.cardbody{padding:20px;gap:8px}
+.card h3{font-size:21px}
+.status.sold{background:var(--page);color:var(--muted)}
+.price{font-weight:650;color:var(--text);margin:6px 0}
+.card .ajd-product-details-button{border:none;color:var(--accent-text);margin:0}
+.card .ajd-store-card-actions{grid-template-columns:1fr 1fr}
+.card .ajd-store-card-actions:empty{display:none}
+#shopProducts{scroll-margin-top:100px}
+@media(hover:hover){
+ .card:hover{border-color:var(--border-strong);box-shadow:0 8px 25px #141c300c}
+ button:enabled:hover{filter:brightness(.93)}
+}
+@media(max-width:760px){
+ .wrap{padding-inline:14px}
+ .utilities{width:100%;justify-content:space-between}
+ .service{gap:0;justify-content:space-between;padding-block:5px}
+ .service [aria-current]{padding:0 12px}
+ .filters{grid-template-columns:1fr 1fr;gap:8px}
+ .lookup{grid-column:1/-1}
+ #ajdFeatured{margin-bottom:20px}
+ #ajdFeatured .ajd-promo-card{grid-template-columns:1fr}
+ #ajdFeatured .ajd-promo-art{padding:12px}
+ #ajdFeatured .ajd-promo-art img{height:165px}
+ #ajdFeatured .ajd-promo-copy{padding:8px 16px 20px;align-items:center;text-align:center}
+ #ajdFeatured .ajd-promo-card:has(~.ajd-promo-card) .ajd-promo-copy,#ajdFeatured .ajd-promo-card+.ajd-promo-card .ajd-promo-copy{padding-bottom:66px}
+ #ajdFeatured .ajd-promo-actions{justify-content:center}
+ #ajdFeatured .ajd-promo-actions button{padding:10px}
+}
+@media(max-width:550px){
+ body>header nav{flex-wrap:nowrap;gap:6px}
+ .brand{gap:7px}
+ .brand strong{font-size:16px}
+ .brand .small,#cartHeaderButton span:nth-child(2){display:none}
+ .brand .ajd-brand-mark{width:36px;height:36px;border-radius:10px}
+ .install-actions{flex-wrap:nowrap;gap:5px}
+ #cartHeaderButton{padding:8px 10px;gap:5px}
+ .service,.utilities{font-size:13px}
+ .utilities{gap:6px}
+ .grid{grid-template-columns:1fr}
+}
+.utilities>*{gap:6px}
+#ajdFeatured .ajd-promo-dot[aria-current=true]{background:#bfdbff}
+#ajdFeatured .ajd-promo-cta{font-variant-emoji:text}
+#search{scroll-margin-top:110px}
+.service .find{color:var(--accent-text)}
+@media(max-width:760px){
+ .utilities{width:auto;margin:0}
+ .utilities a{display:none}
+ .service .find{display:none}
+}
+@media(max-width:390px){
+ .service [aria-current]{padding:0 7px}
+ .service,.utilities,#installStoreButton{font-size:12px}
+ .utilities svg{display:none}
+}
+@media(max-width:350px){.utilities{width:100%;justify-content:end}.utilities a{display:flex;margin-right:auto}}
+</style></head><body class="ajd-public ajd-public-store">
+<header><div class="wrap"><nav><div class="brand"><a class="ajd-home-link" href="/store" aria-label="Back to customer store" title="Back to customer store"><img class="logo ajd-brand-mark" src="/ajd-logo.svg?v=20261024-logo2" width="52" height="52" alt="AJD's Wireless Repairs logo" decoding="async"></a><div><strong>AJD's Wireless Repairs</strong><div class="muted small">Devices &amp; accessories</div></div></div><div class="install-actions"><button id="cartHeaderButton" class="ajd-cart-header" type="button" aria-label="Open shopping cart"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16l1 14H3L4 7ZM8 10V6a4 4 0 0 1 8 0v4"/></svg></span><span>Cart</span><span id="cartBadge" class="ajd-cart-badge" aria-live="polite">0</span></button><div id="storeSettings"></div></div></nav></div></header><nav class="wrap service" aria-label="Customer navigation">
+<a href="/store" aria-current="page">Store</a><a class="find" href="#search">Search</a><a href="/request">Request repair</a><a href="/track">Track repair</a>
+<div class="utilities"><a href="tel:7869707779" data-shop-tel><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4Q5 22 3 4Z"/></svg><span data-shop-phone>786-970-7779</span></a><button id="installStoreButton" type="button" onclick="installStoreApp()" aria-label="Install AJD's Wireless Repairs app"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Install</button></div></nav>
+<main class="wrap">
+<div class="intro"><h1 id="shopProducts">Shop devices &amp; accessories</h1>
+<p class="muted">Add items to your cart or request one directly. We’ll confirm availability before you pay.</p></div>
+<div class="filters"><div class="lookup"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" placeholder="Search by device, brand or model" aria-label="Search products"></div><select id="category" aria-label="Filter category"><option value="all">All categories</option></select><select id="brandFilter" aria-label="Filter by manufacturer"><option value="all">All brands</option></select></div><div class="summary"><p class="muted small" id="cloudStatus" role="status">Loading products from our store…</p><button id="resetFilters" hidden>Clear filters</button></div><div id="products" class="grid"></div></main>
 <footer>© <span id="year"></span> AJD's Wireless Repairs · <a href="tel:7869707779" data-shop-tel><span data-shop-phone>786-970-7779</span></a><span data-shop-email-container hidden> · <a href="#" data-shop-mailto><span data-shop-email></span></a></span></footer>
 
 <div class="overlay" id="installHelpOverlay" role="dialog" aria-modal="true" aria-labelledby="installHelpTitle">
@@ -425,7 +493,7 @@ html.ajd-opening-enabled .ajd-opening{position:fixed;inset:0;z-index:2147483647;
 <div id="cartOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
  <div class="cart-panel">
   <header class="cart-panel-header">
-   <div><span class="cart-kicker">AJD · SELECT YOUR ITEMS</span><h2 id="cartTitle">🛒 Your Purchase Cart</h2><p>Choose several products, then send one request.</p></div>
+   <div><span class="cart-kicker">AJD · SELECT YOUR ITEMS</span><h2 id="cartTitle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16l1 14H3L4 7ZM8 10V6a4 4 0 0 1 8 0v4"/></svg> Your Purchase Cart</h2><p>Choose several products, then send one request.</p></div>
    <button type="button" id="cartCloseButton" aria-label="Close shopping cart">✕</button>
   </header>
   <div id="cartItems" aria-live="polite"></div>
@@ -458,11 +526,11 @@ html.ajd-opening-enabled .ajd-opening{position:fixed;inset:0;z-index:2147483647;
 'use strict';
 // Follow the same dark/light/system appearance setting as the admin homepage.
 function applySharedAppearance(){
-  let setting='dark';
-  try{setting=localStorage.getItem('ajd_theme_preference')||'dark'}catch{}
+  let setting='system';
+  try{setting=localStorage.getItem('ajd_theme_preference')||'system'}catch{}
   const prefersDark=window.matchMedia?.('(prefers-color-scheme: dark)').matches??true;
   const isDark=setting==='dark'||setting==='ultra-dark'||(setting==='system'&&prefersDark);
-  document.documentElement.classList.toggle('dark',isDark);
+  document.documentElement.style.colorScheme=isDark?'dark':'light';document.documentElement.classList.toggle('dark',isDark);
   document.documentElement.classList.toggle('ultra-dark',setting==='ultra-dark');
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content',isDark?'#000000':'#f1f5f9');
 }
@@ -540,13 +608,22 @@ $('year').textContent=new Date().getFullYear();
 const dollars=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(Number(n)||0);
 window.AJDStoreRequest=id=>{const product=products.find(p=>p.id===id);if(product)openRequest(product)};
 function safeImage(value){try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
-function render(){const query=$('search').value.toLowerCase(),category=$('category').value,brand=$('brandFilter').value;const shown=products.filter(p=>(category==='all'||p.category===category)&&(brand==='all'||p.brand===brand)&&[p.title,p.description,p.condition,p.brand,p.model].some(v=>String(v||'').toLowerCase().includes(query)));const area=$('products');area.replaceChildren();if(!shown.length){const msg=document.createElement('div');msg.className='empty';msg.textContent=products.length?'No products match your search.':'No products are currently listed. Please check back soon.';area.append(msg);return}for(const p of shown){const card=document.createElement('article');card.className='card';card.dataset.productId=p.id;card.append(window.AJDProductImages.gallery(p,{autoRotate:true,onPhotoClick:index=>window.AJDStoreDetails.open(p,index)}));card.addEventListener('click',event=>{if(!event.target.closest('button,a,input,select'))window.AJDStoreDetails.open(p,0,card.querySelector('.ajd-product-title'))});const body=document.createElement('div');body.className='cardbody';const badge=document.createElement('span');badge.className='status';const available=p.status==='available'&&Number(p.stock_quantity)>Number(p.reserved_quantity||0);badge.textContent=available?'Available':'Out of stock';const h=document.createElement('h3');const titleButton=document.createElement('button');titleButton.type='button';titleButton.className='ajd-product-title';titleButton.textContent=p.title;titleButton.onclick=()=>window.AJDStoreDetails.open(p);h.append(titleButton);const meta=document.createElement('div');meta.className='muted small';meta.textContent=[p.category,p.brand,p.condition].filter(Boolean).join(' · ');const price=document.createElement('div');price.className='price';price.textContent=dollars(p.price);const btn=document.createElement('button');btn.textContent=available?'Request to Purchase':'Currently Unavailable';btn.disabled=!available;btn.onclick=()=>openRequest(p);
-const addToCart=document.createElement('button');addToCart.type='button';addToCart.className='ajd-store-add-cart';addToCart.textContent=available?'＋ Add to Cart':'Unavailable';addToCart.disabled=!available;addToCart.addEventListener('click',()=>window.AJDStoreCart?.add(p.id));
-const actions=document.createElement('div');actions.className='ajd-store-card-actions';actions.append(btn,addToCart);
-const details=document.createElement('button');details.type='button';details.className='ajd-product-details-button';details.textContent='View Details';details.onclick=()=>window.AJDStoreDetails.open(p);body.append(badge,h,meta,price,details,actions);card.append(body);area.append(card)}}
+$('resetFilters').onclick=()=>{
+  $('search').value=''; $('category').value=$('brandFilter').value='all';
+  render(); $('search').focus();
+};
+let inventoryReady=false;
+function render(){const query=$('search').value.trim().toLowerCase(),category=$('category').value,brand=$('brandFilter').value;const shown=products.filter(p=>(category==='all'||p.category===category)&&(brand==='all'||p.brand===brand)&&[p.title,p.description,p.condition,p.brand,p.model,p.category].some(v=>String(v||'').toLowerCase().includes(query)));const area=$('products');area.replaceChildren();
+$('resetFilters').hidden=!query && category==='all' && brand==='all';
+if(!inventoryReady)return;
+$('cloudStatus').textContent=shown.length+' '+(shown.length===1?'product':'products');
+if(!shown.length){const msg=document.createElement('div');msg.className='empty';msg.textContent=products.length?'No products match your search.':'No products are currently listed. Please check back soon.';area.append(msg);return}for(const p of shown){const card=document.createElement('article');card.className='card';card.dataset.productId=p.id;card.append(window.AJDProductImages.gallery(p,{autoRotate:true,onPhotoClick:index=>window.AJDStoreDetails.open(p,index)}));card.addEventListener('click',event=>{if(!event.target.closest('button,a,input,select'))window.AJDStoreDetails.open(p,0,card.querySelector('.ajd-product-title'))});const body=document.createElement('div');body.className='cardbody';const badge=document.createElement('span');badge.className='status';const available=p.status==='available'&&Number(p.stock_quantity)>Number(p.reserved_quantity||0);badge.classList.toggle('sold',!available);badge.textContent=available?'Available':'Out of stock';const h=document.createElement('h3');const titleButton=document.createElement('button');titleButton.type='button';titleButton.className='ajd-product-title';titleButton.textContent=p.title;titleButton.onclick=()=>window.AJDStoreDetails.open(p);h.append(titleButton);const meta=document.createElement('div');meta.className='muted small';meta.textContent=[p.category,p.brand,p.condition].filter(Boolean).join(' · ');const price=document.createElement('div');price.className='price';price.textContent=dollars(p.price);const btn=document.createElement('button');btn.textContent=available?'Request item':'Currently Unavailable';btn.disabled=!available;btn.onclick=()=>openRequest(p);
+const addToCart=document.createElement('button');addToCart.type='button';addToCart.className='ajd-store-add-cart';addToCart.textContent=available?'Add to cart':'Unavailable';addToCart.disabled=!available;addToCart.addEventListener('click',()=>window.AJDStoreCart?.add(p.id));
+const actions=document.createElement('div');actions.className='ajd-store-card-actions';if(available)actions.append(addToCart,btn);
+const details=document.createElement('button');details.type='button';details.className='ajd-product-details-button';details.textContent='View Details';details.onclick=()=>window.AJDStoreDetails.open(p);body.append(badge,h,meta,price);if(available)body.append(actions);body.append(details);card.append(body);area.append(card)}}
 async function load(){if(!client){$('cloudStatus').textContent='Store connection is unavailable.';render();return}const {data,error}=await client.from('store_items').select('id,title,description,category,brand,model,condition,price,image_url,image_urls,stock_quantity,reserved_quantity,status').neq('status','hidden').order('created_at',{ascending:false});if(error){$('cloudStatus').textContent='Unable to load store inventory: '+error.message;render();return}products=data||[];const categories=[...new Set(products.map(p=>p.category).filter(Boolean))].sort();const brands=[...new Set(products.map(p=>p.brand).filter(Boolean))].sort();
 for(const [id,list,label] of [['category',categories,'All categories'],['brandFilter',brands,'All brands']]){const picker=$(id);const selected=picker.value;picker.replaceChildren();const all=document.createElement('option');all.value='all';all.textContent=label;picker.append(all);for(const name of list){const option=document.createElement('option');option.value=name;option.textContent=name;picker.append(option)}if(list.includes(selected))picker.value=selected;}
-$('cloudStatus').textContent=products.length+' product(s) listed · Inventory subject to confirmation';render();window.AJDStoreCart?.refresh()}
+inventoryReady=true;render();window.AJDStoreCart?.refresh()}
 function openRequest(p){
  $('orderForm').reset();
  $('itemId').value=p.id;
