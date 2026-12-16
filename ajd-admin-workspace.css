@@ -103,3 +103,70 @@ html body :is(#intakeForm,#editRepairForm,#editorForm) .ajdp-panel{background:va
  html.ajd-glass-on :is(#intakePanel .ajd-entry-repair-card,#editRepairModal .modal-inner)>div:first-child{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
 }
 :is(#intakePanel,#editRepairModal) :is(input,select,textarea,button){scroll-margin-block:110px 24px}
+
+/* Shared navigation and content hierarchy across signed-in admin tools. */
+html:root body[data-page] main.wrap{max-width:1120px;margin-inline:auto;padding:16px;box-sizing:border-box}
+body[data-page] #deskTabs{position:sticky;top:76px;z-index:30;display:flex;box-sizing:border-box;width:100%;max-width:720px;margin:4px auto 24px;padding:5px;background:var(--surface);border:1px solid var(--edge);border-radius:36px}
+body[data-page] #deskTabs a{display:flex;flex:1;align-items:center;justify-content:center;gap:7px;color:var(--muted);border-radius:30px;min-width:0;min-height:44px;text-decoration:none;font-size:14px;font-weight:600}
+body[data-page] #deskTabs a:is(:hover,:focus-visible){background:var(--chip);color:var(--blue)}
+body[data-page] #deskTabs svg{width:20px;height:20px}
+html body[data-page] #appContent .admin-title{display:flex;gap:12px;align-items:center;justify-content:space-between}
+html body[data-page] #appContent .admin-title h1{margin:0;overflow-wrap:anywhere}
+html body[data-page] #appContent .admin-title #ajdAppearanceTrigger{width:44px!important;height:44px!important;flex:none!important;font-size:21px!important;color:var(--ink)!important;padding:0!important}
+body[data-page] .shop-heading>button{margin-top:12px}
+html body[data-page] #appContent :is(.tools-stat,.stat,.todo-task,.tools-item){background:var(--surface)!important;border:1px solid var(--edge)!important;color:var(--ink)!important;box-shadow:none!important;border-radius:18px;padding:16px;min-width:0;overflow-wrap:anywhere}
+#appContent :is(.tools-stat,.stat) :is(strong,span,p,small){color:var(--muted)!important;letter-spacing:normal;text-transform:none;font-size:13px}
+#appContent :is(.tools-stat,.stat) strong{font-size:clamp(20px,2.4vw,28px);font-weight:650;color:var(--ink)!important;font-variant-numeric:tabular-nums}
+html body[data-page] #appContent .stat:before,html body[data-page] #appContent .stat:after{display:none}
+#appContent :is(.tools-button,.actions button,.shop-heading>button){display:inline-flex;align-items:center;justify-content:center;background:var(--chip)!important;color:var(--blue)!important;font-size:14px;min-height:44px;border-radius:20px;border:0;box-shadow:none;padding:10px 15px;line-height:1.35}
+#appContent :is(.tools-button.primary,#newButton,.shop-heading>button){background:#0963cb!important;color:white!important}
+#appContent .tools-button.danger{color:var(--ajd-danger)!important;background:var(--paper)!important}
+#appContent .actions{background:var(--surface);padding:14px;border-radius:20px;border:1px solid var(--edge)}
+#appContent .tools-stat span{display:block}
+#appContent .tools-summary,#appContent .stats{gap:12px}
+html body[data-active-tab] #ajdAdminOverview{display:flex}
+html body[data-active-tab] :is(#viewHistory,#viewStore,#viewInventory,#viewInvoices) :is(h2,h3){color:var(--ink);font-weight:650;letter-spacing:-.025em}
+html body[data-active-tab] :is(#viewHistory,#viewStore,#viewInventory,#viewInvoices) h2{font-size:20px}
+html body[data-active-tab] :is(#viewHistory,#viewStore,#viewInventory,#viewInvoices) h3{font-size:17px}
+html body[data-active-tab] :is(#viewHistory,#viewStore,#viewInventory,#viewInvoices) .mini{font-size:13px;line-height:1.5;color:var(--muted)!important;font-weight:450}
+html body[data-active-tab] :is(#viewHistory,#viewStore,#viewInventory,#viewInvoices) .btn{border-radius:18px;min-height:44px;font-size:14px;font-weight:600;box-shadow:none!important}
+html body[data-active-tab] :is(#viewHistory,#viewStore,#viewInventory) :is(.btn.bg-slate-200,.btn.bg-amber-600,.btn.bg-blue-600){color:var(--blue)!important;background:var(--chip)!important;border-color:transparent!important}
+html body[data-active-tab] #viewInventory #addStoreProductButton,html body[data-active-tab] #viewStore .btn.bg-emerald-600{background:#0963cb!important;color:white!important}
+html body[data-active-tab] #viewStore :is(.btn.bg-rose-600,.btn.bg-red-600){background:var(--paper)!important;color:#b92039!important}
+html.dark body[data-active-tab] #viewStore :is(.btn.bg-rose-600,.btn.bg-red-600){color:#ff9fad!important}
+html body[data-active-tab] #viewStore #storeOrders :is(.ajd-order-note-input,.ajd-order-customer-note,.ajd-admin-cart-items){background:var(--paper)!important;border-color:var(--field-edge)!important;color:var(--ink)!important}
+#viewStore #storeOrders :is(.ajd-order-note-label,.ajd-order-status,.ajd-admin-cart-items strong){color:var(--ink)!important}
+#viewStore #storeOrders .ajd-order-note-input{font-size:16px}
+#viewInventory #inventoryItems .flex,#viewStore .dark-card>.flex{flex-wrap:wrap}
+#viewInventory #inventoryItems b,#historyContainer b{font-size:16px;overflow-wrap:anywhere}
+#viewInventory #inventoryItems .dark-card,#viewStore #storeOrders .ajd-store-request-card{background:var(--paper)!important}
+#viewInventory #inventoryItems .dark-card{flex-wrap:nowrap}
+#viewInventory #inventoryItems .dark-card>div:last-child{overflow-wrap:anywhere}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ html.ajd-glass-on body[data-page] #deskTabs{background:linear-gradient(160deg,#ffffff21,transparent 45%,#ffffff09),rgba(var(--rgb),calc(.51 + var(--ajd-glass-alpha)));backdrop-filter:saturate(165%) blur(21px);-webkit-backdrop-filter:saturate(165%) blur(21px);box-shadow:inset 0 1px 1px #ffffff59,0 5px 20px #0000000d}
+}
+@media(max-width:740px){
+ html:root body[data-page] main.wrap{padding:12px}
+ body[data-page] #deskTabs{position:fixed;top:auto;bottom:calc(9px + env(safe-area-inset-bottom));left:8px;right:8px;width:auto;margin:0 auto;padding:4px}
+ body[data-page] #deskTabs a{font-size:11px;flex-direction:column;gap:2px;min-height:54px}
+ body[data-page]{padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+ html{scroll-padding-bottom:100px}
+ #appContent .tools-summary,#appContent .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #appContent :is(.stats,.tools-summary)>:last-child:nth-child(odd){grid-column:1/-1}
+ #appContent .actions .filters{display:flex;flex-wrap:wrap;gap:8px;width:100%;min-width:0}
+ #appContent .actions .filters>*{flex:1 1 125px;min-width:0;max-width:100%}
+ #appContent .actions input[type=search]{flex-basis:100%}
+ html body[data-active-tab] #ajdAdminOverview h2{padding-right:48px;line-height:1.15;min-height:44px;display:flex;align-items:center}
+ #viewHistory .dark-card,#viewStore .dark-card,#viewInventory .dark-card,#viewInvoices>.dark-card{padding:15px}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){html.ajd-glass-on body[data-page] #deskTabs{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}}
+html:root body[data-active-tab] main #ajdAdminOverview{display:flex!important}
+body[data-page] header.ajd-compact-header{z-index:40}
+html:root body[data-active-tab] main :is(#viewHistory,#viewInventory,#viewStore,#viewInvoices) :is(.btn.bg-blue-600,.btn.bg-emerald-600,.ajd-invoice-open){background:var(--chip)!important;color:var(--blue)!important}
+html:root body[data-active-tab] main :is(#addStoreProductButton,#viewStore .btn.bg-emerald-600,#viewInvoices .ajd-invoice-open:not(.ajd-invoice-receipt)){background:#0963cb!important;color:white!important}
+html body[data-active-tab] main #viewInventory #inventoryCloudStatus.text-amber-500{color:#88540b}
+html.dark body[data-active-tab] main #viewInventory #inventoryCloudStatus.text-amber-500{color:#ffd48a}
+#appContent .tools-stat span{font-weight:500}
+body[data-page] #appContent .shop-heading #newButton{border-radius:26px}
+body[data-page] :is(.form-area,.panel,.actions){scroll-margin-top:146px}
+@media(max-width:740px){body[data-page] :is(.form-area,.panel,.actions){scroll-margin-top:85px}}

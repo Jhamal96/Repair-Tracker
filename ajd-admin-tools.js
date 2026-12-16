@@ -20,7 +20,7 @@ const safeUrl=value=>{
  return '';
 };
 const theme=()=>{
- const raw=localStorage.getItem('ajd_theme_preference')||(document.body.dataset.page==='settings'?'system':'dark');
+ const raw=localStorage.getItem('ajd_theme_preference')||'system';
  const mode=['system','light','dark','ultra-dark'].includes(raw)?raw:'system';
  const dark=mode==='dark'||mode==='ultra-dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);
  document.documentElement.classList.toggle('dark',dark);
@@ -81,5 +81,5 @@ window.AJDTools={
  user:null
 };
 // Let deferred settings and notification handlers subscribe before a fast session resolves.
-if(document.readyState==='loading'||(document.body.dataset.page==='settings' && document.currentScript?.defer && document.readyState==='interactive'))document.addEventListener('DOMContentLoaded',init);else init();
+if(document.readyState==='loading'||(document.currentScript?.defer && document.readyState==='interactive'))document.addEventListener('DOMContentLoaded',init);else init();
 })();

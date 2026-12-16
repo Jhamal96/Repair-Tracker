@@ -240,8 +240,8 @@ async function load(){
  finally{setLoading('')}
 }
 async function start(){
- const theme=localStorage.getItem('ajd_theme_preference')||'dark';
- const dark=theme==='dark'||(theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);
+ const theme=localStorage.getItem('ajd_theme_preference')||'system';
+ const dark=theme==='ultra-dark'||theme==='dark'||(theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);
  document.documentElement.classList.toggle('dark',dark);
  $('year').textContent=new Date().getFullYear();
  $('accessRetryButton')?.addEventListener('click',()=>{void verifyAdminSession()});

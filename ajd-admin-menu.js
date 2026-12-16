@@ -119,6 +119,7 @@
   function selectedTab(tab){
     if(!PAGE_TABS.has(tab)||!isMain)return;
     window.switchTab(tab);
+    window.scrollTo(0,0);
     activeSection(tab);
     if(location.hash!=='#'+tab)history.replaceState(null,'',location.pathname+location.search+'#'+tab);
     setDrawer(false,false);
@@ -172,7 +173,18 @@
     if(PAGE_TABS.has(hash))selectedTab(hash);
     else if(['links','settings','sync','account'].includes(hash))launchLegacy(hash);
   }
+  function mountShopNavigation(){
+    const content=$('appContent');
+    if(isMain||!content||$('deskTabs'))return;
+    const nav=make('nav');nav.id='deskTabs';nav.setAttribute('aria-label','Shop sections');
+    for(const [tab,label] of [['repairs','Repairs'],['store','Requests'],['invoices','Invoices'],['history','History'],['inventory','Store']]){
+      const link=make('a');link.href='/#'+tab;link.append(lineIcon(tab),label);
+      nav.append(link);
+    }
+    content.prepend(nav);
+  }
   function inject(){
+    mountShopNavigation();
     // The menu lives at the start of the actual header row, outside the brand.
     // This keeps it flush-left on both the dashboard and secondary admin pages.
     const headerRow=isMain?

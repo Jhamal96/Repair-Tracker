@@ -234,8 +234,8 @@
     } else if (app === 'fitness') {
       const settings=document.querySelector('#settings-modal > div');if(settings){settings.insertBefore(button,settings.children[1] || null);mounted=true;}
     } else if (app === 'repair') {
-      const section=document.querySelector('.deskLinks,#appearance,.inv-hero-buttons');
-      if(document.body.dataset.page) button.textContent='Liquid Glass';if(section){section.appendChild(button);mounted=true;}
+      const section=document.querySelector('.deskLinks,#appearance,.inv-hero-buttons,.admin-title');
+      if(document.body.dataset.page && !section?.matches('.admin-title')) button.textContent='Liquid Glass';if(section){section.appendChild(button);mounted=true;}
     }
     if(!mounted){const row=document.createElement('div');row.className='ajd-appearance-access no-print';row.appendChild(button);const header=document.querySelector('body > header,.container > header,.wrap > header,main > header,header');if(header)header.insertAdjacentElement('afterend',row);else document.body.prepend(row);}
     apply();
