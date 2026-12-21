@@ -8,7 +8,7 @@ if(!client)return;
 const $=id=>document.getElementById(id);
 const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(Number(n)||0);
 const isAdminPage=location.pathname.startsWith('/inventory')||document.body?.dataset.page==='parts';
-const productUrl=id=>'/store?product='+encodeURIComponent(String(id));
+const productUrl=id=>'/shop?product='+encodeURIComponent(String(id));
 function photo(p){const pics=Array.isArray(p.image_urls)?p.image_urls:typeof p.image_urls==='string'?(()=>{try{return JSON.parse(p.image_urls)}catch{return []}})():[];const raw=p.image_url||(pics[0]?.url||pics[0]||'');try{const u=new URL(typeof raw==='string'?raw:raw.url,location.origin);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
 async function getPromos(){const {data,error}=await client.from('ajd_store_promotions').select('product_id,position,active,headline,subtitle').order('position');if(error)throw error;return data||[]}
 function element(tag,cl,text){const e=document.createElement(tag);if(cl)e.className=cl;if(text!==undefined)e.textContent=text;return e}
