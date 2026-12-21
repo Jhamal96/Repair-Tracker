@@ -77,6 +77,10 @@
     if (app === 'finance') write('finance_liquid_glass_appearance_v1', state.enabled ? 'on' : 'off');
   }
   function apply() {
+    if(document.body?.hasAttribute('data-shop-screen')){
+      const tone=root.classList.contains('ultra-dark')?'#000000':root.classList.contains('dark')?'#101113':'#f4f5f8';
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content',tone);
+    }
     root.classList.toggle('ajd-glass-on', state.enabled);
     root.classList.toggle('ajd-amoled', state.amoled);
     root.classList.toggle('ajd-glass-light', currentIsLight());
@@ -234,7 +238,8 @@
     } else if (app === 'fitness') {
       const settings=document.querySelector('#settings-modal > div');if(settings){settings.insertBefore(button,settings.children[1] || null);mounted=true;}
     } else if (app === 'repair') {
-      const section=document.querySelector('.deskLinks,#appearance,.inv-hero-buttons,.admin-title');
+      const section=document.querySelector('.deskLinks,#appearance,.inv-hero-buttons,.admin-title,#storeSettings,[data-appearance-slot]');
+      if(section?.matches('#storeSettings,[data-appearance-slot]')) button.innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0M13 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg>';
       if(document.body.dataset.page && !section?.matches('.admin-title')) button.textContent='Liquid Glass';if(section){section.appendChild(button);mounted=true;}
     }
     if(!mounted){const row=document.createElement('div');row.className='ajd-appearance-access no-print';row.appendChild(button);const header=document.querySelector('body > header,.container > header,.wrap > header,main > header,header');if(header)header.insertAdjacentElement('afterend',row);else document.body.prepend(row);}
