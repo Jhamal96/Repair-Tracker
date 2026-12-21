@@ -1,0 +1,168 @@
+/* Shared screen styles. Receipts and print summaries retain their own layout. */
+:root {
+  --shop-page:#f4f5f8; --shop-card:#fff; --shop-text:#191b20; --shop-sub:#565e6a;
+  --shop-line:#181d281c; --shop-field:#c5cad2; --shop-link:#075ab8;
+  --shop-active:#e6f0ff; --shop-rgb:255,255,255;
+}
+html.dark {
+  --shop-page:#101113; --shop-card:#1d1e22; --shop-text:#f6f6f8; --shop-sub:#b9bdc7;
+  --shop-line:#ffffff20; --shop-field:#50535d; --shop-link:#91c5ff;
+  --shop-active:#203954; --shop-rgb:30,31,35;
+}
+html.ultra-dark {--shop-page:#000;--shop-card:#0e0e0f;--shop-rgb:14,14,15}
+html body:is(.ajd-public-request,.ajd-public-track,.ajd-download) {
+  background:var(--shop-page)!important;color:var(--shop-text)!important;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;
+}
+html body :is(#accessBlock,#adminLoginGate .auth-card,.ajd-notice-box,.ajd-notice-item,.ajd-request-form-shell,.ajd-tracker-form-card,#trackerContent,.ajd-live-bar),
+.ajd-download :is(.feature,.download-panel,.secure,.flag,.os,main>section[style]) {
+  background:var(--shop-card)!important;color:var(--shop-text)!important;
+  border:1px solid var(--shop-line)!important;border-radius:21px!important;box-shadow:none!important;
+}
+html body #accessBlock {max-width:620px;margin:clamp(24px,7vh,96px) auto;padding:24px}
+html body :is(#accessTitle,#adminGateTitle){color:var(--shop-text)!important;font-size:24px;letter-spacing:-.035em}
+html body :is(#accessMessage,#accessDescription,#adminGateStatus,.tools-tip){color:var(--shop-sub)!important}
+html body #accessBlock :is(a,button):not([hidden]),html body #adminLoginGate .btn {
+  border-radius:30px!important;min-height:44px;box-shadow:none!important;
+}
+html body #accessBlock :is(#accessLogin,#accessSignInLink){background:#0963cb!important;color:white!important}
+html body[data-page] :is(.tools-tip,.ajd-notice-badge,#accessRetry,#accessRetryButton) {
+  background:var(--shop-active)!important;color:var(--shop-link)!important;border:0!important;
+}
+html body[data-page] .ajd-notice-check{min-height:44px}
+html body[data-page] .ajd-notice-check input{accent-color:#0963cb}
+html body[data-page] #appContent :is(.tools-item,.todo-task,.inv-item,.panel){overflow-wrap:anywhere}
+html body :is(#deskTabs,#appContent,#accessBlock,#adminLoginGate,.ajd-site-nav,.service,.ajd-request-form-shell,#trackLookupForm,.downloader) :focus-visible {
+  outline:3px solid var(--shop-link)!important;outline-offset:2px;
+}
+
+/* Service navigation and repair forms */
+html body:is(.ajd-public-track,.ajd-public-request)>header {
+  background:var(--shop-card)!important;border-bottom:1px solid var(--shop-line)!important;
+  padding:12px 16px;position:sticky;top:0;z-index:30;
+}
+.ajd-public:not(.ajd-public-store)>header>div {
+  display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1060px;margin:auto;
+}
+.ajd-public:not(.ajd-public-store)>header>div>div:first-child{display:flex;align-items:center;gap:10px}
+html .ajd-public>header h1 {font-size:17px;font-weight:650;letter-spacing:-.025em;color:var(--shop-text)!important;margin:0}
+html .ajd-public>header p {color:var(--shop-sub)!important;margin:2px 0 0;font-size:12px;font-weight:450}
+html body.ajd-public>header :is([data-shop-tel],.ajd-track-export-btn),html body.ajd-public .ajd-refresh-btn {
+  background:var(--shop-active)!important;color:var(--shop-link)!important;border:0;border-radius:24px;
+  min-height:44px;display:inline-flex;align-items:center;padding:0 13px;white-space:nowrap;font-size:13px;font-weight:600;
+}
+html body.ajd-public .ajd-site-nav {
+  width:100%;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;
+  padding:14px 16px 0;flex-wrap:nowrap;gap:8px;
+}
+html body.ajd-public .ajd-site-nav-links {
+  display:flex;gap:2px;flex-wrap:nowrap;padding:4px;border-radius:34px;background:var(--shop-card);
+  border:1px solid var(--shop-line);width:auto;
+}
+html body.ajd-public .ajd-site-nav-links a,html body.ajd-public-store nav.service>a:not(.find) {
+  color:var(--shop-sub);font-size:14px;font-weight:600;min-height:44px;padding:0 15px;border:0;
+  border-radius:30px;white-space:nowrap;box-sizing:border-box;transform:none;
+}
+html body.ajd-public-store nav.service {gap:2px}
+html body.ajd-public-store nav.service .find {padding:0 8px}
+html body.ajd-public :is(.ajd-site-nav-links,nav.service)>a:is([aria-current],:hover):not(.find),
+html body [data-appearance-slot] #ajdAppearanceTrigger {
+  background:var(--shop-active)!important;color:var(--shop-link)!important;
+}
+html body [data-appearance-slot] #ajdAppearanceTrigger{width:44px!important;min-height:44px!important;border-radius:50%!important;font-size:21px!important;border:0!important}
+html body.ajd-public :is(.ajd-track-hero,.ajd-request-intro) {
+  background:none;box-shadow:none;border:none;border-radius:0;color:var(--shop-text);
+  padding:12px 0;min-height:0;
+}
+.ajd-track-hero::after,.ajd-request-intro::after{display:none}
+html body.ajd-public :is(.ajd-track-hero,.ajd-request-intro) h2 {
+  margin:0 0 10px;font-size:clamp(28px,4vw,36px);letter-spacing:-.04em;font-weight:700;
+}
+html .ajd-public :is(.ajd-track-hero,.ajd-request-intro)>p,.ajd-step small {
+  color:var(--shop-sub);font-size:15px;line-height:1.55;
+}
+.ajd-step strong{font-size:15px;font-weight:600}
+.ajd-step-number{color:var(--shop-link);background:var(--shop-active);border:none;border-radius:50%}
+html body.ajd-public :is(.ajd-request-form-shell,.ajd-tracker-form-card,#trackerContent){padding:clamp(16px,3vw,28px);min-width:0}
+html body.ajd-public :is(.ajd-request-form-shell h2,.ajd-request-form-shell label,#trackLookupForm label){color:var(--shop-text)!important;font-weight:600}
+html body.ajd-public :is(.ajd-request-form-shell label,#trackLookupForm label){font-size:14px}
+html body :is(#adminLoginGate,.ajd-request-form-shell,#trackLookupForm) :is(.field,input:not([type=checkbox],[type=hidden]),textarea,select) {
+  width:100%;box-sizing:border-box;min-height:46px;font-size:16px!important;padding:10px 12px;
+  background:var(--shop-page)!important;color:var(--shop-text)!important;border:1px solid var(--shop-field)!important;border-radius:12px!important;
+}
+html body.ajd-public :is(#submitBtn,#trackLookupButton),.ajd-download .button.primary {
+  border-radius:28px!important;background:#0963cb!important;color:white!important;font-size:16px;
+  font-weight:600;min-height:48px;box-shadow:none!important;
+}
+html body.ajd-public :is(.ajd-track-privacy,.ajd-track-empty,.ajd-live-status-sub,.ajd-tracker-live-switch,footer,footer strong,footer .text-slate-200) {color:var(--shop-sub)!important}
+html body.ajd-public :is(.ajd-track-empty h3,.ajd-live-status-name){color:var(--shop-text)}
+html body.ajd-public footer a{color:var(--shop-link)}
+html body.ajd-public-track .ajd-track-card{background:var(--shop-card);color:var(--shop-text)}
+/* Installer and platform selection */
+.ajd-download{--ink:var(--shop-text);--sub:var(--shop-sub);--blue:var(--shop-link);--mint:var(--shop-link);--panel:var(--shop-card);--line:var(--shop-line)}
+.ajd-download::before,.ajd-download::after{display:none}
+.ajd-download .nav-actions{align-items:center;flex-wrap:wrap}
+.ajd-download :is(.brand strong,.quiet-link,.button.secondary,.help a,.footer a,.secure b){color:var(--shop-link)}
+.ajd-download :is(.button.secondary,.quiet-link){background:var(--shop-card);border:1px solid var(--shop-line);border-radius:30px}
+.ajd-download .hero{padding-block:clamp(22px,5vw,58px)}
+.ajd-download .h1{font-size:clamp(34px,5vw,54px);font-weight:700;letter-spacing:-.045em;color:var(--shop-text)}
+.ajd-download :is(.lead,.flag span,.micro,.os small,.download-panel>p,.help,.secure p,.feature p,.feature-intro p,.footer,.section-head p){color:var(--shop-sub)}
+.ajd-download .art{box-shadow:none;transform:none;color:#f6f6f8;--ink:#f6f6f8;--sub:#b9bdc7;--panel:#1d1e22;--blue:#91c5ff;--mint:#91c5ff}
+.ajd-download .os:is(:hover,[aria-pressed=true]){background:var(--shop-active)!important;border-color:var(--shop-link)!important;color:var(--shop-link)!important}
+@media(max-width:760px){
+  html body.ajd-public .ajd-site-nav{padding:10px 10px 0;gap:4px}
+  html body.ajd-public .ajd-site-nav-links{flex:1}
+  html body.ajd-public .ajd-site-nav-links a,html body.ajd-public-store nav.service>a:not(.find){font-size:clamp(11px,3.2vw,14px);padding:0 4px}
+  html body.ajd-public .ajd-site-nav-links a{flex:1;justify-content:center}
+  html body.ajd-public-store nav.service .find{padding:0 3px}
+  html body.ajd-public>header h1{font-size:15px}
+  html body.ajd-public>header p,.ajd-request-intro .ajd-steps{display:none}
+  html body.ajd-public>header :is([data-shop-tel],.ajd-track-export-btn){padding:0 9px;font-size:12px}
+  html body.ajd-public-track header .ajd-track-export-buttons{flex-direction:row;flex-wrap:nowrap}
+  html body.ajd-public :is(.ajd-track-hero,.ajd-request-intro){padding:0}
+  .ajd-download .wrap>nav{flex-wrap:wrap;gap:12px}
+  .ajd-download .nav-actions{width:100%;justify-content:space-between}
+}
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
+  html.ajd-glass-on body.ajd-public:not(.ajd-public-store)>header,
+  html.ajd-glass-on body.ajd-public .ajd-site-nav-links,
+  html.ajd-glass-on body.ajd-download .quiet-link{
+    background:rgba(var(--shop-rgb),calc(.64 + var(--ajd-glass-alpha)))!important;
+    backdrop-filter:saturate(165%) blur(21px);-webkit-backdrop-filter:saturate(165%) blur(21px);
+  }
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  html.ajd-glass-on body.ajd-public:not(.ajd-public-store)>header,
+  html.ajd-glass-on body.ajd-public .ajd-site-nav-links,
+  html.ajd-glass-on body.ajd-download .quiet-link{
+    background:var(--shop-card)!important;backdrop-filter:none;-webkit-backdrop-filter:none;
+  }
+}
+
+/* Keep form geometry stable while the utility stylesheet loads. */
+.ajd-download .hero>*,.ajd-download .mock-grid>*{min-width:0;overflow-wrap:anywhere}
+.ajd-download .window-body{padding-inline:clamp(10px,4vw,24px)}
+html body.ajd-public-request main,html body.ajd-public-track main {
+  box-sizing:border-box;width:100%;margin-inline:auto;padding-inline:16px;
+}
+.ajd-public-request #customerIntakeForm>div,.ajd-public-request #customerIntakeForm>button{margin-top:16px}
+.ajd-public-request #websiteField,.ajd-public-request #customerIntakeForm [aria-hidden=true].absolute{position:absolute;left:-10000px}
+.ajd-public-request #customerIntakeForm :is(input,textarea,select){font-family:inherit;margin-top:6px}
+.ajd-public-request #submitBtn{width:100%}
+.ajd-public-request .ajd-request-form-shell>div:first-child p{font-size:14px;color:var(--shop-sub)}
+.ajd-public-track #trackerContent{margin-top:20px}
+.ajd-public-track #trackerContent .animate-spin{width:32px;height:32px}
+.ajd-public-track #trackerContent .text-center{text-align:center}
+.ajd-public-track .ajd-track-privacy{font-size:13px;background:var(--shop-page);margin:0}
+html body.ajd-public-track footer {background:var(--shop-page);border-color:var(--shop-line)}
+html .ajd-public-track #trackLookupForm input::placeholder{color:var(--shop-sub)}
+.ajd-public-track :is(.ajd-ticket-info,.ajd-track-payment,.ajd-track-progress,.ajd-track-next){
+  background:var(--shop-page);border-color:var(--shop-line);
+}
+#trackerContent :is(.ajd-track-empty h2,.ajd-track-card-top h2,.ajd-ticket-info strong,.ajd-track-progress-head strong,.ajd-track-next h3,.ajd-payment-line,.ajd-payment-line strong,.ajd-stage-step b){color:var(--shop-text)}
+#trackerContent :is(.ajd-track-card-top p,.ajd-track-update-time,.ajd-track-next p,.ajd-ticket-info small,.ajd-stage-step p,.text-slate-400){color:var(--shop-sub)}
+#trackerContent :is(.ajd-track-card-kicker,.ajd-track-payment h3,.ajd-stage-pill,.ajd-stage-step.current b,.ajd-track-progress-head span){color:var(--shop-link)}
+#trackerContent :is(.ajd-payment-line.paid strong,.ajd-payment-line.due.settled strong,.ajd-stage-pill.final){color:#087346}
+#trackerContent .ajd-payment-line.due:not(.settled) strong{color:#b31d37}
+.dark #trackerContent :is(.ajd-payment-line.paid strong,.ajd-payment-line.due.settled strong,.ajd-stage-pill.final){color:#86efac}
+.dark #trackerContent .ajd-payment-line.due:not(.settled) strong{color:#fda4af}
