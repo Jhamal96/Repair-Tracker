@@ -18,7 +18,29 @@ button{cursor:pointer;font:inherit}button:focus-visible,input:focus-visible{outl
 @keyframes load{from{transform:translateX(-150%)}to{transform:translateX(350%)}}@keyframes enter{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:scale(1)}}
 @media(max-width:590px){main{padding:20px}.illustration{height:178px}.slide h2{font-size:30px}.slide p{font-size:15px}.primary{min-width:150px}.splash img{width:112px;height:112px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-</style><link rel="icon" type="image/svg+xml" href="/ajd-logo.svg?v=20261024-logo2"></head>
+/* Keep the tour self-contained under its inline-only policy. */
+:root{color-scheme:light;--base:#f4f5f8;--panel:white;--ink:#191b20;--muted:#565e6a;--accent:#075ab8;--accent2:#c5cad2}
+:root.dark{color-scheme:dark;--base:#101113;--panel:#1d1e22;--ink:#f6f6f8;--muted:#b9bdc7;--accent:#91c5ff;--accent2:#50535d}
+:root.ultra-dark{--base:black;--panel:#0e0e0f}
+body:before,body:after,.circle-art:after{display:none}
+.actions button{border-radius:100px;min-height:44px;font-weight:600}
+.actions .primary{background:#0963cb;color:white;min-width:0}
+.actions .secondary,.plain{background:var(--panel);color:var(--accent);border-radius:100px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>
+(()=>{
+ const device=matchMedia('(prefers-color-scheme: dark)');
+ function theme(){
+  let mode='system';
+  try{mode=localStorage.getItem('ajd_theme_preference')||mode}catch{}
+  const root=document.documentElement;
+  root.classList.toggle('dark',mode==='dark'||mode==='ultra-dark'||(mode==='system'&&device.matches));
+  root.classList.toggle('ultra-dark',mode==='ultra-dark');
+ }
+ theme();device.addEventListener?.('change',theme);addEventListener('storage',theme);
+})();
+</script><link rel="icon" type="image/svg+xml" href="/ajd-logo.svg?v=20261024-logo2"></head>
 <body><main>
 <div class="top"><div class="brand"><img src="/welcome-icon.svg?v=20261024-logo2" alt=""><span>AJD’s Wireless Repairs</span></div><button id="skip" type="button" class="plain close">Skip introduction ↗</button></div>
 <section id="splash" class="splash" aria-live="polite"><img src="/welcome-icon.svg?v=20261024-logo2" alt=""><h1>AJD’s Wireless Repairs</h1><p>Your shop, under control.</p><div class="bar" role="progressbar" aria-label="Starting the app"><i></i></div></section>
