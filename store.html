@@ -6,7 +6,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AJD's Wireless Repairs | Affordable repairs and accessories</title>
 <meta name="description" content="Affordable phone and tablet repairs, plus chargers, cables and screen protectors at fair prices. Shop online, send a repair request, or check on a repair that's already with us.">
-<meta name="theme-color" content="#0b1530">
+<meta name="theme-color" content="#eef2f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#05070d" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="/ajd-logo.svg?v=20261024-logo2">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="/admin-icon-192.png?v=20261024-logo2">
@@ -133,6 +135,32 @@ footer a{text-decoration:none}
 footer a:hover{text-decoration:underline}
 footer .fl{display:flex;gap:18px;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Clear liquid glass. Light and dark follow the device. */
+:root{--paper:#eef2f8;--ink:#141821;--soft:#596274;--line:rgba(15,23,42,.09);
+  --glass:rgba(255,255,255,.45);--glass-strong:rgba(255,255,255,.62);--glass-edge:rgba(255,255,255,.75);
+  --glass-shine:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.3);--glass-shadow:0 12px 36px -16px rgba(15,23,42,.28);
+  --ph:rgba(255,255,255,.5);--chip:#e6efff;--door-glass:rgba(255,255,255,.8)}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#05070d;--ink:#eef1f7;--soft:#9aa5ba;--line:rgba(255,255,255,.08);
+  --glass:rgba(255,255,255,.06);--glass-strong:rgba(20,26,38,.6);--glass-edge:rgba(255,255,255,.14);
+  --glass-shine:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.04);--glass-shadow:0 14px 40px -18px rgba(0,0,0,.8);
+  --ph:rgba(255,255,255,.04);--chip:rgba(61,139,253,.16);--blue-ink:#7fb0ff;--door-glass:rgba(255,255,255,.06)}
+  .item:hover{border-color:rgba(255,255,255,.28)!important}
+  .skel{background:linear-gradient(90deg,#10141d,#171c27,#10141d)!important;background-size:200% 100%!important}
+}
+body{background:radial-gradient(70vw 55vh at 0% 35%,rgba(61,139,253,.20),transparent 70%),radial-gradient(55vw 50vh at 100% 60%,rgba(242,165,65,.13),transparent 70%),radial-gradient(70vw 50vh at 50% 100%,rgba(99,102,241,.14),transparent 70%),var(--paper);background-attachment:fixed;color:var(--ink)}
+.door,.item,.closing,.how-card,.promise-card{background:var(--glass);border:1px solid var(--glass-edge);box-shadow:var(--glass-shine),var(--glass-shadow);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+.door{background:var(--door-glass)}
+.door .icon{background:var(--chip)}
+.item .ph{background:var(--ph)}
+.how{background:transparent;border-color:var(--line)}
+.promise{border-top-color:var(--line)}
+.hero-card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
+.top{position:sticky;top:0;z-index:5;background:rgba(11,21,48,.72);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border-bottom:1px solid rgba(255,255,255,.08)}
+.closing{background:rgba(11,21,48,.82)}
+@media (prefers-color-scheme:dark){.hero,.top{background-color:rgba(9,14,30,.78)}.hero{background:#080d1d}.closing{background:rgba(20,30,60,.55)}}
+@media (prefers-reduced-transparency:reduce){.door,.item,.closing,.hero-card,.top{-webkit-backdrop-filter:none;backdrop-filter:none}.door,.item{background:var(--glass-strong)}}
 </style>
 </head>
 <body>
