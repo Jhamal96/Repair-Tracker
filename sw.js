@@ -1,6 +1,6 @@
 /* AJD's Wireless Repairs public app shell; private admin dashboard and customer data are never cached. */
-const CACHE_NAME='ajd-store-shell-v7-clear-glass';
-const SHELL=['./store.html','./manifest.webmanifest','./admin.webmanifest','./ajd-app-icon.svg','./ajd-logo.svg','./ajd-logo.css','./ajd-logo-32.png','./admin-icon-192.png','./admin-icon-512.png'];
+const CACHE_NAME='ajd-store-shell-v8-shop';
+const SHELL=['./store.html','./ajd-shop.css?v=2','./ajd-admin-workspace.css?v=shop2','./ajd-admin-appearance.js?v=shop2','./manifest.webmanifest','./admin.webmanifest','./ajd-app-icon.svg','./ajd-logo.svg','./ajd-logo.css','./ajd-logo-32.png','./admin-icon-192.png','./admin-icon-512.png'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()));
 });
@@ -13,7 +13,7 @@ self.addEventListener('fetch',event=>{
  const url=new URL(request.url);
  if(url.origin!==self.location.origin)return;
  const isStore=/\/store(?:\.html)?\/?$/.test(url.pathname);
- const isAsset=/\/(manifest\.webmanifest|admin\.webmanifest|ajd-app-icon\.svg|ajd-logo\.svg|ajd-logo\.css|ajd-logo-32\.png|admin-icon-192\.png|admin-icon-512\.png)$/.test(url.pathname);
+ const isAsset=SHELL.includes("."+url.pathname+url.search)||/\/(manifest\.webmanifest|admin\.webmanifest|ajd-app-icon\.svg|ajd-logo\.svg|ajd-logo\.css|ajd-logo-32\.png|admin-icon-192\.png|admin-icon-512\.png)$/.test(url.pathname);
  if(isStore){
   event.respondWith(fetch(request).then(response=>{
    if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.put('./store.html',copy)))}

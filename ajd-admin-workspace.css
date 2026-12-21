@@ -170,3 +170,37 @@ html.dark body[data-active-tab] main #viewInventory #inventoryCloudStatus.text-a
 body[data-page] #appContent .shop-heading #newButton{border-radius:26px}
 body[data-page] :is(.form-area,.panel,.actions){scroll-margin-top:146px}
 @media(max-width:740px){body[data-page] :is(.form-area,.panel,.actions){scroll-margin-top:85px}}
+
+/* Shared startup, appearance and account screens. Keep session visibility rules intact. */
+body:is([data-page],[data-active-tab],[data-shop-screen]){
+ --ajd-open-bg:var(--paper);--ajd-open-ink:var(--ink);--ajd-open-accent:var(--blue);--ajd-open-glow:var(--chip)
+}
+html body.admin-locked #adminLoginGate{background:var(--paper)!important}
+#adminLoginGate #adminGateTitle,body[data-page] #accessTitle{
+ color:var(--ink);letter-spacing:-.035em;font-size:clamp(21px,3vw,27px);font-weight:700
+}
+#adminLoginGate form .lbl{font-size:14px;font-weight:600;color:var(--ink)}
+#adminLoginGate form button,body[data-page] #accessBlock :is(.tools-button,button,a){
+ min-height:44px;border-radius:24px;font-weight:600;font-size:14px;color:var(--blue);box-shadow:none
+}
+#adminLoginGate form button[type=submit],body[data-page] #accessBlock #accessLogin{
+ background:#0963cb!important;color:white!important;border:none;padding:12px 18px
+}
+body[data-page] #accessBlock #accessRetry{background:var(--chip);color:var(--blue);border:0;padding:12px 18px}
+body[data-page] #accessBlock p{color:var(--muted);font-size:15px;line-height:1.5}
+#ajdAppearanceDialog.ajd-appearance-dialog {
+ box-sizing:border-box;background:var(--surface)!important;color:var(--ink)!important;border-color:var(--edge)!important;
+}
+#ajdAppearanceDialog :is(h2,.ajd-appearance-row strong,.ajd-appearance-range-head){color:var(--ink)!important}
+#ajdAppearanceDialog :is(.ajd-appearance-head p,.ajd-appearance-help,.ajd-appearance-status,.ajd-appearance-range-ends,.ajd-appearance-row small){color:var(--muted)!important}
+#ajdAppearanceDialog .ajd-appearance-row{background:var(--paper);border-color:var(--edge)}
+#ajdAppearanceDialog :is(.ajd-close,output){color:var(--blue)!important;background:var(--chip)!important;border-color:transparent!important}
+#ajdAppearanceDialog .ajd-appearance-switch input:checked+.ajd-appearance-track{background:#0963cb;border-color:#0963cb}
+#ajdAppearanceDialog .ajd-appearance-inner{min-width:0;grid-template-columns:minmax(0,1fr)}
+@media(max-width:390px){
+ #ajdAppearanceDialog .ajd-appearance-inner{padding:14px!important;gap:12px}
+ #ajdAppearanceDialog .ajd-appearance-row{padding:12px;gap:8px}
+}
+#adminLoginGate .hidden{display:none!important}
+body[data-page] header .sub{font-size:13px;line-height:1.35}
+body[data-page] :is(.tools-stack,.shop-heading,.inv-hero) :is(p,small){overflow-wrap:anywhere}

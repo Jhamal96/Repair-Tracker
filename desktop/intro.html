@@ -32,6 +32,21 @@ button{cursor:pointer;font:inherit}button:focus-visible,input:focus-visible{outl
 @media(max-height:650px){.splash .ajd-launch-art{width:140px;height:140px}}
 @media(prefers-reduced-motion:reduce){.splash .ajd-launch-art:before,.splash .ajd-launch-art:after,.splash .ajd-launch-art img,.splash h1,.splash p,.splash .bar,.splash .progress{animation:none!important}}
 
+
+/* The intro must also work offline inside the desktop wrapper. */
+:root{color-scheme:light;--base:#f4f5f8;--panel:#fff;--ink:#191b20;--muted:#565e6a;--accent:#075ab8;--accent2:#c5cad2}
+@media(prefers-color-scheme:dark){
+ :root:not(.light){color-scheme:dark;--base:#101113;--panel:#1d1e22;--ink:#f6f6f8;--muted:#b9bdc7;--accent:#91c5ff;--accent2:#50535d}
+}
+:root.dark{color-scheme:dark;--base:#101113;--panel:#1d1e22;--ink:#f6f6f8;--muted:#b9bdc7;--accent:#91c5ff;--accent2:#50535d}
+:root.dark.ultra-dark{--base:#000;--panel:#0e0e0f}
+body::before,body::after,.circle-art::after{display:none}
+.slide h2,.splash h1{color:var(--ink);letter-spacing:-.04em;font-weight:700}
+.circle-art,.splash img{box-shadow:none;border-color:var(--accent2)}
+.actions button,.plain{min-height:44px;border-radius:26px;font-weight:600}
+.actions .primary{background:#0963cb;color:white;min-width:0}
+.actions .secondary{background:var(--panel);color:var(--accent)}
+@media(max-width:480px){main{padding:20px 16px}.actions button{padding:12px 15px}.brand{font-size:15px}}
 </style></head>
 <body><main>
 <div class="top"><div class="brand"><img src="./icon.png" alt=""><span>AJD’s Wireless Repairs</span></div><button id="skip" type="button" class="plain close">Skip introduction ↗</button></div>

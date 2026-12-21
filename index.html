@@ -2,7 +2,7 @@
 <html lang="en" class="dark"><head><script src="/ajd-cloud-health.js?v=20261025-header1" defer></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>AJD's Wireless Repairs | Admin Dashboard</title><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AJD's Wireless Repairs">
 <link rel="icon" type="image/svg+xml" href="/ajd-logo.svg?v=20261024-logo2">
 <script src="https://cdn.tailwindcss.com"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./ajd-repair-sync.js?v=20261026-sync1"></script>
-<script>tailwind.config={darkMode:'class',theme:{extend:{colors:{brand:{500:'#3b82f6',600:'#2563eb'}}}}}</script>
+<script>if(window.tailwind) tailwind.config={darkMode:'class',theme:{extend:{colors:{brand:{500:'#3b82f6',600:'#2563eb'}}}}}</script>
 <style>*{-webkit-tap-highlight-color:transparent}body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:hidden}.dark-card{background:#fff;border:1px solid #e2e8f0}.dark .dark-card{background:#0f172a;border-color:#1e293b}.blue-glow{box-shadow:0 0 20px -5px rgba(37,99,235,.35)}.field{width:100%;padding:9px 12px;font-size:12px;border-radius:12px;background:#f8fafc;border:1px solid #cbd5e1;color:#0f172a;outline:none}.dark .field{background:#020617;border-color:#1e293b;color:white}.lbl{display:block;font-size:11px;font-weight:700;margin-bottom:4px;color:#475569}.dark .lbl{color:#cbd5e1}.btn{border-radius:12px;padding:8px 12px;font-size:12px;font-weight:800;cursor:pointer}.pct{border:1px solid #47556955;border-radius:9px;padding:5px 8px;font-size:11px;font-weight:800;background:#e2e8f0;color:#1e293b}.dark .pct{background:#1e293b;color:#e2e8f0}.pct.active{background:#2563eb!important;color:white!important;border-color:#2563eb}.thermal-paper{font-family:'Courier New',monospace;background:#fff!important;color:#000!important;width:100%;max-width:320px;margin:auto;padding:16px;border:1px dashed #ccc}.thermal-paper *{color:#000!important}.modal{position:fixed;inset:0;z-index:100;background:#000b;display:flex;align-items:center;justify-content:center;padding:12px}.modal.hidden{display:none}.modal-inner{width:100%;max-width:540px;max-height:92vh;overflow-y:auto}.mini{font-size:11px;color:#64748b}.dark .mini{color:#94a3b8}@media print{@page{margin:5mm;size:80mm auto}body *{visibility:hidden!important}#invoiceModal,#invoiceModal *{visibility:visible!important}#invoiceModal{position:absolute!important;inset:0!important;width:100%!important;height:auto!important;background:white!important;padding:0!important}#invoiceModal .modal-inner{background:white!important;border:0!important;box-shadow:none!important;max-height:none!important;padding:0!important}#invoicePrintSheet{border:0!important;width:72mm!important;max-width:72mm!important;padding:0!important}.no-print{display:none!important}}
 body.admin-locked > header,body.admin-locked > main,body.admin-locked > footer{display:none!important}
 body.admin-auth-checking #adminLoginGate form,body.admin-auth-checking #adminGateSignOut,body.admin-auth-checking #adminGatePending,body.admin-auth-checking #adminLoginGate [data-admin-install-button]{display:none!important}
@@ -57,7 +57,7 @@ html.ajd-opening-enabled .ajd-opening{position:fixed;inset:0;z-index:2147483647;
 })();
 </script>
 
-<script src="/ajd-admin-appearance.js?v=tabs1"></script>
+<script src="/ajd-admin-appearance.js?v=shop2"></script>
 
 <link rel="stylesheet" href="/ajd-admin-entry-popups.css?v=20261031-1">
 <script src="/ajd-admin-entry-popups.js?v=20261031-1" defer></script>
@@ -140,7 +140,7 @@ html body[data-active-tab] #ajdAdminOverview{overflow:visible}
  html.ajd-glass-on body[data-active-tab]>header.ajd-compact-header{background:var(--surface)!important}
 }
 </style>
-<style media="print">#deskTabs{display:none}</style><link rel="stylesheet" media="screen" href="/ajd-admin-workspace.css?v=tabs1">
+<style media="print">#deskTabs{display:none}</style><link rel="stylesheet" media="screen" href="/ajd-admin-workspace.css?v=shop2">
 </head>
 <body data-active-tab="repairs" class="admin-locked admin-auth-checking bg-slate-100 text-slate-900 dark:bg-black dark:text-slate-100 min-h-screen antialiased">
 <div class="ajd-opening" aria-hidden="true"><div class="ajd-opening-inner">
