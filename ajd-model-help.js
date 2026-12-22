@@ -84,14 +84,32 @@
     'Laptop':['Apple'].concat(PC,['Microsoft','Other']),'Desktop computer':['Apple'].concat(PC,['Custom built','Other']),'Something else':[]};
   function list(prefix,names){return names.split('|').map(function(n){return prefix+n})}
   var MODELS={
-    'Phone/Apple':list('iPhone ','Duo|18 Pro Max|18 Pro|17e|17 Pro Max|17 Pro|17|Air|16e|16 Pro Max|16 Pro|16 Plus|16|15 Pro Max|15 Pro|15 Plus|15|14 Pro Max|14 Pro|14 Plus|14|SE (3rd generation)|13 Pro Max|13 Pro|13|13 mini|12 Pro Max|12 Pro|12|12 mini|SE (2nd generation)|11 Pro Max|11 Pro|11|XS Max|XS|XR|X|8 Plus|8|7 Plus|7|6s Plus|6s|6 Plus|6|SE (1st generation)'),
+    'Phone/Apple':list('iPhone ','Duo|18 Pro Max|18 Pro|17e|17 Pro Max|17 Pro|17|Air|16e|16 Pro Max|16 Pro|16 Plus|16|15 Pro Max|15 Pro|15 Plus|15|14 Pro Max|14 Pro|14 Plus|14|SE (3rd generation)|13 Pro Max|13 Pro|13|13 mini|12 Pro Max|12 Pro|12|12 mini|SE (2nd generation)|11 Pro Max|11 Pro|11|XS Max|XS|XR|X|8 Plus|8|7 Plus|7|6s Plus|6s|6 Plus|6|SE (1st generation)|5s|5c|5'),
     'Phone/Samsung':list('Galaxy ','S26 Ultra|S26+|S26|S25 Ultra|S25+|S25|S25 Edge|S25 FE|S24 Ultra|S24+|S24|S24 FE|S23 Ultra|S23+|S23|S23 FE|S22 Ultra|S22+|S22|S21 Ultra|S21+|S21|S21 FE|S20 Ultra|S20+|S20|S20 FE|Z Fold 8 Ultra|Z Fold 8|Z Fold 7|Z Fold 6|Z Fold 5|Z Fold 4|Z Flip 8|Z Flip 7|Z Flip 6|Z Flip 5|Z Flip 4|Note 20 Ultra|Note 20|Note 10+|Note 10|S10+|S10|S9|A57|A56|A55|A54|A36|A35|A26|A25|A17|A16|A15|A14|A13'),
     'Phone/Google':list('Pixel ','11 Pro XL|11 Pro|11|10 Pro XL|10 Pro|10|10a|9 Pro Fold|9 Pro XL|9 Pro|9|9a|8 Pro|8|8a|7 Pro|7|7a|6 Pro|6|6a|5a|5|4a|4 XL|4'),
-    'Tablet/Apple':list('iPad ','Pro 13-inch (M5)|Pro 11-inch (M5)|Pro 13-inch (M4)|Pro 11-inch (M4)|Pro 12.9-inch (6th generation)|Pro 11-inch (4th generation)|Pro 12.9-inch (5th generation)|Pro 11-inch (3rd generation)|Air 13-inch (M4)|Air 11-inch (M4)|Air 13-inch (M3)|Air 11-inch (M3)|Air 13-inch (M2)|Air 11-inch (M2)|Air (5th generation)|Air (4th generation)|Air (3rd generation)|mini (A20 Pro)|mini (A17 Pro)|mini (6th generation)|mini (5th generation)|(A16)|(10th generation)|(9th generation)|(8th generation)|(7th generation)|(6th generation)|(5th generation)'),
-    'Laptop/Apple':['MacBook Air','MacBook Pro','MacBook'],'Desktop computer/Apple':['iMac','Mac mini','Mac Studio','Mac Pro']
+    'Tablet/Apple':list('iPad ','Pro 13-inch (M5)|Pro 11-inch (M5)|Pro 13-inch (M4)|Pro 11-inch (M4)|Pro 12.9-inch (6th generation)|Pro 11-inch (4th generation)|Pro 12.9-inch (5th generation)|Pro 11-inch (3rd generation)|Air 13-inch (M4)|Air 11-inch (M4)|Air 13-inch (M3)|Air 11-inch (M3)|Air 13-inch (M2)|Air 11-inch (M2)|Air (5th generation)|Air (4th generation)|Air (3rd generation)|mini (A20 Pro)|mini (A17 Pro)|mini (6th generation)|mini (5th generation)|(A16)|(10th generation)|(9th generation)|(8th generation)|(7th generation)|(6th generation)|(5th generation)|Pro 12.9-inch (4th generation)|Pro 11-inch (2nd generation)|Pro 12.9-inch (3rd generation)|Pro 11-inch (2018)|Pro 12.9-inch (2nd generation)|Pro (10.5-inch)|Pro (9.7-inch)|Pro (12.9-inch)|Air 2|Air|mini 4|mini 3|mini 2|mini|(4th generation)|(3rd generation)|2'),
+    'Phone/Motorola':list('','Razr Ultra (2026)|Razr Plus (2026)|Razr (2026)|Razr Ultra (2025)|Razr Plus (2025)|Razr (2025)|Razr Plus (2024)|Razr (2024)|Edge 2026|Edge 2025|Edge 2024|Edge 2023|Edge 2022|Moto G Stylus 5G (2026)|Moto G Power (2026)|Moto G Play (2026)|Moto G (2026)|Moto G Stylus 5G (2025)|Moto G Power (2025)|Moto G (2025)|Moto G Stylus 5G (2024)|Moto G Power 5G (2024)|Moto G Play (2024)|Moto G 5G (2024)|Moto G Stylus 5G (2023)|Moto G Power 5G (2023)|Moto G 5G (2023)'),
+    'Phone/OnePlus':list('OnePlus ','15|13|13R|12|12R|Open|11|10 Pro|10T|9 Pro|9|8 Pro|8T|8|Nord N30|Nord N300|Nord N200|Nord N20|Nord N10'),
+    'Phone/LG':list('','Velvet|Wing|V60 ThinQ|V50 ThinQ|V40 ThinQ|G8 ThinQ|G7 ThinQ|K51|Stylo 6|Stylo 5|Stylo 4'),
+    'Tablet/Samsung':list('Galaxy Tab ','S12 Ultra|S12+|S11 Ultra|S11|S10 Ultra|S10+|S10 FE+|S10 FE|S10 Lite|S9 Ultra|S9+|S9|S9 FE|S8 Ultra|S8+|S8|S7+|S7|S7 FE|S6 Lite|A11+|A11|A9+|A9|A8|A7 Lite|A7'),
+    'Tablet/Amazon':list('Fire ','Max 11|HD 10|HD 10 Kids|HD 8|HD 8 Plus|HD 8 Kids|7|7 Kids'),
+    'Tablet/Google':['Pixel Tablet'],
+    'Tablet/Lenovo':list('','Idea Tab|Idea Tab Pro|Tab P12|Tab P11|Tab M11|Tab M10|Tab M9|Tab M8|Yoga Tab'),
+    'Tablet/Microsoft':list('Surface ','Pro 12-inch|Pro 11th Edition|Pro 10|Pro 9|Pro 8|Pro 7+|Pro 7|Pro 6|Pro X|Go 4|Go 3|Go 2|Go'),
+    'Laptop/Apple':list('MacBook ','Neo|Air 15-inch|Air 13-inch|Pro 16-inch|Pro 14-inch|Pro 13-inch|Pro 15-inch|12-inch'),
+    'Laptop/Dell':list('','Inspiron 14|Inspiron 15|Inspiron 16|XPS 13|XPS 14|XPS 15|XPS 16|XPS 17|Latitude|Vostro|Precision|G15|G16|Alienware|Dell Plus|Dell Pro|Chromebook'),
+    'Laptop/HP':list('','HP 14|HP 15|HP 17|Pavilion|Pavilion x360|Envy|Envy x360|Spectre x360|OmniBook|OMEN|Victus|EliteBook|ProBook|ZBook|Stream|Chromebook'),
+    'Laptop/Lenovo':list('','IdeaPad 1|IdeaPad 3|IdeaPad 5|IdeaPad Slim|IdeaPad Flex|IdeaPad Gaming|Yoga|ThinkPad|ThinkBook|Legion|LOQ|Chromebook'),
+    'Laptop/ASUS':list('','Vivobook|Zenbook|ROG Strix|ROG Zephyrus|ROG Flow|TUF Gaming|ExpertBook|ProArt|Chromebook'),
+    'Laptop/Acer':list('','Aspire 3|Aspire 5|Aspire Go|Swift|Spin|Nitro|Predator|TravelMate|Chromebook'),
+    'Laptop/Microsoft':list('Surface ','Laptop 13-inch|Laptop 7th Edition|Laptop 6|Laptop 5|Laptop 4|Laptop 3|Laptop Go 3|Laptop Go 2|Laptop Go|Laptop Studio 2|Laptop Studio|Book 3|Book 2|Book'),
+    'Desktop computer/Apple':list('','iMac 24-inch|iMac 27-inch|iMac 21.5-inch|Mac mini|Mac Studio|Mac Pro'),
+    'Desktop computer/Dell':list('','Inspiron|XPS|OptiPlex|Vostro|Precision|Alienware|Dell Tower|All-in-One'),
+    'Desktop computer/HP':list('','Pavilion|Envy|OMEN|Victus|EliteDesk|ProDesk|Z Workstation|All-in-One'),
+    'Desktop computer/Lenovo':list('','IdeaCentre|ThinkCentre|ThinkStation|Legion|LOQ|Yoga All-in-One'),
+    'Desktop computer/ASUS':list('','ROG|TUF Gaming|ExpertCenter|ProArt|All-in-One'),
+    'Desktop computer/Acer':list('','Aspire|Nitro|Predator|Veriton|All-in-One')
   };
-  var EXAMPLES={'Phone/Apple':'e.g. iPhone 13 Pro','Phone/Samsung':'e.g. Galaxy S23 Ultra','Phone/Google':'e.g. Pixel 8','Phone/Motorola':'e.g. Moto G Power','Tablet/Apple':'e.g. iPad Air (5th generation)','Tablet/Samsung':'e.g. Galaxy Tab S9','Tablet/Amazon':'e.g. Fire HD 10',
-    'Laptop/Apple':'e.g. MacBook Air M2','Laptop/Dell':'e.g. Inspiron 15','Laptop/HP':'e.g. Pavilion 15','Laptop/Lenovo':'e.g. IdeaPad 3','Desktop computer/Apple':'e.g. iMac 24-inch'};
 
   /* ---------- Which phone is it? Returns how it looks, plus where an iPhone hides its number ---------- */
   function iphone(name){
@@ -171,8 +189,8 @@
   }
 
   function init(){
-    var $=function(id){return document.getElementById(id)},type=$('custDeviceType'),make=$('custMake'),makeBox=$('custMakeBox'),btn=$('modelHelpBtn'),model=$('custModel'),num=$('custModelNumber'),names=$('modelNames'),card=$('modelCard');
-    if(!type||!make||!btn||!model||!num)return;
+    var $=function(id){return document.getElementById(id)},type=$('custDeviceType'),make=$('custMake'),makeBox=$('custMakeBox'),btn=$('modelHelpBtn'),model=$('custModel'),num=$('custModelNumber'),pick=$('custModelPick'),pickBox=$('custModelPickBox'),typeBox=$('custModelBox'),card=$('modelCard');
+    if(!type||!make||!btn||!model||!pick||!num)return;
     /* Lives on <body>: a blurred glass card would otherwise trap its position. */
     var shade=document.createElement('div');shade.className='ajd-mh-shade';shade.hidden=true;
     var pop=document.createElement('div');pop.className='ajd-mh';pop.id='modelHelp';pop.hidden=true;pop.tabIndex=-1;
@@ -229,17 +247,28 @@
     /* Phones resize when the address bar slides away, so stay open and re-place. */
     window.addEventListener('resize',function(){if(!pop.hidden){shade.hidden=!(pinned&&small());place()}});
 
+    var OTHER='__other';
     function options(){make.innerHTML='<option value="">Choose the make</option>'+(MAKES[type.value]||[]).map(function(m){return '<option>'+m+'</option>'}).join('')}
     function hints(){
       var key=type.value+'/'+make.value,off=!!type.value&&!needsMake();
       makeBox.hidden=off;make.required=!off;make.disabled=!type.value;
-      names.innerHTML=(MODELS[key]||[]).map(function(n){return '<option value="'+n+'"></option>'}).join('');
-      model.placeholder=EXAMPLES[key]||(off?'What is it?':known()?'Type the model name':'Choose your device and make first');
+      /* Makes with a list get a dropdown; the text box shows only when it is needed. */
+      var found=MODELS[key]||[],lists=found.length>0||!known()&&!off;
+      if(pick.dataset.key!==key){
+        pick.dataset.key=key;pick.innerHTML='<option value="">'+(found.length?'Choose your model':'Choose the make first')+'</option>'+(found.length?'<option value="'+OTHER+'">My model isn\'t listed</option>':'')+found.map(function(n){return '<option>'+n+'</option>'}).join('');
+      }
+      pick.disabled=!found.length;pick.required=lists;pickBox.hidden=!lists;
+      var typing=!lists||pick.value===OTHER;
+      typeBox.hidden=!typing;model.required=typing;
+      model.placeholder=(off?'What is it?':'Type the model name');
       num.placeholder=make.value==='Apple'&&/Phone|Tablet/.test(type.value)?'e.g. A1234':'Leave blank if unsure';
       preview();
     }
     type.addEventListener('change',function(){options();model.value='';hints()});
     make.addEventListener('change',function(){model.value='';hints()});
+    pick.addEventListener('change',function(){
+      var other=pick.value===OTHER;model.value=other?'':pick.value;hints();if(other)model.focus();
+    });
     model.addEventListener('input',preview);
     type.form.addEventListener('reset',function(){setTimeout(function(){options();hints()},0)});
     options();
