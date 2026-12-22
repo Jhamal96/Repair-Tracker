@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AJD's Wireless Repairs | Affordable repairs and accessories</title>
 <meta name="description" content="Affordable repairs for phones, iPads and tablets, laptops, Macs and computers, plus chargers, cables and screen protectors at fair prices. Shop online, send a repair request, or check on a repair that's already with us.">
-<meta name="theme-color" content="#eef2f8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#05070d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="/ajd-logo.svg?v=20261024-logo2">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -18,321 +18,331 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <style>
 :root{
-  --navy:#0b1530;--navy-2:#13214a;--blue:#3d8bfd;--blue-ink:#1d5fd1;
-  --paper:#f7f5f0;--card:#ffffff;--ink:#16181d;--soft:#5b6170;--line:#e3dfd6;
-  --warm:#f2a541;
-  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --bg:#ffffff;--bg-alt:#f5f5f7;--ink:#1d1d1f;--soft:#6e6e73;--faint:#86868b;--line:rgba(0,0,0,.08);
+  --blue:#0071e3;--blue-hover:#0077ed;--link:#0066cc;
+  --tile:#ffffff;--tile-shadow:0 2px 6px rgba(0,0,0,.04),0 18px 40px -20px rgba(0,0,0,.18);
+  --glass:rgba(255,255,255,.72);--glass-edge:rgba(255,255,255,.7);
+  --dev-body:#e8e8ed;--dev-screen:#0b1530;--dev-edge:#c7c7cc;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Inter,"Segoe UI",Roboto,sans-serif;
 }
+@media (prefers-color-scheme:dark){:root{
+  --bg:#000;--bg-alt:#101012;--ink:#f5f5f7;--soft:#a1a1a6;--faint:#86868b;--line:rgba(255,255,255,.1);
+  --blue:#0a84ff;--blue-hover:#3b9bff;--link:#2997ff;
+  --tile:#1c1c1e;--tile-shadow:0 0 0 1px rgba(255,255,255,.06),0 24px 50px -24px rgba(0,0,0,.9);
+  --glass:rgba(22,22,24,.72);--glass-edge:rgba(255,255,255,.12);
+  --dev-body:#2c2c2e;--dev-screen:#0b1530;--dev-edge:#48484a;
+}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-img{max-width:100%;display:block}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-:focus-visible{outline:3px solid var(--warm);outline-offset:3px;border-radius:6px}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.47;font-size:17px;letter-spacing:-.022em;overflow-x:hidden}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1024px,calc(100% - 44px));margin:0 auto}
+.wide{width:min(1260px,calc(100% - 44px));margin:0 auto}
 
-/* Top bar */
-.top{background:var(--navy);color:#fff}
-.top nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:750;letter-spacing:-.01em}
-.brand img{width:40px;height:40px;border-radius:10px}
-.brand small{display:block;font-weight:500;font-size:.78rem;color:#aab6d3;letter-spacing:0}
-.links{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
-.links a{text-decoration:none;font-size:.92rem;color:#d6ddef;padding:8px 11px;border-radius:8px}
-.links a:hover{background:#ffffff14;color:#fff}
-.links .call{border:1px solid #ffffff38;color:#fff;font-weight:650;white-space:nowrap}
-@media (max-width:720px){.links a:not(.call){display:none}}
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:18px}
+.nav .brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:600;font-size:15px;letter-spacing:-.01em}
+.nav .brand:hover{text-decoration:none}
+.nav .brand img{width:26px;height:26px;border-radius:7px}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:13px}
+.nav ul a{color:var(--ink);opacity:.82}
+.nav ul a:hover{opacity:1;text-decoration:none}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:980px;padding:8px 16px;font-size:14px;font-weight:500;background:var(--blue);color:#fff;border:0;cursor:pointer;transition:background .2s,transform .2s var(--ease)}
+.pill:hover{background:var(--blue-hover);text-decoration:none}
+.pill:active{transform:scale(.97)}
+.pill.lg{padding:12px 22px;font-size:17px}
+.pill.ghost{background:transparent;color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}
+.pill.ghost:hover{background:var(--link);color:#fff}
+.more{font-size:17px;color:var(--link);display:inline-flex;align-items:center;gap:2px}
+.more::after{content:"›";font-size:1.25em;line-height:1;transform:translateY(-1px);transition:transform .2s var(--ease)}
+.more:hover::after{transform:translate(3px,-1px)}
+@media (max-width:760px){.nav ul{display:none}}
 
 /* Hero */
-.hero{background:var(--navy);color:#fff;padding:40px 0 140px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-120px;top:-60px;width:420px;height:420px;border-radius:50%;border:2px solid #3d8bfd2e;pointer-events:none}
-.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
-.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;color:var(--warm);margin-bottom:14px}
-.hero h1{font-size:clamp(2.1rem,5.2vw,3.5rem);line-height:1.06;letter-spacing:-.03em;margin:0 0 18px;font-weight:800}
-.hero h1 span{color:var(--blue)}
-.hero p.lead{font-size:1.1rem;color:#c8d1e6;max-width:34em;margin:0 0 28px}
-.actions{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:.98rem;padding:13px 18px;border-radius:10px;border:1.5px solid transparent;transition:transform .12s ease,background .12s ease}
-.btn:hover{transform:translateY(-1px)}
-.btn svg{width:18px;height:18px;flex:none}
-.btn-main{background:var(--blue);color:#fff}
-.btn-main:hover{background:#5a9cff}
-.btn-ghost{border-color:#ffffff40;color:#fff}
-.btn-ghost:hover{background:#ffffff12}
-.hero-note{margin-top:22px;font-size:.9rem;color:#9fabc8}
-.hero-note a{color:#fff;font-weight:650}
+.hero{text-align:center;padding:72px 0 0;overflow:hidden}
+.eyebrow{font-size:21px;font-weight:600;color:var(--blue);margin:0 0 6px;letter-spacing:.005em}
+.hero h1{font-size:clamp(48px,9vw,96px);line-height:1.02;letter-spacing:-.045em;font-weight:700;margin:0}
+.hero h1 .grad{background:linear-gradient(90deg,#0071e3,#7b5cff 50%,#ff6b4a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{font-size:clamp(19px,2.4vw,24px);line-height:1.35;color:var(--soft);max-width:640px;margin:18px auto 0;font-weight:400}
+.hero .ctas{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:30px}
+.stage{position:relative;height:clamp(240px,40vw,420px);margin:40px auto 0;max-width:1000px;perspective:1400px}
+.stage .glow{position:absolute;left:50%;top:55%;width:70%;height:60%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(0,113,227,.28),transparent);filter:blur(30px);pointer-events:none}
+.dev{position:absolute;bottom:0;transform-style:preserve-3d;transition:transform .5s var(--ease)}
+.dev svg{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.22))}
+.dev.laptop{left:50%;width:62%;margin-left:-31%;z-index:1}
+.dev.tablet{left:4%;width:27%;z-index:2}
+.dev.phone{right:7%;width:13%;z-index:3}
+.screen-ui{fill:var(--dev-screen)}
 
-.hero-card{background:var(--navy-2);border:1px solid #ffffff1a;border-radius:18px;padding:22px}
-.hero-card h2{font-size:1rem;margin:0 0 14px;color:#fff}
-.price-row{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-top:1px solid #ffffff14;font-size:.95rem;color:#d6ddef}
-.price-row:first-of-type{border-top:0}
-.price-row b{color:#fff;font-size:1.05rem}
-.hero-card .fine{font-size:.8rem;color:#8e9abb;margin:12px 0 0}
-@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.hero{padding-bottom:72px}}
+/* Quick doors */
+.section{padding:110px 0}
+.section.alt{background:var(--bg-alt)}
+.head{text-align:center;max-width:760px;margin:0 auto 52px}
+.head h2{font-size:clamp(36px,5.4vw,56px);line-height:1.07;letter-spacing:-.035em;margin:0;font-weight:700}
+.head p{font-size:21px;color:var(--soft);margin:14px 0 0;line-height:1.38}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.door{position:relative;overflow:hidden;background:var(--tile);border-radius:28px;padding:34px 30px 30px;box-shadow:var(--tile-shadow);display:flex;flex-direction:column;min-height:400px;color:var(--ink);transition:transform .45s var(--ease),box-shadow .45s var(--ease);isolation:isolate}
+.door:hover{text-decoration:none;transform:translateY(-6px) scale(1.01)}
+.door::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(0,113,227,.13),transparent 60%)}
+.door:hover::before{opacity:1}
+.door .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff;margin-bottom:22px}
+.door .ic svg{width:28px;height:28px}
+.door.shop .ic{background:linear-gradient(135deg,#0a84ff,#5e5ce6)}
+.door.req .ic{background:linear-gradient(135deg,#ff9f0a,#ff375f)}
+.door.trk .ic{background:linear-gradient(135deg,#30d158,#0a84ff)}
+.door small{font-size:14px;font-weight:600;color:var(--faint);letter-spacing:0}
+.door h3{font-size:30px;line-height:1.12;letter-spacing:-.03em;margin:6px 0 12px;font-weight:700}
+.door p{color:var(--soft);margin:0;flex:1}
+.door .more{margin-top:26px}
+@media (max-width:860px){.doors{grid-template-columns:1fr}.door{min-height:0}}
 
-/* Section basics */
-section{padding:64px 0}
-.sec-head{max-width:640px;margin-bottom:30px}
-.sec-head h2{font-size:clamp(1.6rem,3.4vw,2.2rem);letter-spacing:-.02em;line-height:1.15;margin:0 0 10px}
-.sec-head p{color:var(--soft);margin:0;font-size:1.03rem}
+/* Device picker */
+.seg{display:inline-flex;padding:4px;border-radius:980px;background:var(--bg-alt);gap:2px;position:relative;flex-wrap:wrap;justify-content:center}
+.section.alt .seg{background:var(--tile)}
+.seg button{all:unset;cursor:pointer;padding:9px 18px;border-radius:980px;font-size:15px;font-weight:500;color:var(--soft);position:relative;z-index:1;transition:color .25s}
+.seg button[aria-selected="true"]{color:var(--ink);background:var(--tile);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
+.section.alt .seg button[aria-selected="true"]{background:var(--bg-alt)}
+.seg button:focus-visible{outline:3px solid var(--blue)}
+.picker{text-align:center}
+.fix-panel{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:52px;text-align:left}
+.fix-art{display:grid;place-items:center;min-height:320px}
+.fix-art svg{width:min(100%,360px);height:auto;filter:drop-shadow(0 26px 34px rgba(0,0,0,.2));transition:opacity .35s,transform .5s var(--ease)}
+.fix-art.swap svg{opacity:0;transform:translateY(14px) scale(.97)}
+.fix-copy h3{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;line-height:1.1;margin:0 0 12px}
+.fix-copy p{color:var(--soft);margin:0 0 22px;font-size:19px}
+.fixes{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:2px}
+.fixes li{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:17px;opacity:0;transform:translateY(8px);animation:in .45s var(--ease) forwards}
+.fixes li svg{flex:none;width:22px;height:22px;color:var(--blue)}
+@keyframes in{to{opacity:1;transform:none}}
+@media (max-width:860px){.fix-panel{grid-template-columns:1fr;gap:24px}.fix-art{min-height:220px}.fix-art svg{width:min(70%,280px)}}
 
-/* Three doors */
-.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:-104px;position:relative;z-index:1}
-.door{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;box-shadow:0 10px 30px -18px #0b153055}
-.door .icon{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;background:#eaf2ff;color:var(--blue-ink);margin-bottom:16px}
-.door .icon svg{width:22px;height:22px}
-.door h3{margin:0 0 8px;font-size:1.2rem}
-.door p{margin:0 0 18px;color:var(--soft);flex:1}
-.door ul{margin:0 0 20px;padding:0;list-style:none;font-size:.93rem}
-.door li{padding-left:20px;position:relative;margin:6px 0}
-.door li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:2px;background:var(--warm)}
-.door a.go{align-self:flex-start;text-decoration:none;font-weight:700;color:var(--blue-ink);display:inline-flex;align-items:center;gap:6px;padding:10px 0}
-.door a.go:hover{text-decoration:underline}
-@media (max-width:860px){.doors{grid-template-columns:1fr;margin-top:-40px}}
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
+.stat b{display:block;font-size:clamp(44px,6vw,72px);letter-spacing:-.045em;line-height:1;font-weight:700;background:linear-gradient(180deg,var(--ink),var(--soft));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.stat span{display:block;color:var(--soft);margin-top:10px;font-size:17px}
+@media (max-width:700px){.stats{grid-template-columns:1fr;gap:38px}}
 
-/* Featured */
-.featured-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
-.featured-top .sec-head{margin:0}
-.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
-.item:hover{border-color:#c9c3b6}
-.item .ph{aspect-ratio:1/1;background:#f0ede6;display:grid;place-items:center;overflow:hidden}
-.item .ph img{width:100%;height:100%;object-fit:contain;padding:14px}
-.item .ph span{color:#a49d8e;font-size:.85rem}
-.item .body{padding:13px 15px 16px}
-.item .tag{font-size:.76rem;color:var(--soft)}
-.item h3{font-size:.98rem;margin:3px 0 6px;line-height:1.3}
-.item .price{font-weight:800;font-size:1.05rem}
-@media (max-width:560px){.items{grid-template-columns:repeat(2,1fr);gap:12px}.item .body{padding:10px 11px 12px}.item h3{font-size:.9rem}.brand small{display:none}}
-.empty{color:var(--soft);font-size:.95rem;padding:20px;border:1px dashed var(--line);border-radius:14px;text-align:center}
-.skel{height:300px;border-radius:14px;background:linear-gradient(90deg,#ece8df,#f4f1ea,#ece8df);background-size:200% 100%;animation:sh 1.2s infinite}
+/* Carousel */
+.rail-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:26px}
+.rail-head h2{font-size:clamp(32px,4.4vw,48px);letter-spacing:-.035em;margin:0;line-height:1.08}
+.rail-head h2 span{color:var(--soft)}
+.rail-btns{display:flex;gap:10px}
+.rail-btns button{width:40px;height:40px;border-radius:50%;border:0;background:var(--bg-alt);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .2s,opacity .2s}
+.section.alt .rail-btns button{background:var(--tile)}
+.rail-btns button:disabled{opacity:.35;cursor:default}
+.rail-btns svg{width:18px;height:18px}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 22px;padding:10px 22px 40px;margin:0 -22px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 clamp(230px,26vw,290px);scroll-snap-align:start;background:var(--tile);border-radius:24px;box-shadow:var(--tile-shadow);overflow:hidden;color:var(--ink);display:flex;flex-direction:column;transition:transform .45s var(--ease)}
+.card:hover{text-decoration:none;transform:scale(1.025)}
+.card .ph{aspect-ratio:1;display:grid;place-items:center;background:var(--tile);padding:22px}
+.card .ph img{width:100%;height:100%;object-fit:contain;transition:transform .6s var(--ease)}
+.card:hover .ph img{transform:scale(1.06)}
+.card .ph span{color:var(--faint);font-size:14px}
+.card .bd{padding:4px 22px 24px}
+.card .tag{font-size:12px;font-weight:600;color:#bf4800;text-transform:none;letter-spacing:0}
+@media (prefers-color-scheme:dark){.card .tag{color:#ff9f0a}}
+.card h3{font-size:19px;line-height:1.24;letter-spacing:-.02em;margin:6px 0 10px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .pr{font-size:17px;color:var(--soft)}
+.card.skel{min-height:400px;background:linear-gradient(100deg,var(--tile) 40%,var(--bg-alt) 50%,var(--tile) 60%);background-size:200% 100%;animation:sh 1.4s infinite}
 @keyframes sh{to{background-position:-200% 0}}
+.empty{color:var(--soft);padding:40px;text-align:center;width:100%}
 
-/* How it works */
-.how{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
-.step{counter-increment:s}
-.step::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:.95rem;margin-bottom:14px}
-.step h3{margin:0 0 6px;font-size:1.08rem}
-.step p{margin:0;color:var(--soft)}
-@media (max-width:760px){.steps{grid-template-columns:1fr}}
+/* Steps */
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.steps::before{content:"";position:absolute;top:27px;left:16%;right:16%;height:2px;background:var(--line)}
+.steps .bar{position:absolute;top:27px;left:16%;height:2px;width:0;background:linear-gradient(90deg,#0a84ff,#7b5cff,#ff6b4a);transition:width .2s linear;max-width:68%}
+.step{text-align:center;position:relative}
+.step .num{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin:0 auto 20px;background:var(--tile);box-shadow:var(--tile-shadow);font-weight:700;font-size:20px;position:relative;transition:background .4s,color .4s}
+.step.on .num{background:var(--blue);color:#fff}
+.step h3{font-size:24px;letter-spacing:-.025em;margin:0 0 8px}
+.step p{color:var(--soft);margin:0 auto;max-width:280px}
+@media (max-width:760px){.steps{grid-template-columns:1fr;gap:40px}.steps::before,.steps .bar{display:none}}
 
-/* Promises */
-.promises{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 40px}
-.promise{padding:16px 0;border-top:1px solid var(--line)}
-.promise h3{margin:0 0 4px;font-size:1.02rem}
-.promise p{margin:0;color:var(--soft);font-size:.96rem}
-@media (max-width:700px){.promises{grid-template-columns:1fr}}
+/* Bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.bx{background:var(--tile);border-radius:28px;padding:34px;box-shadow:var(--tile-shadow);overflow:hidden;position:relative}
+.bx h3{font-size:28px;letter-spacing:-.03em;line-height:1.12;margin:0 0 10px}
+.bx p{color:var(--soft);margin:0}
+.bx.a{grid-column:span 4}.bx.b{grid-column:span 2}.bx.c{grid-column:span 2}.bx.d{grid-column:span 4}
+.bx .big{font-size:clamp(56px,8vw,88px);font-weight:700;letter-spacing:-.05em;line-height:1;margin-bottom:12px;background:linear-gradient(90deg,#0a84ff,#7b5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bx.b .big{background:linear-gradient(90deg,#ff9f0a,#ff375f);-webkit-background-clip:text;background-clip:text}
+.bx.c .big{background:linear-gradient(90deg,#30d158,#0a84ff);-webkit-background-clip:text;background-clip:text}
+@media (max-width:860px){.bento{grid-template-columns:1fr}.bx.a,.bx.b,.bx.c,.bx.d{grid-column:auto}}
 
-/* Closing CTA */
-.closing{background:var(--navy);color:#fff;border-radius:20px;padding:38px 32px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-.closing h2{margin:0 0 6px;font-size:1.6rem;letter-spacing:-.02em}
-.closing p{margin:0;color:#c8d1e6}
+/* Closing */
+.closing{text-align:center;padding:130px 0}
+.closing h2{font-size:clamp(40px,6.4vw,72px);letter-spacing:-.045em;line-height:1.04;margin:0}
+.closing p{font-size:21px;color:var(--soft);margin:16px 0 30px}
+.closing .ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
 
-footer{padding:34px 0 46px;color:var(--soft);font-size:.9rem}
-footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-footer a{text-decoration:none}
-footer a:hover{text-decoration:underline}
+footer{background:var(--bg-alt);color:var(--faint);font-size:12px;padding:22px 0 30px;letter-spacing:-.01em}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+footer a{color:var(--soft)}
 footer .fl{display:flex;gap:18px;flex-wrap:wrap}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-/* Clear liquid glass. Light and dark follow the device. */
-:root{--paper:#eef2f8;--ink:#141821;--soft:#596274;--line:rgba(15,23,42,.09);
-  --glass:rgba(255,255,255,.45);--glass-strong:rgba(255,255,255,.62);--glass-edge:rgba(255,255,255,.75);
-  --glass-shine:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.3);--glass-shadow:0 12px 36px -16px rgba(15,23,42,.28);
-  --ph:rgba(255,255,255,.5);--chip:#e6efff;--door-glass:rgba(255,255,255,.8)}
-@media (prefers-color-scheme:dark){
-  :root{--paper:#05070d;--ink:#eef1f7;--soft:#9aa5ba;--line:rgba(255,255,255,.08);
-  --glass:rgba(255,255,255,.06);--glass-strong:rgba(20,26,38,.6);--glass-edge:rgba(255,255,255,.14);
-  --glass-shine:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.04);--glass-shadow:0 14px 40px -18px rgba(0,0,0,.8);
-  --ph:rgba(255,255,255,.04);--chip:rgba(61,139,253,.16);--blue-ink:#7fb0ff;--door-glass:rgba(255,255,255,.06)}
-  .item:hover{border-color:rgba(255,255,255,.28)!important}
-  .skel{background:linear-gradient(90deg,#10141d,#171c27,#10141d)!important;background-size:200% 100%!important}
-}
-body{background:radial-gradient(70vw 55vh at 0% 35%,rgba(61,139,253,.20),transparent 70%),radial-gradient(55vw 50vh at 100% 60%,rgba(242,165,65,.13),transparent 70%),radial-gradient(70vw 50vh at 50% 100%,rgba(99,102,241,.14),transparent 70%),var(--paper);background-attachment:fixed;color:var(--ink)}
-.door,.item,.closing,.how-card,.promise-card{background:var(--glass);border:1px solid var(--glass-edge);box-shadow:var(--glass-shine),var(--glass-shadow);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
-.door{background:var(--door-glass)}
-.door .icon{background:var(--chip)}
-.item .ph{background:var(--ph)}
-.how{background:transparent;border-color:var(--line)}
-.promise{border-top-color:var(--line)}
-.hero-card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
-.top{position:sticky;top:0;z-index:5;background:rgba(11,21,48,.9);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border-bottom:1px solid rgba(255,255,255,.08)}
-.closing{background:rgba(11,21,48,.82)}
-@media (prefers-color-scheme:dark){.hero,.top{background-color:rgba(9,14,30,.78)}.hero{background:#080d1d}.closing{background:rgba(20,30,60,.55)}}
-@media (prefers-reduced-transparency:reduce){.door,.item,.closing,.hero-card,.top{-webkit-backdrop-filter:none;backdrop-filter:none}.door,.item{background:var(--glass-strong)}}
+/* Reveal */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.fixes li{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<header class="top">
+<nav class="nav" aria-label="Main">
   <div class="wrap">
-    <nav aria-label="Main">
-      <a class="brand" href="/store">
-        <img src="/ajd-logo.svg?v=20261024-logo2" alt="" width="40" height="40">
-        <span>AJD's Wireless Repairs<small>Repairs &amp; accessories</small></span>
-      </a>
-      <div class="links">
-        <a href="/shop">Shop</a>
-        <a href="/request">Request a repair</a>
-        <a href="/track">Track a repair</a>
-        <a class="call" href="tel:7867341852" data-phone-link><span data-phone-text>(786) 734-1852</span></a>
-      </div>
-    </nav>
+    <a class="brand" href="/store"><img src="/ajd-logo.svg?v=20261024-logo2" alt="" width="26" height="26">AJD's Wireless Repairs</a>
+    <ul>
+      <li><a href="/shop">Shop</a></li>
+      <li><a href="#fix">Repairs</a></li>
+      <li><a href="/request">Request</a></li>
+      <li><a href="/track">Track</a></li>
+    </ul>
+    <a class="pill" href="tel:7867341852" data-phone-link>Call us</a>
   </div>
-</header>
+</nav>
 
 <main>
-  <div class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow">Local repairs. Honest prices.</span>
-        <h1>Get your device fixed, and <span>everything it needs</span>, for less.</h1>
-        <p class="lead">We fix phones, iPads and tablets, laptops, Macs and desktop computers. A cracked screen, a battery that dies by lunch, a laptop that won't start: we'll repair it at a fair price. We also carry chargers, cables, power banks and screen protectors at prices that won't empty your wallet.</p>
-        <div class="actions">
-          <a class="btn btn-main" href="/shop">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
-            Browse the shop
-          </a>
-          <a class="btn btn-ghost" href="/request">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z"/></svg>
-            Request a repair
-          </a>
-          <a class="btn btn-ghost" href="/track">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            Track my repair
-          </a>
-        </div>
-        <p class="hero-note">Rather talk to someone? Call <a href="tel:7867341852" data-phone-link><span data-phone-text>(786) 734-1852</span></a>.</p>
-      </div>
-
-      <aside class="hero-card" aria-label="Store at a glance">
-        <h2>Right now in the shop</h2>
-        <div class="price-row"><span>Items in stock</span><b id="statCount">…</b></div>
-        <div class="price-row"><span>Prices starting at</span><b id="statFrom">…</b></div>
-        <div class="price-row"><span>Repair requests</span><b>Online, any time</b></div>
-        <p class="fine">Shop numbers update live from our inventory.</p>
-      </aside>
-    </div>
-  </div>
-
-  <div class="wrap">
-    <div class="doors">
-      <article class="door">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div>
-        <h3>The Shop</h3>
-        <p>Browse what we have in stock: fast chargers, cables, power banks, car mounts and screen protectors. Every listing shows the price, condition and photos.</p>
-        <ul>
-          <li>Search or filter by category and brand</li>
-          <li>Add to your cart and send a purchase request</li>
-          <li>We get back to you to finish the sale</li>
-        </ul>
-        <a class="go" href="/shop">Go to the shop <span aria-hidden="true">→</span></a>
-      </article>
-
-      <article class="door">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z"/></svg></div>
-        <h3>Repair Request</h3>
-        <p>Tell us what device you have and what's wrong with it. It takes about two minutes, and you don't need an account.</p>
-        <ul>
-          <li>Phones, tablets, iPads, laptops, Macs and PCs</li>
-          <li>Screens, batteries, charging ports and more</li>
-          <li>You get a reference code right away</li>
-          <li>We reach out with a price and turnaround time</li>
-        </ul>
-        <a class="go" href="/request">Start a request <span aria-hidden="true">→</span></a>
-      </article>
-
-      <article class="door">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
-        <h3>Repair Tracker</h3>
-        <p>Already dropped off your device? Check where it is in the repair without having to call and ask.</p>
-        <ul>
-          <li>Enter your invoice or ticket number</li>
-          <li>See each stage as it happens</li>
-          <li>The page refreshes on its own while you wait</li>
-        </ul>
-        <a class="go" href="/track">Check my repair <span aria-hidden="true">→</span></a>
-      </article>
-    </div>
-  </div>
-
-  <section id="featured">
+  <section class="hero">
     <div class="wrap">
-      <div class="featured-top">
-        <div class="sec-head">
-          <h2>A few things in the shop</h2>
-          <p>Picked from what's in stock today. There's more in the store.</p>
-        </div>
-        <a class="btn btn-main" href="/shop">See everything</a>
+      <p class="eyebrow rv">AJD's Wireless Repairs</p>
+      <h1 class="rv d1">Fixed right.<br><span class="grad">Priced fair.</span></h1>
+      <p class="sub rv d2">Phones, iPads, tablets, laptops, Macs and PCs, repaired for less. Plus the chargers, cables and accessories to keep them going.</p>
+      <div class="ctas rv d3">
+        <a class="pill lg" href="/request">Request a repair</a>
+        <a class="more" href="/shop">Browse the shop</a>
       </div>
-      <div class="items" id="items">
-        <div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>
+    </div>
+    <div class="stage rv d3" id="stage" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="dev tablet" data-depth="18">
+        <svg viewBox="0 0 300 400"><rect x="2" y="2" width="296" height="396" rx="28" fill="var(--dev-body)" stroke="var(--dev-edge)" stroke-width="2"/><rect x="16" y="16" width="268" height="368" rx="16" class="screen-ui"/><circle cx="80" cy="110" r="44" fill="none" stroke="#3d8bfd" stroke-width="7"/><rect x="40" y="190" width="220" height="14" rx="7" fill="#1e2f5c"/><rect x="40" y="216" width="160" height="14" rx="7" fill="#1e2f5c"/><rect x="40" y="270" width="104" height="80" rx="14" fill="#3d8bfd" opacity=".85"/><rect x="156" y="270" width="104" height="80" rx="14" fill="#7b5cff" opacity=".75"/></svg>
+      </div>
+      <div class="dev laptop" data-depth="10">
+        <svg viewBox="0 0 640 400"><rect x="70" y="4" width="500" height="330" rx="20" fill="var(--dev-body)" stroke="var(--dev-edge)" stroke-width="2"/><rect x="86" y="20" width="468" height="296" rx="8" class="screen-ui"/><g transform="translate(320 150)"><circle r="56" fill="none" stroke="#3d8bfd" stroke-width="8"/><path d="M-26 34h14M-16 34L6-32M-10 10h30M-17-28Q-5-38 6-32M6-32C16-8 26 18 40 32" fill="none" stroke="#3d8bfd" stroke-width="8" stroke-linecap="round"/></g><rect x="200" y="244" width="240" height="12" rx="6" fill="#1e2f5c"/><path d="M8 336h624l-18 30a20 20 0 0 1-17 10H43a20 20 0 0 1-17-10z" fill="var(--dev-body)" stroke="var(--dev-edge)" stroke-width="2"/><rect x="270" y="336" width="100" height="10" rx="5" fill="var(--dev-edge)"/></svg>
+      </div>
+      <div class="dev phone" data-depth="28">
+        <svg viewBox="0 0 150 300"><rect x="2" y="2" width="146" height="296" rx="30" fill="var(--dev-body)" stroke="var(--dev-edge)" stroke-width="2"/><rect x="10" y="10" width="130" height="280" rx="23" class="screen-ui"/><rect x="52" y="18" width="46" height="13" rx="6.5" fill="#000"/><rect x="24" y="200" width="102" height="66" rx="14" fill="#ff6b4a" opacity=".85"/><rect x="24" y="64" width="102" height="10" rx="5" fill="#1e2f5c"/><rect x="24" y="84" width="70" height="10" rx="5" fill="#1e2f5c"/><circle cx="75" cy="146" r="26" fill="none" stroke="#30d158" stroke-width="6"/><path d="m63 146 8 8 16-16" fill="none" stroke="#30d158" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
     </div>
   </section>
 
-  <section class="how">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>How a repair works</h2>
-        <p>No surprises. You'll know the price before we touch anything.</p>
+  <section class="section">
+    <div class="wide">
+      <div class="head rv"><h2>Everything you need, three taps away.</h2><p>Shop accessories, send us a repair, or check on one that's already with us.</p></div>
+      <div class="doors">
+        <a class="door shop rv" href="/shop">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div>
+          <small>The Shop</small>
+          <h3>Accessories at prices that make sense.</h3>
+          <p>Fast chargers, cables, power banks, car mounts and screen protectors, all new and factory sealed. Add what you want to your cart and send a request. We'll get back to you to finish the sale.</p>
+          <span class="more">Shop now</span>
+        </a>
+        <a class="door req rv d1" href="/request">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z"/></svg></div>
+          <small>Repair Request</small>
+          <h3>Tell us what's wrong. We'll take it from there.</h3>
+          <p>Two minutes, no account. You get a reference code right away, and we reach out with a price and turnaround time before any work starts.</p>
+          <span class="more">Start a request</span>
+        </a>
+        <a class="door trk rv d2" href="/track">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+          <small>Repair Tracker</small>
+          <h3>See where your repair is. Any time.</h3>
+          <p>Already dropped off your device? Enter your invoice or ticket number and watch each stage as it happens. The page keeps itself up to date.</p>
+          <span class="more">Track my repair</span>
+        </a>
       </div>
-      <div class="steps">
-        <div class="step">
-          <h3>Tell us what happened</h3>
-          <p>Fill out the repair request, or just call. Give us the device model and what it's doing.</p>
-        </div>
-        <div class="step">
-          <h3>Get your quote</h3>
-          <p>We look it over and get back to you with the cost and how long it'll take. You decide if it's worth it.</p>
-        </div>
-        <div class="step">
-          <h3>Follow along, then pick it up</h3>
-          <p>Once it's in, use the tracker with your invoice number to see progress until it's ready.</p>
+    </div>
+  </section>
+
+  <section class="section alt" id="fix">
+    <div class="wrap picker">
+      <div class="head rv"><h2>What are we fixing today?</h2><p>Pick your device to see what we can help with.</p></div>
+      <div class="seg rv" role="tablist" aria-label="Device type" id="seg">
+        <button role="tab" aria-selected="true" data-dev="phone">Phone</button>
+        <button role="tab" aria-selected="false" data-dev="tablet">iPad &amp; Tablet</button>
+        <button role="tab" aria-selected="false" data-dev="laptop">Laptop &amp; Mac</button>
+        <button role="tab" aria-selected="false" data-dev="desktop">Desktop</button>
+      </div>
+      <div class="fix-panel" role="tabpanel" aria-live="polite">
+        <div class="fix-art" id="fixArt"></div>
+        <div class="fix-copy">
+          <h3 id="fixTitle"></h3>
+          <p id="fixLead"></p>
+          <ul class="fixes" id="fixList"></ul>
+          <a class="pill lg" id="fixCta" href="/request">Request a repair</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section>
+  <section class="section">
     <div class="wrap">
-      <div class="sec-head">
-        <h2>Why people come back</h2>
-      </div>
-      <div class="promises">
-        <div class="promise"><h3>Fair, upfront pricing</h3><p>You hear the price first. We tell you the cost and the turnaround, and you decide.</p></div>
-        <div class="promise"><h3>Accessories at prices that make sense</h3><p>Brand-new, factory-sealed gear, often for a few dollars. You see the price before you ask for anything.</p></div>
-        <div class="promise"><h3>You're never left guessing</h3><p>The tracker shows where your repair stands, any time of day.</p></div>
-        <div class="promise"><h3>A real person on the other end</h3><p>Questions go straight to us, not a call center. Call or email any time.</p></div>
+      <div class="stats">
+        <div class="stat rv"><b id="statCount" data-n="0">0</b><span>Items in stock right now</span></div>
+        <div class="stat rv d1"><b id="statFrom">$0</b><span>Lowest price in the shop</span></div>
+        <div class="stat rv d2"><b>24/7</b><span>Online repair requests</span></div>
       </div>
     </div>
   </section>
 
-  <div class="wrap">
-    <div class="closing">
-      <div>
-        <h2>Phone, tablet or laptop acting up?</h2>
-        <p>Send us the details and we'll tell you what it'll take.</p>
+  <section class="section alt">
+    <div class="wide">
+      <div class="rail-head rv">
+        <h2>In the shop. <span>Grab what you need.</span></h2>
+        <div class="rail-btns"><button type="button" id="prev" aria-label="Previous products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" id="next" aria-label="Next products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
       </div>
-      <div class="actions">
-        <a class="btn btn-main" href="/request">Request a repair</a>
-        <a class="btn btn-ghost" href="tel:7867341852" data-phone-link>Call us</a>
+      <div class="rail" id="rail" tabindex="0" aria-label="Products in the shop">
+        <div class="card skel"></div><div class="card skel"></div><div class="card skel"></div><div class="card skel"></div>
+      </div>
+      <p style="text-align:center;margin:0"><a class="more" href="/shop">See everything in the shop</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head rv"><h2>How a repair works.</h2><p>No surprises. You know the price before we touch anything.</p></div>
+      <div class="steps" id="steps">
+        <div class="bar" id="stepBar"></div>
+        <div class="step"><div class="num">1</div><h3>Tell us</h3><p>Send a repair request or give us a call with your device and what it's doing.</p></div>
+        <div class="step"><div class="num">2</div><h3>Get your quote</h3><p>We get back to you with the cost and how long it'll take. You decide.</p></div>
+        <div class="step"><div class="num">3</div><h3>Follow along</h3><p>Track the repair with your invoice number until it's ready to pick up.</p></div>
       </div>
     </div>
-  </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wide">
+      <div class="head rv"><h2>Why people come back.</h2></div>
+      <div class="bento">
+        <div class="bx a rv"><div class="big">Upfront.</div><h3>Fair pricing, said out loud.</h3><p>You hear the cost and the turnaround first, and you decide. No surprise charges at pickup.</p></div>
+        <div class="bx b rv d1"><div class="big">$</div><h3>Accessories for less.</h3><p>Brand-new, factory-sealed gear, often for a few dollars.</p></div>
+        <div class="bx c rv"><div class="big">Live.</div><h3>Never left guessing.</h3><p>The tracker shows where your repair stands, day or night.</p></div>
+        <div class="bx d rv d1"><div class="big">Real people.</div><h3>Straight to us.</h3><p>Questions come to the person fixing your device, not a call center. Call or email any time.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <h2 class="rv">Something acting up?</h2>
+      <p class="rv d1">Send us the details and we'll tell you what it'll take.</p>
+      <div class="ctas rv d2"><a class="pill lg" href="/request">Request a repair</a><a class="pill lg ghost" href="tel:7867341852" data-phone-link>Call <span data-phone-text>(786) 734-1852</span></a></div>
+    </div>
+  </section>
 </main>
 
 <footer>
-  <div class="wrap row">
-    <div>© <span id="yr"></span> AJD's Wireless Repairs</div>
-    <div class="fl">
-      <a href="/shop">Shop</a>
-      <a href="/request">Request a repair</a>
-      <a href="/track">Track a repair</a>
-      <a href="tel:7867341852" data-phone-link><span data-phone-text>(786) 734-1852</span></a>
-      <a id="mailLink" href="#" hidden></a>
-    </div>
+  <div class="wrap">
+    <div>Copyright © <span id="yr"></span> AJD's Wireless Repairs. All rights reserved.</div>
+    <div class="fl"><a href="/shop">Shop</a><a href="/request">Request a repair</a><a href="/track">Track a repair</a><a href="tel:7867341852" data-phone-link><span data-phone-text>(786) 734-1852</span></a><a id="mailLink" href="#" hidden></a></div>
   </div>
 </footer>
 
@@ -341,34 +351,88 @@ body{background:radial-gradient(70vw 55vh at 0% 35%,rgba(61,139,253,.20),transpa
   var SB_URL='https://vxpufrahrnwmtgltjstd.supabase.co';
   var SB_KEY='sb_publishable_tRjMtsoo9aT-6n7dzj9p-w_HsUqJ520';
   var $=function(id){return document.getElementById(id)};
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   $('yr').textContent=new Date().getFullYear();
+
+  /* Scroll reveal */
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -40px 0px'}):null;
+  document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+
+  /* Hero devices follow the pointer and drift on scroll */
+  var stage=$('stage'),devs=[].slice.call(stage.querySelectorAll('.dev')),px=0,py=0,sy=0,raf=0;
+  function paint(){raf=0;devs.forEach(function(d){var k=+d.dataset.depth;d.style.transform='translate3d('+(px*k)+'px,'+(py*k*.6-sy*k*.02)+'px,0) rotateY('+(px*k*.25)+'deg) rotateX('+(-py*k*.15)+'deg)'})}
+  function req(){if(!raf)raf=requestAnimationFrame(paint)}
+  if(!reduce){
+    window.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;px=(e.clientX/innerWidth-.5);py=(e.clientY/innerHeight-.5);req()},{passive:true});
+    window.addEventListener('scroll',function(){sy=Math.min(scrollY,600);req()},{passive:true});
+  }
+
+  /* Spotlight on the three cards */
+  document.querySelectorAll('.door').forEach(function(d){d.addEventListener('pointermove',function(e){var r=d.getBoundingClientRect();d.style.setProperty('--mx',(e.clientX-r.left)+'px');d.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+
+  /* Device picker */
+  var check='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>';
+  var art={
+    phone:'<svg viewBox="0 0 150 300"><rect x="2" y="2" width="146" height="296" rx="30" fill="var(--dev-body)" stroke="var(--dev-edge)" stroke-width="2"/><rect x="10" y="10" width="130" height="280" rx="23" fill="#0b1530"/><rect x="52" y="18" width="46" height="13" rx="6.5" fill="#000"/><path d="M40 60 75 120 58 160 110 230" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="2"/><path d="M75 120 112 108M58 160 26 176" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/></svg>',
+    tablet:'<svg viewBox="0 0 300 400"><rect x="2" y="2" width="296" height="396" rx="28" fill="var(--dev-body)" stroke="var(--dev-edge)" stroke-width="2"/><rect x="16" y="16" width="268" height="368" rx="16" fill="#0b1530"/><rect x="110" y="170" width="80" height="44" rx="8" fill="none" stroke="#30d158" stroke-width="5"/><rect x="190" y="184" width="8" height="16" rx="3" fill="#30d158"/><rect x="118" y="178" width="36" height="28" rx="4" fill="#30d158"/></svg>',
+    laptop:'<svg viewBox="0 0 640 400"><rect x="70" y="4" width="500" height="330" rx="20" fill="var(--dev-body)" stroke="var(--dev-edge)" stroke-width="2"/><rect x="86" y="20" width="468" height="296" rx="8" fill="#0b1530"/><circle cx="320" cy="160" r="40" fill="none" stroke="#3d8bfd" stroke-width="8" stroke-dasharray="190 60"><animateTransform attributeName="transform" type="rotate" from="0 320 160" to="360 320 160" dur="1.6s" repeatCount="indefinite"/></circle><path d="M8 336h624l-18 30a20 20 0 0 1-17 10H43a20 20 0 0 1-17-10z" fill="var(--dev-body)" stroke="var(--dev-edge)" stroke-width="2"/><rect x="270" y="336" width="100" height="10" rx="5" fill="var(--dev-edge)"/></svg>',
+    desktop:'<svg viewBox="0 0 520 440"><rect x="4" y="4" width="512" height="320" rx="18" fill="var(--dev-body)" stroke="var(--dev-edge)" stroke-width="2"/><rect x="20" y="20" width="480" height="288" rx="8" fill="#0b1530"/><path d="M200 250h120l-14-40h-92z" fill="none" stroke="#ff9f0a" stroke-width="6" stroke-linejoin="round"/><rect x="232" y="120" width="56" height="70" rx="8" fill="none" stroke="#ff9f0a" stroke-width="6"/><path d="M220 324h80l14 90h-108z" fill="var(--dev-body)" stroke="var(--dev-edge)" stroke-width="2"/><rect x="160" y="410" width="200" height="16" rx="8" fill="var(--dev-body)" stroke="var(--dev-edge)" stroke-width="2"/></svg>'
+  };
+  var data={
+    phone:{t:'Phones',l:'iPhone, Samsung and other Android phones.',f:['Cracked or unresponsive screens','Batteries that drain or swell','Charging ports that only work at an angle','Cameras, speakers and microphones','Back glass and buttons'],c:'Request a phone repair'},
+    tablet:{t:'iPads & tablets',l:'iPad, Galaxy Tab and other tablets.',f:['Cracked glass and display replacement','Batteries that won\'t hold a charge','Charging port repairs','Buttons and speakers'],c:'Request a tablet repair'},
+    laptop:{t:'Laptops & Macs',l:'MacBook and Windows laptops.',f:['Broken or flickering screens','Battery replacement','Keyboards and trackpads','Won\'t turn on or won\'t boot','Charging problems'],c:'Request a laptop repair'},
+    desktop:{t:'Desktops & PCs',l:'iMac, Mac desktops and Windows PCs.',f:['Slow or won\'t start up','Storage and memory upgrades','Hard drive and SSD replacement','Software and setup help'],c:'Request a computer repair'}
+  };
+  var tabs=[].slice.call(document.querySelectorAll('#seg button'));
+  function pick(k,first){
+    var d=data[k];tabs.forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.dev===k));b.tabIndex=b.dataset.dev===k?0:-1});
+    var a=$('fixArt');
+    function fill(){a.innerHTML=art[k];$('fixTitle').textContent=d.t;$('fixLead').textContent=d.l;$('fixCta').textContent=d.c;
+      $('fixList').innerHTML=d.f.map(function(x,i){return '<li style="animation-delay:'+(i*60)+'ms">'+check+'<span>'+x.replace(/</g,'&lt;')+'</span></li>'}).join('');
+      requestAnimationFrame(function(){a.classList.remove('swap')})}
+    if(first||reduce){fill()}else{a.classList.add('swap');setTimeout(fill,220)}
+  }
+  tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(b.dataset.dev)});b.addEventListener('keydown',function(e){var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:-1;if(j<0&&e.key!=='ArrowLeft')return;j=(j+tabs.length)%tabs.length;tabs[j].focus();pick(tabs[j].dataset.dev)})});
+  pick('phone',true);
+
+  /* Steps fill as you scroll */
+  var steps=$('steps'),bar=$('stepBar'),stepEls=[].slice.call(steps.querySelectorAll('.step'));
+  function stepScroll(){var r=steps.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.75-r.top)/(r.height+innerHeight*.2)));bar.style.width=(p*68)+'%';stepEls.forEach(function(s,i){s.classList.toggle('on',p>=i/2-.02)})}
+  window.addEventListener('scroll',stepScroll,{passive:true});stepScroll();
+
+  /* Carousel buttons */
+  var rail=$('rail');
+  function railBtns(){$('prev').disabled=rail.scrollLeft<8;$('next').disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-8}
+  $('prev').onclick=function(){rail.scrollBy({left:-rail.clientWidth*.8,behavior:reduce?'auto':'smooth'})};
+  $('next').onclick=function(){rail.scrollBy({left:rail.clientWidth*.8,behavior:reduce?'auto':'smooth'})};
+  rail.addEventListener('scroll',railBtns,{passive:true});railBtns();
+
+  /* Count-up */
+  function countTo(el,to,fmt){if(reduce||!io){el.textContent=fmt(to);return}var o=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;o.disconnect();var t0=performance.now();(function tick(t){var p=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-p,3);el.textContent=fmt(to*e);if(p<1)requestAnimationFrame(tick)})(t0)});o.observe(el)}
 
   function money(n){var v=Number(n);if(!isFinite(v))return '';return '$'+v.toLocaleString('en-US',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function firstImage(p){if(Array.isArray(p.image_urls)&&p.image_urls.length)return p.image_urls[0];return p.image_url||''}
   function available(p){var s=Number(p.stock_quantity),r=Number(p.reserved_quantity)||0;if(!isFinite(s))return p.status!=='sold';return s-r>0}
   function fmtPhone(raw){var d=String(raw||'').replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.slice(1);return d.length===10?{tel:d,text:'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6)}:null}
-
   function card(p,promo){
     var img=firstImage(p);
-    var tag=[p.condition,p.brand].filter(Boolean).join(' · ');
-    return '<a class="item" href="/shop?product='+encodeURIComponent(p.id)+'">'+
-      '<div class="ph">'+(img?'<img loading="lazy" src="'+esc(img)+'" alt="'+esc(p.title)+'">':'<span>No photo yet</span>')+'</div>'+
-      '<div class="body"><div class="tag">'+esc((promo&&promo.headline)||tag)+'</div>'+
-      '<h3>'+esc(p.title)+'</h3><div class="price">'+esc(money(p.price))+'</div></div></a>';
+    return '<a class="card" href="/shop?product='+encodeURIComponent(p.id)+'">'+
+      '<div class="ph">'+(img?'<img loading="lazy" src="'+esc(img)+'" alt="">':'<span>No photo yet</span>')+'</div>'+
+      '<div class="bd"><div class="tag">'+esc((promo&&promo.headline)||(promo?'Featured':(p.condition&&/new/i.test(p.condition)?'New':'')))+'</div>'+
+      '<h3>'+esc(p.title)+'</h3><div class="pr">'+esc(money(p.price))+'</div></div></a>';
   }
+  function fail(){rail.innerHTML='<div class="empty">The shop preview couldn\'t load. <a href="/shop">Open the shop</a> to browse.</div>';$('statCount').textContent='—';$('statFrom').textContent='—';railBtns()}
 
   function run(){
-    if(!window.supabase){$('items').innerHTML='<div class="empty">The shop preview couldn\'t load. <a href="/shop">Open the shop</a> to browse.</div>';$('statCount').textContent='—';$('statFrom').textContent='—';return}
+    if(!window.supabase)return fail();
     var c=window.supabase.createClient(SB_URL,SB_KEY);
-
     c.from('shop_settings').select('phone,email').eq('id','business').maybeSingle().then(function(r){
-      var d=r&&r.data;if(!d)return;
-      var ph=fmtPhone(d.phone);
+      var d=r&&r.data;if(!d)return;var ph=fmtPhone(d.phone);
       if(ph){document.querySelectorAll('[data-phone-link]').forEach(function(a){a.href='tel:'+ph.tel});document.querySelectorAll('[data-phone-text]').forEach(function(s){s.textContent=ph.text})}
       if(d.email){var m=$('mailLink');m.href='mailto:'+d.email;m.textContent=d.email;m.hidden=false}
     });
-
     Promise.all([
       c.from('store_items').select('id,title,category,brand,condition,price,image_url,image_urls,stock_quantity,reserved_quantity,status,created_at').neq('status','hidden').order('created_at',{ascending:false}),
       c.from('ajd_store_promotions').select('product_id,position,active,headline').order('position')
@@ -377,19 +441,15 @@ body{background:radial-gradient(70vw 55vh at 0% 35%,rgba(61,139,253,.20),transpa
       var items=(res[0].data||[]).filter(available);
       var promos=(res[1].data||[]).filter(function(p){return p.active!==false});
       var prices=items.map(function(p){return Number(p.price)}).filter(function(n){return n>0});
-      $('statCount').textContent=items.length?items.length:'Restocking';
-      $('statFrom').textContent=prices.length?money(Math.min.apply(null,prices)):'—';
-
+      countTo($('statCount'),items.length,function(v){return String(Math.round(v))});
+      if(prices.length){var lo=Math.min.apply(null,prices);countTo($('statFrom'),lo,function(v){return '$'+v.toFixed(2)})}else $('statFrom').textContent='—';
       var byId={};items.forEach(function(p){byId[String(p.id)]=p});
       var picked=[],seen={};
       promos.forEach(function(pr){var p=byId[String(pr.product_id)];if(p&&!seen[p.id]){picked.push([p,pr]);seen[p.id]=1}});
-      items.forEach(function(p){if(picked.length<8&&!seen[p.id]){picked.push([p,null]);seen[p.id]=1}});
-      picked=picked.slice(0,8);
-      $('items').innerHTML=picked.length?picked.map(function(x){return card(x[0],x[1])}).join(''):'<div class="empty">We\'re restocking right now. Check back soon, or <a href="/request">send a repair request</a>.</div>';
-    }).catch(function(){
-      $('items').innerHTML='<div class="empty">The shop preview couldn\'t load. <a href="/shop">Open the shop</a> to browse.</div>';
-      $('statCount').textContent='—';$('statFrom').textContent='—';
-    });
+      items.forEach(function(p){if(picked.length<10&&!seen[p.id]){picked.push([p,null]);seen[p.id]=1}});
+      rail.innerHTML=picked.length?picked.slice(0,10).map(function(x){return card(x[0],x[1])}).join(''):'<div class="empty">We\'re restocking right now. Check back soon.</div>';
+      railBtns();
+    }).catch(fail);
   }
   if(window.supabase)run();else window.addEventListener('load',run);
 })();
