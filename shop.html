@@ -177,21 +177,9 @@ main.wrap{padding-top:8px}
  .utilities svg{display:none}
 }
 @media(max-width:350px){.utilities{width:100%;justify-content:end}.utilities a{display:flex;margin-right:auto}}
-</style><style id="ajd-liquid-glass">
-/* Clear liquid glass, always on. Light and dark follow the device. */
-:root{--glass-bg:rgba(255,255,255,.42);--glass-bg-strong:rgba(255,255,255,.62);--glass-edge:rgba(255,255,255,.7);--glass-line:rgba(15,23,42,.08);--glass-shadow:0 8px 32px -12px rgba(15,23,42,.22);--glass-shine:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.25)}
-html.dark{--glass-bg:rgba(255,255,255,.06);--glass-bg-strong:rgba(22,28,40,.55);--glass-edge:rgba(255,255,255,.14);--glass-line:rgba(255,255,255,.08);--glass-shadow:0 10px 36px -14px rgba(0,0,0,.7);--glass-shine:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.04)}
-html{background:var(--page)}
-body{background:radial-gradient(60vw 50vh at 8% 0%,rgba(61,139,253,.22),transparent 70%),radial-gradient(50vw 45vh at 100% 30%,rgba(242,165,65,.14),transparent 70%),radial-gradient(60vw 50vh at 40% 100%,rgba(99,102,241,.14),transparent 70%),var(--page);background-attachment:fixed}
-html:not(.dark){--page:#eef2f8}
-html.dark{--page:#05070d}
-body>header{background:var(--glass-bg-strong);border-bottom:1px solid var(--glass-line);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}
-.hero,.card,.modal,.cart-panel,.panel{background:var(--glass-bg)!important;border:1px solid var(--glass-edge)!important;box-shadow:var(--glass-shine),var(--glass-shadow)!important;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
-.modal,.cart-panel{background:var(--glass-bg-strong)!important;-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%)}
-input,select,textarea{background:var(--glass-bg)!important;border-color:var(--glass-edge)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.hero,.card,.modal,.cart-panel,.panel,body>header{background:var(--surface)!important}}
-@media (prefers-reduced-transparency:reduce){.hero,.card,.modal,.cart-panel,.panel,body>header{background:var(--surface)!important;-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
+<link rel="stylesheet" href="/ajd-customer.css?v=20261222-1">
+<script src="/ajd-customer.js?v=20261222-1"></script>
 </head><body class="ajd-public ajd-public-store">
 <header><div class="wrap"><nav><div class="brand"><a class="ajd-home-link" href="/store" aria-label="Back to customer store" title="Back to customer store"><img class="logo ajd-brand-mark" src="/ajd-logo.svg?v=20261024-logo2" width="52" height="52" alt="AJD's Wireless Repairs logo" decoding="async"></a><div><strong>AJD's Wireless Repairs</strong><div class="muted small">Devices &amp; accessories</div></div></div><div class="install-actions"><button id="cartHeaderButton" class="ajd-cart-header" type="button" aria-label="Open shopping cart"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16l1 14H3L4 7ZM8 10V6a4 4 0 0 1 8 0v4"/></svg></span><span>Cart</span><span id="cartBadge" class="ajd-cart-badge" aria-live="polite">0</span></button><div id="storeSettings"></div></div></nav></div></header><nav class="wrap service" aria-label="Customer navigation">
 <a href="/store">Home</a><a href="/shop" aria-current="page">Shop</a><a class="find" href="#search">Search</a><a href="/request">Request repair</a><a href="/track">Track repair</a>
