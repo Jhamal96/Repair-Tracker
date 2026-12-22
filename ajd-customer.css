@@ -131,6 +131,28 @@ html.ajd-cx .ajd-tracker-form-head :is(h3){color:var(--a-ink)!important}
 html.ajd-cx .ajd-tracker-form-head p{color:var(--a-soft)!important}
 @media (max-width:760px){html.ajd-cx .ajd-cx-slot #installStoreButton{display:none}html.ajd-cx .ajd-cx-slot .ajd-track-export-btn{padding:5px 9px;font-size:11px}html.ajd-cx .ajd-cx-slot .ajd-track-export-btn:disabled{display:none}.ajd-cx-slot{flex-wrap:nowrap}html.ajd-cx .ajd-request-intro{min-height:0!important;position:static!important}}
 
+/* Pop-ups sit above the sticky nav so their close buttons stay reachable */
+html.ajd-cx :is(.overlay,#confirmModal){z-index:80!important}
+html.ajd-cx #cartOverlay{z-index:81!important}
+html:not(.dark).ajd-cx :is(.modal,.cart-panel,#confirmModal .dark-card){background:rgba(250,250,252,.93)!important}
+html.dark.ajd-cx #confirmModal .dark-card{background:rgba(28,28,30,.9)!important}
+html.ajd-cx :is(button,a).bg-blue-600,html.ajd-cx .bg-blue-600 .text-white{color:#fff!important}
+
+/* Tracker results: glass tiles that read in both light and dark */
+@media screen{
+  html.ajd-cx :is(.ajd-ticket-info,.ajd-track-progress,.ajd-track-payment,.ajd-track-next){background:var(--a-field)!important;border:1px solid var(--a-field-edge)!important;border-radius:18px!important;box-shadow:none!important}
+  html.ajd-cx :is(.ajd-track-card-top p,.ajd-ticket-info small,.ajd-stage-step p,.ajd-track-update-time,.ajd-payment-line,.ajd-track-next p,.ajd-track-empty,.ajd-live-status-sub,.ajd-status-change-alert p){color:var(--a-soft)!important}
+  html.ajd-cx :is(.ajd-track-card-top h2,.ajd-ticket-info strong,.ajd-track-progress-head strong,.ajd-stage-step b,.ajd-track-update-time strong,.ajd-track-payment h3,.ajd-payment-line strong,.ajd-payment-line.due,.ajd-track-next h3,.ajd-track-empty h2,.ajd-live-status-name,.ajd-status-change-alert strong){color:var(--a-ink)!important}
+  html.ajd-cx :is(.ajd-track-card-kicker,.ajd-track-progress-head span,.ajd-stage-pill:not(.final):not(.declined),.ajd-stage-step.current b){color:var(--a-link)!important}
+  html.ajd-cx :is(.ajd-refresh-btn,.ajd-tracker-live-switch){background:var(--a-field)!important;color:var(--a-link)!important;border:1px solid var(--a-field-edge)!important;border-radius:980px!important}
+  html:not(.dark).ajd-cx .ajd-stage-step:not(.completed):not(.current) .ajd-stage-circle{background:#e8e8ed!important;border-color:#d2d2d7!important;color:#6e6e73!important}
+  html:not(.dark).ajd-cx :is(.ajd-stage-pill.final,.ajd-payment-line.paid strong,.ajd-payment-line.due.settled strong){color:#04724d!important}
+  html:not(.dark).ajd-cx .ajd-payment-line.due:not(.settled) strong{color:#c4232d!important}
+  html.dark.ajd-cx :is(.ajd-payment-line.paid strong,.ajd-payment-line.due.settled strong){color:#86efac!important}
+  html.dark.ajd-cx .ajd-payment-line.due:not(.settled) strong{color:#fda4af!important}
+}
+@media (max-width:760px){html.ajd-cx .ajd-cx-slot .ajd-track-export-buttons{flex-direction:row!important;flex-wrap:nowrap!important;width:auto!important}.ajd-cx-slot #cartHeaderButton{padding:6px 11px;min-height:0!important}}
+
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   html.ajd-cx :is(.dark-card,.ajd-tracker-form-card,.hero,.card,.panel,.modal,.cart-panel,.ajd-cx-nav){background:var(--a-glass-strong)!important}
 }
