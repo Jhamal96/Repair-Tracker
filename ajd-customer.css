@@ -160,3 +160,47 @@ html.ajd-cx :is(button,a).bg-blue-600,html.ajd-cx .bg-blue-600 .text-white{color
   html.ajd-cx :is(.dark-card,.ajd-tracker-form-card,.hero,.card,.panel,.modal,.cart-panel,.ajd-cx-nav){background:var(--a-bg)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 @media print{html.ajd-cx body{background:#fff!important}.ajd-cx-nav{display:none!important}}
+
+/* Repair form: model number help */
+.ajd-mh-label{display:flex;align-items:center;gap:2px;min-height:24px;margin-bottom:4px}
+.ajd-mh-label label{margin:0!important}
+.ajd-mh-btn{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;margin:-10px 0;display:grid;place-items:center;border-radius:50%}
+.ajd-mh-btn span{width:21px;height:21px;border-radius:50%;display:grid;place-items:center;background:var(--a-blue);color:#fff;font:italic 700 13px/1 Georgia,"Times New Roman",serif}
+.ajd-mh-btn:hover span{background:var(--a-blue-h)}
+.ajd-mh-btn:focus-visible{outline:3px solid var(--a-blue);outline-offset:-6px}
+.ajd-mh-shade{position:fixed;inset:0;z-index:89;background:rgba(0,0,0,.4)}
+.ajd-mh{position:fixed;z-index:90;box-sizing:border-box;width:340px;max-height:min(640px,calc(100dvh - 84px));overflow:auto;overscroll-behavior:contain;padding:18px;border-radius:24px;background:rgba(250,250,252,.94);color:var(--a-ink);border:1px solid var(--a-edge);box-shadow:var(--a-shine),0 30px 70px -20px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);animation:ajd-mh-in .22s var(--a-ease)}
+html.dark .ajd-mh{background:rgba(32,32,35,.94)}
+.ajd-mh[hidden],.ajd-mh-shade[hidden]{display:none}
+.ajd-mh:focus{outline:none}
+.ajd-mh-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:18px;letter-spacing:-.02em}
+.ajd-mh-x{all:unset;box-sizing:border-box;cursor:pointer;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--a-line);color:var(--a-ink)}
+.ajd-mh-x:focus-visible{outline:3px solid var(--a-blue)}
+.ajd-mh p{margin:0}
+.ajd-mh-dev{color:var(--a-link);font-size:14px;font-weight:600}
+.ajd-mh-steps{display:grid;gap:18px;margin:14px 0}
+.ajd-mh figure{margin:0}
+.ajd-mh svg{display:block;width:100%;height:auto;border-radius:16px;background:linear-gradient(145deg,rgba(0,113,227,.13),rgba(123,92,255,.13))}
+.ajd-mh figcaption{margin-top:9px;font-size:14px;line-height:1.42;color:var(--a-soft)}
+.ajd-mh figcaption b{display:block;color:var(--a-ink)}
+.ajd-mh-foot{font-size:13px;line-height:1.4;color:var(--a-soft)}
+.ajd-mh svg text{font-family:inherit;letter-spacing:0}
+.mh-body{fill:#dcdce2;stroke:#b9b9c1;stroke-width:1.2}.mh-screen{fill:#fff}.mh-row{fill:#f1f1f5}.mh-ink{fill:#1d1d1f}.mh-soft{fill:#6e6e73}.mh-white{fill:#fff}.mh-line{fill:#a5a5af}.mh-dark{fill:#33343c}
+.mh-guide,.mh-edge{fill:none;stroke:#8b8b96;stroke-width:1.4}.mh-guide{stroke-dasharray:4 3}
+html.dark .mh-body{fill:#4a4a50;stroke:#68686f}html.dark .mh-screen{fill:#1b1b1e}html.dark .mh-row{fill:#2c2c31}html.dark .mh-ink{fill:#f5f5f7}html.dark .mh-soft{fill:#b0b0b7}html.dark .mh-dark{fill:#0c0c0e}
+.mh-ring{fill:rgba(255,159,10,.14);stroke:#ff8a00;stroke-width:2.6;animation:ajd-mh-pulse 1.5s ease-in-out infinite}
+@keyframes ajd-mh-pulse{50%{stroke-opacity:.4}}
+@keyframes ajd-mh-in{from{opacity:0;transform:translateY(8px)}}
+@media (max-width:760px){.ajd-mh{left:8px;right:8px;bottom:8px;width:auto;max-height:82dvh;border-radius:28px;padding-bottom:max(18px,env(safe-area-inset-bottom))}}
+@media (prefers-reduced-motion:reduce){.ajd-mh,.mh-ring{animation:none}}
+.mh-plate{fill:#c3c3cb;stroke:#a9a9b3;stroke-width:1}.mh-ringline{fill:none;stroke:#8b8b96;stroke-width:1.6}html.dark .mh-plate{fill:#5d5d65;stroke:#77777f}
+.ajd-mh-card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;margin-top:10px;padding:10px;border-radius:20px;background:rgba(127,127,140,.12);color:var(--a-ink);font-size:14px;line-height:1.4}
+.ajd-mh-card[hidden]{display:none}
+.ajd-mh-card:focus-visible{outline:3px solid var(--a-blue)}
+.ajd-mh-card svg{flex:none;width:118px;height:auto;border-radius:13px;background:linear-gradient(145deg,rgba(0,113,227,.13),rgba(123,92,255,.13))}
+.ajd-mh-card svg text{font-family:inherit}
+.ajd-mh-card>span{min-width:0;overflow-wrap:anywhere}
+.ajd-mh-card b{display:block;font-weight:700}
+.ajd-mh-card span span{color:var(--a-soft)}
+.ajd-mh-card em{display:block;margin-top:2px;font-style:normal;font-weight:600;color:var(--a-link)}
+.ajd-mh-card .mh-ring{animation:none}

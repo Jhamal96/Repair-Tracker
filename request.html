@@ -99,8 +99,9 @@ html.ajd-opening-enabled .ajd-opening{position:fixed;inset:0;z-index:2147483647;
 
 
 
-<link rel="stylesheet" href="/ajd-customer.css?v=20261222-2">
-<script src="/ajd-customer.js?v=20261222-2"></script>
+<link rel="stylesheet" href="/ajd-customer.css?v=20261222-4">
+<script src="/ajd-customer.js?v=20261222-3"></script>
+<script src="/ajd-model-help.js?v=20261222-3" defer></script>
 </head>
 <body class="ajd-public ajd-public-request bg-slate-100 text-slate-900 dark:bg-black dark:text-slate-100 min-h-screen antialiased flex flex-col justify-between selection:bg-blue-600 selection:text-white transition-colors duration-200">
 <div class="ajd-opening" aria-hidden="true"><div class="ajd-opening-inner">
@@ -162,10 +163,41 @@ html.ajd-opening-enabled .ajd-opening{position:fixed;inset:0;z-index:2147483647;
           <input type="email" id="custEmail" maxlength="254" placeholder="e.g. kayla@example.com" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500">
         </div>
 
-        <!-- Device Make, Model & Model Number -->
+        <!-- Device, model and model number (sent together as one line) -->
         <div>
-          <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Device Make, Model & Model Number *</label>
-          <input type="text" id="custDevice" required maxlength="180" placeholder="e.g. iPhone 14 Pro Max 256GB (A2243) / MacBook Air M2" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500">
+          <label for="custDeviceType" class="block font-bold text-slate-700 dark:text-slate-300 mb-1">What device is it? *</label>
+          <select id="custDeviceType" required class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer">
+            <option value="">Choose your device</option>
+            <option>Phone</option>
+            <option>Tablet</option>
+            <option>Laptop</option>
+            <option>Desktop computer</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div id="custMakeBox">
+          <label for="custMake" class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Make *</label>
+          <select id="custMake" required class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer">
+            <option value="">Choose the make</option>
+          </select>
+        </div>
+        <div id="custModelPickBox">
+          <label for="custModelPick" class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Model *</label>
+          <select id="custModelPick" required class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer">
+            <option value="">Choose the make first</option>
+          </select>
+        </div>
+        <div id="custModelBox" hidden>
+          <label for="custModel" class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Type your model *</label>
+          <input type="text" id="custModel" autocomplete="off" maxlength="90" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div>
+          <div class="ajd-mh-label">
+            <label for="custModelNumber" class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Model number (optional)</label>
+            <button type="button" id="modelHelpBtn" class="ajd-mh-btn" aria-label="Where do I find my model number?" aria-haspopup="dialog" aria-expanded="false"><span aria-hidden="true">i</span></button>
+          </div>
+          <input type="text" id="custModelNumber" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Leave blank if unsure" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500">
+          <button type="button" id="modelCard" class="ajd-mh-card" hidden></button>
         </div>
 
         <!-- Issue Description -->
@@ -284,7 +316,17 @@ html.ajd-opening-enabled .ajd-opening{position:fixed;inset:0;z-index:2147483647;
       const name = document.getElementById('custName').value.trim();
       const phone = document.getElementById('custPhone').value.trim();
       const email = document.getElementById('custEmail').value.trim();
-      const device = document.getElementById('custDevice').value.trim();
+      const deviceType = document.getElementById('custDeviceType').value;
+      const model = document.getElementById('custModel').value.trim();
+      const modelNumber = document.getElementById('custModelNumber').value.trim();
+      const makeField = document.getElementById('custMake');
+      const make = makeField.value;
+      if (!deviceType || !model || (makeField.required && !make)) {
+        requestStatus('Choose your device and make, then the model.'); return;
+      }
+      // One line for the shop, e.g. "Phone: Apple iPhone 14 Pro Max, model number A1234" (server limit: 180 characters).
+      const brand = !make || make === 'Other' || model.toLowerCase().startsWith(make.toLowerCase()) ? '' : make + ' ';
+      const device = deviceType + ': ' + brand + model + (modelNumber ? ', model number ' + modelNumber : '');
       const issue = document.getElementById('custIssue').value.trim();
       const preference = document.getElementById('custContactPref').value;
       if (document.getElementById('websiteField').value.trim()) {
