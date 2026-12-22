@@ -1,0 +1,162 @@
+/* AJD customer pages: Apple-style look with clear liquid glass.
+   Shared by /shop, /request and /track. Light and dark follow the device. */
+:root{
+  --a-bg:#f5f5f7;--a-ink:#1d1d1f;--a-soft:#6e6e73;--a-faint:#86868b;--a-line:rgba(0,0,0,.08);
+  --a-blue:#0071e3;--a-blue-h:#0077ed;--a-link:#0066cc;
+  --a-glass:rgba(255,255,255,.55);--a-glass-strong:rgba(255,255,255,.78);--a-edge:rgba(255,255,255,.85);
+  --a-shine:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35);
+  --a-shadow:0 2px 6px rgba(0,0,0,.04),0 22px 48px -22px rgba(0,0,0,.22);
+  --a-field:rgba(255,255,255,.7);--a-field-edge:rgba(0,0,0,.1);
+  --a-ease:cubic-bezier(.22,.61,.36,1);
+}
+html.dark{
+  --a-bg:#000;--a-ink:#f5f5f7;--a-soft:#a1a1a6;--a-faint:#86868b;--a-line:rgba(255,255,255,.1);
+  --a-blue:#0a84ff;--a-blue-h:#3b9bff;--a-link:#2997ff;
+  --a-glass:rgba(255,255,255,.06);--a-glass-strong:rgba(28,28,30,.72);--a-edge:rgba(255,255,255,.13);
+  --a-shine:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.03);
+  --a-shadow:0 26px 54px -26px rgba(0,0,0,.95);
+  --a-field:rgba(255,255,255,.06);--a-field-edge:rgba(255,255,255,.12);
+}
+html.ajd-cx{background:var(--a-bg)!important}
+html.ajd-cx body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Inter,"Segoe UI",Roboto,sans-serif!important;
+  letter-spacing:-.016em;color:var(--a-ink)!important;-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(60vw 48vh at 0% 10%,rgba(0,113,227,.16),transparent 70%),
+    radial-gradient(52vw 46vh at 100% 45%,rgba(123,92,255,.12),transparent 70%),
+    radial-gradient(60vw 46vh at 40% 100%,rgba(255,107,74,.09),transparent 70%),
+    var(--a-bg)!important;
+  background-attachment:fixed!important;
+}
+
+/* Nav (same as the landing page) */
+.ajd-cx-nav{position:sticky;top:0;z-index:60;background:var(--a-glass-strong);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--a-line)}
+.ajd-cx-wrap{width:min(1024px,calc(100% - 44px));margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:52px}
+.ajd-cx-brand{display:flex;align-items:center;gap:9px;color:var(--a-ink)!important;font-weight:600;font-size:15px;text-decoration:none!important;white-space:nowrap}
+.ajd-cx-brand img{width:26px;height:26px;border-radius:7px}
+.ajd-cx-nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;font-size:13px}
+.ajd-cx-nav ul a{color:var(--a-ink)!important;opacity:.8;text-decoration:none!important}
+.ajd-cx-nav ul a:hover,.ajd-cx-nav ul a[aria-current]{opacity:1}
+.ajd-cx-nav ul a[aria-current]{font-weight:600}
+.ajd-cx-right{display:flex;align-items:center;gap:10px}
+.ajd-cx-slot{display:flex;align-items:center;gap:8px}
+.ajd-cx-call{display:inline-flex;align-items:center;border-radius:980px;padding:7px 15px;font-size:13px;font-weight:500;background:var(--a-blue);color:#fff!important;text-decoration:none!important;white-space:nowrap}
+.ajd-cx-call:hover{background:var(--a-blue-h)}
+.ajd-cx-tabs{display:none}
+@media (max-width:760px){
+  .ajd-cx-nav ul{display:none}
+  .ajd-cx-brand span{display:none}
+  .ajd-cx-tabs{display:flex;gap:6px;justify-content:center;padding:0 12px 10px}
+  .ajd-cx-tabs a{flex:1;text-align:center;font-size:13px;font-weight:500;padding:7px 8px;border-radius:980px;color:var(--a-soft)!important;text-decoration:none!important}
+  .ajd-cx-tabs a[aria-current]{background:var(--a-glass);color:var(--a-ink)!important;box-shadow:var(--a-shine),0 1px 3px rgba(0,0,0,.1)}
+}
+/* Buttons moved into the nav */
+.ajd-cx-slot #cartHeaderButton{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border-radius:980px;padding:7px 13px;font-size:13px;font-weight:500;background:var(--a-glass);color:var(--a-ink);box-shadow:inset 0 0 0 1px var(--a-field-edge)}
+.ajd-cx-slot #cartHeaderButton .ajd-cart-badge{all:unset;min-width:18px;height:18px;border-radius:9px;background:var(--a-blue);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;padding:0 5px}
+.ajd-cx-slot #installStoreButton{all:unset;cursor:pointer;font-size:13px;color:var(--a-link);padding:6px 4px}
+.ajd-cx-slot #installStoreButton svg{display:none}
+.ajd-cx-slot .ajd-track-export-buttons{display:flex;gap:6px}
+html.ajd-cx .ajd-cx-slot .ajd-track-export-btn{all:unset;cursor:pointer;font-size:12px;font-weight:500;padding:6px 11px;border-radius:980px;background:var(--a-glass)!important;color:var(--a-ink)!important;box-shadow:inset 0 0 0 1px var(--a-field-edge)!important;border:0!important;min-height:0!important;filter:none!important;white-space:nowrap}
+.ajd-cx-slot .ajd-track-export-btn:disabled{opacity:.4;cursor:default}
+html.ajd-installed .ajd-cx-slot #installStoreButton{display:none}
+
+/* Old headers and nav rows are replaced by the shared nav */
+html.ajd-cx body>header,html.ajd-cx .ajd-site-nav,html.ajd-cx body>nav.service{display:none!important}
+
+/* Type */
+html.ajd-cx :is(h1,h2,h3){letter-spacing:-.03em;color:var(--a-ink)}
+html.ajd-cx a{color:var(--a-link)}
+
+/* Liquid glass surfaces */
+html.ajd-cx :is(.dark-card,.ajd-tracker-form-card,.ajd-live-bar,.ajd-status-change-alert,.ajd-request-intro,.ajd-track-hero,.hero,.card,.panel,.ajd-promos .ajd-promo-card){
+  background:var(--a-glass)!important;border:1px solid var(--a-edge)!important;border-radius:26px!important;
+  box-shadow:var(--a-shine),var(--a-shadow)!important;
+  -webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+  color:var(--a-ink)!important;
+}
+html.ajd-cx :is(.modal,.cart-panel){
+  background:var(--a-glass-strong)!important;border:1px solid var(--a-edge)!important;border-radius:28px!important;
+  box-shadow:var(--a-shine),0 40px 80px -30px rgba(0,0,0,.5)!important;
+  -webkit-backdrop-filter:blur(34px) saturate(180%);backdrop-filter:blur(34px) saturate(180%);color:var(--a-ink)!important;
+}
+html.ajd-cx :is(.overlay,.ajd-overlay){background:rgba(0,0,0,.28)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html.ajd-cx .card{transition:transform .45s var(--a-ease)}
+@media (hover:hover){html.ajd-cx .card:hover{transform:translateY(-4px)}}
+
+/* Fields */
+html.ajd-cx :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){
+  background:var(--a-field)!important;border:1px solid var(--a-field-edge)!important;border-radius:12px!important;
+  color:var(--a-ink)!important;font-size:16px!important;padding:12px 14px!important;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:box-shadow .2s,border-color .2s;
+}
+html.ajd-cx :is(input,select,textarea):focus{outline:none!important;border-color:var(--a-blue)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--a-blue) 22%,transparent)!important}
+html.ajd-cx ::placeholder{color:var(--a-faint)!important;opacity:1}
+html.ajd-cx label{color:var(--a-soft)!important;letter-spacing:-.005em}
+
+/* Primary buttons become Apple pills */
+html.ajd-cx :is(#submitBtn,.ajd-track-submit,.cart-submit,#cartSendBtn,.card .ajd-store-card-actions button,#ajdFeatured .ajd-promo-actions button,#orderForm button[type=submit]){
+  background:var(--a-blue)!important;color:#fff!important;border:0!important;border-radius:980px!important;
+  font-weight:500!important;letter-spacing:-.01em;box-shadow:none!important;transition:background .2s,transform .2s var(--a-ease)!important;
+}
+html.ajd-cx :is(#submitBtn,.ajd-track-submit,.cart-submit,.card .ajd-store-card-actions button):hover{background:var(--a-blue-h)!important}
+html.ajd-cx :is(#submitBtn,.ajd-track-submit,.cart-submit,.card .ajd-store-card-actions button):active{transform:scale(.97)}
+
+/* Muted text */
+html.ajd-cx :is(.muted,.text-slate-400,.text-slate-500,.text-slate-600){color:var(--a-soft)!important}
+html.ajd-cx :is(.text-slate-700,.text-slate-800,.text-slate-900,.text-white,.text-slate-100,.text-slate-200){color:var(--a-ink)!important}
+html.ajd-cx :is(.border-slate-200,.border-slate-300,.border-slate-800,.border-blue-500\/30){border-color:var(--a-line)!important}
+html.ajd-cx :is(.bg-slate-50,.bg-slate-950,.bg-white,.bg-black){background-color:transparent!important}
+html.ajd-cx .blue-glow{box-shadow:var(--a-shine),var(--a-shadow)!important}
+
+/* Footers */
+html.ajd-cx body>footer{background:transparent!important;border-top:1px solid var(--a-line)!important;color:var(--a-faint)!important;font-size:12px}
+
+/* Secondary shop buttons and links */
+html.ajd-cx :is(.card .ajd-store-card-actions button+button,#ajdFeatured .ajd-promo-actions .ajd-promo-secondary){background:var(--a-glass)!important;color:var(--a-link)!important;box-shadow:inset 0 0 0 1px var(--a-field-edge)!important}
+html.ajd-cx .card .ajd-product-details-button{background:none!important;color:var(--a-ink)!important;padding:0!important;text-align:left;font-weight:600}
+
+/* Intro panels on request and track */
+html.ajd-cx :is(.ajd-request-intro,.ajd-track-hero){color:var(--a-soft)!important}
+html.ajd-cx :is(.ajd-request-intro,.ajd-track-hero) *{color:var(--a-soft)!important;text-shadow:none!important}
+html.ajd-cx :is(.ajd-request-intro,.ajd-track-hero) :is(h2,h3,strong,b){color:var(--a-ink)!important}
+html.ajd-cx :is(.ajd-request-intro,.ajd-track-hero) h2{font-size:clamp(32px,4vw,44px)!important;line-height:1.08!important;font-weight:700!important;letter-spacing:-.04em!important}
+html.ajd-cx :is(.ajd-request-intro,.ajd-track-hero) h2 :is(em,span){background:linear-gradient(90deg,#0071e3,#7b5cff 55%,#ff6b4a);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+html.ajd-cx .ajd-hero-badge{background:color-mix(in srgb,var(--a-blue) 10%,transparent)!important;border-color:color-mix(in srgb,var(--a-blue) 25%,transparent)!important;color:var(--a-blue)!important}
+html.ajd-cx :is(.ajd-request-intro,.ajd-track-hero) :is(span,div,li):not(.ajd-hero-badge):not(.ajd-hero-badge *):not(h2 *){background:transparent!important;border-color:var(--a-line)!important;box-shadow:none!important}
+html.ajd-cx :is(.ajd-request-intro,.ajd-track-hero)::before,html.ajd-cx :is(.ajd-request-intro,.ajd-track-hero)::after{opacity:.25}
+html.ajd-cx .ajd-track-privacy{background:var(--a-glass)!important;border:1px solid var(--a-line)!important;color:var(--a-soft)!important;border-radius:14px!important}
+html.ajd-cx .ajd-track-privacy *{color:var(--a-soft)!important}
+@media screen{html.ajd-cx #trackerContent{background:var(--a-glass)!important;border:1px solid var(--a-edge)!important;box-shadow:var(--a-shine),var(--a-shadow)!important;-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%)}}
+html.ajd-cx .ajd-tracker-form-head :is(h3){color:var(--a-ink)!important}
+html.ajd-cx .ajd-tracker-form-head p{color:var(--a-soft)!important}
+@media (max-width:760px){html.ajd-cx .ajd-cx-slot #installStoreButton{display:none}html.ajd-cx .ajd-cx-slot .ajd-track-export-btn{padding:5px 9px;font-size:11px}html.ajd-cx .ajd-cx-slot .ajd-track-export-btn:disabled{display:none}.ajd-cx-slot{flex-wrap:nowrap}html.ajd-cx .ajd-request-intro{min-height:0!important;position:static!important}}
+
+/* Pop-ups sit above the sticky nav so their close buttons stay reachable */
+html.ajd-cx :is(.overlay,#confirmModal){z-index:80!important}
+html.ajd-cx #cartOverlay{z-index:81!important}
+html:not(.dark).ajd-cx :is(.modal,.cart-panel,#confirmModal .dark-card){background:rgba(250,250,252,.93)!important}
+html.dark.ajd-cx #confirmModal .dark-card{background:rgba(28,28,30,.9)!important}
+html.ajd-cx :is(button,a).bg-blue-600,html.ajd-cx .bg-blue-600 .text-white{color:#fff!important}
+
+/* Tracker results: glass tiles that read in both light and dark */
+@media screen{
+  html.ajd-cx :is(.ajd-ticket-info,.ajd-track-progress,.ajd-track-payment,.ajd-track-next){background:var(--a-field)!important;border:1px solid var(--a-field-edge)!important;border-radius:18px!important;box-shadow:none!important}
+  html.ajd-cx :is(.ajd-track-card-top p,.ajd-ticket-info small,.ajd-stage-step p,.ajd-track-update-time,.ajd-payment-line,.ajd-track-next p,.ajd-track-empty,.ajd-live-status-sub,.ajd-status-change-alert p){color:var(--a-soft)!important}
+  html.ajd-cx :is(.ajd-track-card-top h2,.ajd-ticket-info strong,.ajd-track-progress-head strong,.ajd-stage-step b,.ajd-track-update-time strong,.ajd-track-payment h3,.ajd-payment-line strong,.ajd-payment-line.due,.ajd-track-next h3,.ajd-track-empty h2,.ajd-live-status-name,.ajd-status-change-alert strong){color:var(--a-ink)!important}
+  html.ajd-cx :is(.ajd-track-card-kicker,.ajd-track-progress-head span,.ajd-stage-pill:not(.final):not(.declined),.ajd-stage-step.current b){color:var(--a-link)!important}
+  html.ajd-cx :is(.ajd-refresh-btn,.ajd-tracker-live-switch){background:var(--a-field)!important;color:var(--a-link)!important;border:1px solid var(--a-field-edge)!important;border-radius:980px!important}
+  html:not(.dark).ajd-cx .ajd-stage-step:not(.completed):not(.current) .ajd-stage-circle{background:#e8e8ed!important;border-color:#d2d2d7!important;color:#6e6e73!important}
+  html:not(.dark).ajd-cx :is(.ajd-stage-pill.final,.ajd-payment-line.paid strong,.ajd-payment-line.due.settled strong){color:#04724d!important}
+  html:not(.dark).ajd-cx .ajd-payment-line.due:not(.settled) strong{color:#c4232d!important}
+  html.dark.ajd-cx :is(.ajd-payment-line.paid strong,.ajd-payment-line.due.settled strong){color:#86efac!important}
+  html.dark.ajd-cx .ajd-payment-line.due:not(.settled) strong{color:#fda4af!important}
+}
+@media (max-width:760px){html.ajd-cx .ajd-cx-slot .ajd-track-export-buttons{flex-direction:row!important;flex-wrap:nowrap!important;width:auto!important}.ajd-cx-slot #cartHeaderButton{padding:6px 11px;min-height:0!important}}
+
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html.ajd-cx :is(.dark-card,.ajd-tracker-form-card,.hero,.card,.panel,.modal,.cart-panel,.ajd-cx-nav){background:var(--a-glass-strong)!important}
+}
+@media (prefers-reduced-transparency:reduce){
+  html.ajd-cx :is(.dark-card,.ajd-tracker-form-card,.hero,.card,.panel,.modal,.cart-panel,.ajd-cx-nav){background:var(--a-bg)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media print{html.ajd-cx body{background:#fff!important}.ajd-cx-nav{display:none!important}}
