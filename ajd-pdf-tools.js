@@ -80,8 +80,9 @@ function pdfBytes(rows){
  file+='trailer\n<< /Size '+(objects.length+1)+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF';
  return Uint8Array.from(file,character=>character.charCodeAt(0));
 }
+const safeName=name=>String(name||'AJD-Receipt.pdf').replace(/[^A-Za-z0-9_.-]/g,'_').slice(0,110);
 function save(bytes,name){
- const filename=String(name||'AJD-Receipt.pdf').replace(/[^A-Za-z0-9_.-]/g,'_').slice(0,110);
+ const filename=safeName(name);
  if(window.AJDNativePrint?.savePdf){
   try{
    let binary='';
@@ -97,8 +98,15 @@ function save(bytes,name){
  setTimeout(()=>URL.revokeObjectURL(url),60000);
  return {ok:true,kind:'download'};
 }
+// Opens the device share sheet with the PDF attached. Saves it instead where files cannot be shared.
+async function share({bytes,name}){
+ const file=typeof File==='function'?new File([bytes],safeName(name),{type:'application/pdf'}):null;
+ if(!file||!navigator.canShare?.({files:[file]}))return save(bytes,name);
+ try{await navigator.share({files:[file]});return {ok:true,kind:'shared'}}
+ catch(error){if(error.name==='AbortError')return {ok:false,kind:'cancelled'};throw error}
+}
 function appendKV(rows,key,value){rows.push({type:'line',text:key+': '+String(value??'')})}
-function receipt(job,payment,config={}){
+function receiptFile(job,payment,config={}){
  if(!(Number(payment?.paid)>0))throw Error('Use Invoice until a deposit or full payment is recorded.');
  const num=String(job?.invoice_number||'').trim();
  const draft=!num;
@@ -126,8 +134,9 @@ function receipt(job,payment,config={}){
  rows.push({type:'rule'},{type:'center',text:declined?'REPAIR DECLINED':Number(p.balance)<=0?'PAID IN FULL':Number(p.paid)>0?'PARTIAL PAYMENT':'PAYMENT DUE'},{type:'gap'},{type:'center',text:'THANK YOU FOR CHOOSING AJD!'});
  if(draft){rows.push({type:'heading',text:'DRAFT - NOT OFFICIAL'},{type:'small',text:'Sync this repair to Supabase for a permanent invoice number.'});}
  else rows.push({type:'center',text:'repair.ajdapp.org/track'},{type:'small',text:'Use invoice '+num+' and verified phone/email.'});
- return save(pdfBytes(rows),'AJD-'+(draft?'DRAFT-'+String(job.id||'Receipt').slice(0,32):'Receipt-'+num)+'.pdf');
+ return {bytes:pdfBytes(rows),name:'AJD-'+(draft?'DRAFT-'+String(job.id||'Receipt').slice(0,32):'Receipt-'+num)+'.pdf'};
 }
+function receipt(job,payment,config={}){const file=receiptFile(job,payment,config);return save(file.bytes,file.name)}
 function status(job){
  if(!job?.invoice_number&&!job?.id)throw Error('Verify your repair ticket before exporting.');
  const labels={pending:'Checked In','in-progress':'In Repair',completed:'Ready for Pickup',picked_up:'Picked Up',declined:'Repair Declined'};
@@ -148,5 +157,5 @@ function status(job){
  rows.push({type:'rule'},{type:'center',text:'Status snapshot - not an official receipt'},{type:'center',text:'repair.ajdapp.org/track'});
  return save(pdfBytes(rows),'AJD-Repair-Status-'+sanitize(job.invoice_number||job.id)+'.pdf');
 }
-window.AJDPdfTools={pdfBytes,receipt,status,save};
+window.AJDPdfTools={pdfBytes,receiptFile,receipt,status,save,share};
 })();

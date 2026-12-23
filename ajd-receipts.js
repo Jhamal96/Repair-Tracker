@@ -13,6 +13,7 @@ let current=null;
 let currentPayment=null;
 let currentConfig={};
 let currentKind='receipt';
+let currentFile=null; // resolves to the PDF, prepared on open so sharing starts inside the tap
 const androidApp=()=>navigator.userAgent.includes('AJD-Android-App');
 function receiptMessage(message){const info=$('receiptReadyMessage');if(info)info.textContent=message}
 function summaryLine(label,value,cls){
@@ -21,6 +22,26 @@ function summaryLine(label,value,cls){
 function detail(label,value){
  const text=String(value??'').trim();
  return text?'<dt>'+escapeHTML(label)+'</dt><dd>'+escapeHTML(text)+'</dd>':'';
+}
+// The page setup of the document on screen. Appended last, so it beats the other print styles on this page.
+const pageSetup=document.createElement('style');
+function setPage(kind){pageSetup.textContent=kind==='invoice'?'@media print{@page{size:letter;margin:15mm}}':'@media print{@page{size:80mm 200mm;margin:4mm}}';document.head.append(pageSetup)}
+function prepare(make){currentFile=Promise.resolve().then(make);currentFile.catch(()=>{})}
+function openOrder(order,details,config={}){
+ const data=window.AJDOrderReceipt.model(order,details,config);
+ returnFocus=document.activeElement;
+ current={invoice_number:data.number};currentPayment=null;currentConfig=config;currentKind='receipt';setPage('receipt');
+ $('invoiceModal').dataset.document='receipt';
+ $('invoiceModalTitle').textContent='Order receipt';
+ $('invoiceModal').querySelector('.ajd-receipt-toolbar-note').textContent='Order '+data.number+' · '+data.customer;
+ $('invoicePrintSheet').className='thermal-paper';
+ $('invoicePrintSheet').innerHTML=window.AJDOrderReceipt.html(data);
+ $('invoicePrintSheet').setAttribute('aria-label','Receipt for order '+data.number);
+ $('receiptPrintButton').textContent='Print';$('receiptPrintButton').title='Print this receipt';
+ $('receiptPdfButton').textContent='Download PDF';
+ receiptMessage('Prints on 80mm receipt paper. Share sends the same receipt as a PDF.');
+ prepare(()=>({bytes:window.AJDPdfTools.pdfBytes(window.AJDOrderReceipt.rows(data)),name:'AJD-Receipt-'+data.number+'.pdf'}));
+ $('invoiceModal').classList.remove('hidden');$('receiptPrintButton').focus({preventScroll:true});
 }
 function open(job,payment,config={}){
  if(!job)return;
@@ -31,9 +52,10 @@ function open(job,payment,config={}){
  const num=invoiceNo(job),ready=Boolean(num);
  const r=payment||{total:0,required:0,paid:0,balance:0};
  currentKind=config.document==='invoice'||!(Number(r.paid)>0)?'invoice':'receipt';
- const invoice=currentKind==='invoice';
+ const invoice=currentKind==='invoice';setPage(currentKind);
+ prepare(()=>invoice?window.AJDInvoices.file(job,payment,config):window.AJDPdfTools.receiptFile(job,payment,config));
  $('invoiceModal').dataset.document=currentKind;
- $('invoiceModalTitle').textContent=invoice?'📄 Customer Invoice':'🧾 Customer Payment Receipt';
+ $('invoiceModalTitle').textContent=invoice?'Customer invoice':'Payment receipt';
  $('invoiceModal').querySelector('.ajd-receipt-toolbar-note').textContent=invoice?
   "AJD's Wireless Repairs · Full-page invoice / Printable PDF":
   "AJD's Wireless Repairs · Payment received / 80mm receipt";
@@ -42,9 +64,9 @@ function open(job,payment,config={}){
   if(!window.AJDInvoices)throw Error('Invoice preview is loading. Refresh and try again.');
   $('invoicePrintSheet').innerHTML=window.AJDInvoices.html(window.AJDInvoices.model(job,r,config));
   $('invoicePrintSheet').setAttribute('aria-label',ready?'Invoice '+num:'Draft invoice awaiting cloud sync');
-  $('receiptPrintButton').disabled=false;$('receiptPrintButton').textContent=ready?'🖨 Print Invoice':'🖨 Print Draft Invoice';
+  $('receiptPrintButton').disabled=false;$('receiptPrintButton').textContent=ready?'Print':'Print draft';
   $('receiptPrintButton').title='Print a full-page customer invoice';
-  $('receiptPdfButton').disabled=false;$('receiptPdfButton').textContent=ready?'⬇ Download Invoice PDF':'⬇ Download Draft PDF';
+  $('receiptPdfButton').disabled=false;$('receiptPdfButton').textContent=ready?'Download PDF':'Download draft PDF';
   receiptMessage(ready?'Send this invoice to request payment. Download PDF creates a full-page document with the total, payments received, and remaining balance.':'DRAFT: sync this ticket for its permanent invoice number before issuing the official invoice.');
   $('invoiceModal').classList.remove('hidden');$('receiptPrintButton').focus({preventScroll:true});return;
  }
@@ -90,10 +112,10 @@ function open(job,payment,config={}){
  $('invoicePrintSheet').innerHTML=html;
  $('invoicePrintSheet').setAttribute('aria-label',ready?'Receipt '+num:'Draft receipt awaiting invoice number');
  $('receiptPrintButton').disabled=false;
- $('receiptPrintButton').textContent=ready?'🖨 Print Receipt':'🖨 Print Draft';
- $('receiptPrintButton').title=ready?'Print official receipt':'Print an clearly marked draft until cloud sync completes';
+ $('receiptPrintButton').textContent=ready?'Print':'Print draft';
+ $('receiptPrintButton').title=ready?'Print official receipt':'Print a clearly marked draft until cloud sync completes';
  const saveButton=$('receiptPdfButton');
- if(saveButton){saveButton.disabled=false;saveButton.textContent=ready?'⬇ Download PDF':'⬇ Download Draft PDF'}
+ if(saveButton){saveButton.disabled=false;saveButton.textContent=ready?'Download PDF':'Download draft PDF'}
  $('receiptReadyMessage').textContent=ready?
    'Payment receipt for the amount recorded as received. Print on 80mm paper, or download the receipt PDF.':
    'This is a clearly marked DRAFT without a permanent invoice number. You can print/download the draft, then sync with Supabase to issue the official receipt.';
@@ -101,7 +123,7 @@ function open(job,payment,config={}){
  $('receiptPrintButton').focus({preventScroll:true});
 }
 function close(){
- $('invoiceModal').classList.add('hidden');current=null;currentPayment=null;currentConfig={};
+ $('invoiceModal').classList.add('hidden');current=null;currentPayment=null;currentConfig={};currentFile=null;pageSetup.remove();
  currentKind='receipt';
  if(returnFocus&&document.contains(returnFocus))returnFocus.focus({preventScroll:true});
  returnFocus=null;
@@ -139,21 +161,24 @@ function print(){
    if(text)text.textContent='Printing is unavailable in this browser. Use Download PDF and print the saved file instead.';
  }
 }
-async function downloadPDF(){
+async function exportPDF(action){
  if(!current)return;
- const job=current,kind=currentKind,button=$('receiptPdfButton');
+ const job=current,kind=currentKind,button=$(action==='share'?'receiptShareButton':'receiptPdfButton');
+ const say=message=>{if(current===job)receiptMessage(message)};
  try{
    if(androidApp()&&!window.AJDNativePrint?.savePdf){print();return}
-   if(!window.AJDPdfTools?.receipt)throw new Error('PDF generator did not load. Refresh the page and try again.');
    button.disabled=true;
-   const result=kind==='invoice'?await window.AJDInvoices.downloadPDF(job,currentPayment,currentConfig):window.AJDPdfTools.receipt(job,currentPayment,currentConfig);
-   const info=$('receiptReadyMessage');
-   if(info&&current===job)info.textContent=result?.kind==='android'?'Choose where to save your '+kind+' in the Android file picker.':'Your '+(invoiceNo(job)?kind:'draft '+kind)+' PDF download has started.';
+   const file=await currentFile;
+   const result=action==='share'?await window.AJDPdfTools.share(file):window.AJDPdfTools.save(file.bytes,file.name);
+   if(result.kind==='shared')say('Your '+kind+' was handed to the app you chose.');
+   else if(result.kind==='android')say('Choose where to save your '+kind+(action==='share'?', then share the saved file.':'.'));
+   else if(result.kind==='download')say(action==='share'?'This browser can’t share files, so the PDF was downloaded. Attach it to a message or email.':'Your '+kind+' PDF download has started.');
  }catch(err){
-   console.warn('Receipt PDF generation failed:',err);
-   const info=$('receiptReadyMessage');if(info&&current===job)info.textContent='Could not generate the PDF: '+err.message;
+   console.warn('Receipt PDF export failed:',err);
+   say(err.name==='NotAllowedError'?'The share sheet was blocked. Tap Share again.':'Could not create the PDF: '+err.message);
  }finally{button.disabled=false}
 }
+const downloadPDF=()=>exportPDF('save'),share=()=>exportPDF('share');
 function printDocument(controls=false){
  if(!current)return '';
  const sheet=$('invoicePrintSheet');
@@ -165,7 +190,7 @@ function printDocument(controls=false){
  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+
  '<base href="https://repair.ajdapp.org/">'+
  '<title>AJD Receipt</title>'+
- '<style>@page{margin:4mm}*{box-sizing:border-box}body{margin:0;padding:14px;background:white;color:black;font:11px/1.5 Courier New,monospace;}'+
+ '<style>@page{size:80mm 200mm;margin:4mm}*{box-sizing:border-box}body{margin:0;padding:14px;background:white;color:black;font:11px/1.5 Courier New,monospace;}'+
  '.paper{width:72mm;max-width:100%;margin:0 auto}h2{text-align:center;font:900 15px system-ui}'+
  '.receipt-brand,.receipt-footer{text-align:center}.receipt-brand-icon{margin:0 auto;text-align:center;font-weight:900}'+
  '.receipt-brand-icon img{display:block;margin:0 auto;width:42px;height:42px}.receipt-brand p{margin:4px 0}'+
@@ -197,5 +222,5 @@ function copyNumber(){
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('invoiceModal')?.classList.contains('hidden'))close()});
 window.addEventListener('ajd-receipt-native-status',event=>{if(current&&typeof event.detail?.message==='string')receiptMessage(currentKind==='invoice'?event.detail.message.replace(/receipt/gi,word=>word[0]==='R'?'Invoice':'invoice'):event.detail.message)});
-window.AJDReceipts={open,close,print,downloadPDF,printView,printDocument,copyNumber,invoiceNo};
+window.AJDReceipts={open,openOrder,close,print,downloadPDF,share,printView,printDocument,copyNumber,invoiceNo};
 })();
