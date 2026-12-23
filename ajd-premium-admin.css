@@ -298,3 +298,24 @@ html.dark .ajd-repair-toolbar-kicker{color:#7dd3fc}
  #storeOrders .ajd-store-request-card{padding:14px!important}
  #storeOrders .ajd-admin-cart-total b{font-size:14px}
 }
+
+/* Per-item availability in a store order: one native radio pair per product. */
+#storeOrders .ajd-admin-cart-lines{list-style:none;margin:0;padding:0;gap:0}
+#storeOrders .ajd-order-item{display:grid;gap:10px;padding:12px 0;border-bottom:1px solid var(--edge);font-size:14px;line-height:1.45}
+#storeOrders .ajd-order-item-main{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}
+#storeOrders .ajd-order-item-main strong{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+#storeOrders .ajd-order-item.is-out .ajd-order-item-main{color:var(--muted)}
+#storeOrders .ajd-order-item.is-out .ajd-order-item-main strong{text-decoration:line-through}
+#storeOrders .ajd-order-item-stock{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+#storeOrders .ajd-avail{display:inline-grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:16px;background:var(--surface);border:1px solid var(--field-edge)}
+#storeOrders .ajd-avail label{position:relative;cursor:pointer}
+#storeOrders .ajd-avail input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#storeOrders .ajd-avail span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:13px;font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap}
+#storeOrders .ajd-avail input:checked+span{background:var(--chip);color:var(--blue)}
+#storeOrders .ajd-avail input[value=no]:checked+span{background:var(--ink);color:var(--surface)}
+#storeOrders .ajd-avail input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+#storeOrders .ajd-avail input:disabled+span{opacity:.55;cursor:wait}
+#storeOrders .ajd-avail-state{font-size:14px;font-weight:600;color:var(--blue)}
+#storeOrders .ajd-avail-state.is-out{color:var(--muted)}
+#viewStore #storeOrders .ajd-order-item.is-out .ajd-order-item-main strong{color:var(--muted)!important}
+#storeOrders :is(.ajd-admin-cart-total,.ajd-request-product-link){color:var(--blue)}

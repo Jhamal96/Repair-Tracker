@@ -415,7 +415,7 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
   function money(n){var v=Number(n);if(!isFinite(v))return '';return '$'+v.toLocaleString('en-US',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function firstImage(p){if(Array.isArray(p.image_urls)&&p.image_urls.length)return p.image_urls[0];return p.image_url||''}
-  function available(p){var s=Number(p.stock_quantity),r=Number(p.reserved_quantity)||0;if(!isFinite(s))return p.status!=='sold';return s-r>0}
+  function available(p){var s=Number(p.stock_quantity),r=Number(p.reserved_quantity)||0;return p.status==='available'&&(!isFinite(s)||s-r>0)}
   function fmtPhone(raw){var d=String(raw||'').replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.slice(1);return d.length===10?{tel:d,text:'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6)}:null}
   function card(p,promo){
     var img=firstImage(p);
