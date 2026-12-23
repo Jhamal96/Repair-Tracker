@@ -170,10 +170,10 @@ function logo(){
  });
  return logoPromise;
 }
-async function downloadPDF(job,payment,config={}){
- const data=model(job,payment,config),bytes=pdfBytes(data,await logo());
- return window.AJDPdfTools.save(bytes,'AJD-'+(data.draft?'Draft-Invoice-'+data.ticket:'Invoice-'+data.number)+'.pdf');
+async function file(job,payment,config={}){
+ const data=model(job,payment,config);
+ return {bytes:pdfBytes(data,await logo()),name:'AJD-'+(data.draft?'Draft-Invoice-'+data.ticket:'Invoice-'+data.number)+'.pdf'};
 }
 const style=document.createElement('style');style.id='ajdInvoiceStyles';style.textContent=styles;document.head.appendChild(style);
-window.AJDInvoices={model,html,styles,pdfBytes,downloadPDF};
+window.AJDInvoices={model,html,styles,pdfBytes,file};
 })();

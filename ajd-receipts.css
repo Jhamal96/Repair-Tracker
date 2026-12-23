@@ -63,14 +63,11 @@
 #invoiceModal .ajd-receipt-toolbar {align-items:flex-start}
 #invoiceModal .ajd-receipt-buttons {gap:7px}
 #invoiceModal .ajd-receipt-buttons .btn {min-height:43px;padding:9px 12px;white-space:nowrap;font-weight:900;font-size:11px;line-height:1.3}
-#invoiceModal #receiptPdfButton {background:linear-gradient(110deg,#059669,#047857)!important;color:#fff!important;border-color:#059669!important}
-#invoiceModal #receiptPdfButton:hover {filter:brightness(1.1)}
 #invoiceModal .ajd-receipt-help {background:rgba(59,130,246,.08);padding:9px 12px;border-radius:10px}
 @media(max-width:550px){
  #invoiceModal .ajd-receipt-toolbar{display:block}
  #invoiceModal .ajd-receipt-buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
  #invoiceModal .ajd-receipt-buttons .btn{width:100%;white-space:normal;min-height:44px}
- #invoiceModal #receiptPrintViewButton{grid-column:1/-1}
 }
 @media print{
  #invoiceModal #receiptPdfButton,
@@ -90,3 +87,15 @@
 .ajd-invoice-actions button:disabled{opacity:.5;cursor:not-allowed}
 .dark .ajd-invoice-actions .ajd-invoice-receipt{background:#293e5c;color:#e2edff}
 @media(max-width:550px){#invoiceModal[data-document="invoice"] #invoicePrintSheet{padding:20px 16px}.ajd-invoice-entry{align-items:flex-start;flex-wrap:wrap}.ajd-invoice-actions{width:100%}.ajd-invoice-actions button{flex:1;justify-content:center}#invoiceModal .ajd-receipt-toolbar{position:relative}#invoiceModal .ajd-receipt-toolbar>div:first-child{padding-right:42px}#invoiceModal .ajd-receipt-buttons button:last-child{position:absolute;top:0;right:0;width:34px;min-height:34px;padding:6px}}
+
+/* Invoice and payment editor: same surfaces and fields as the rest of the dashboard. */
+#purchaseReceiptDialog{background:var(--surface);color:var(--ink);border:1px solid var(--edge);font-size:14px;line-height:1.5}
+#purchaseReceiptDialog .field{background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--field-edge)!important;min-height:46px;font-size:16px;margin-top:4px}
+#purchaseReceiptDialog .btn{min-height:46px;border-radius:16px;font-size:14px;font-weight:600;background:var(--chip)!important;color:var(--blue)!important;box-shadow:none}
+#purchaseReceiptDialog .btn[type=submit]{background:#0963cb!important;color:#fff!important}
+#purchaseReceiptDialog .btn:disabled{opacity:.52;cursor:not-allowed}
+#purchaseReceiptDialog [data-preview] h1{font-size:20px;font-weight:700}
+#purchaseReceiptDialog [data-preview] table{width:100%;border-collapse:collapse;margin:16px 0}
+#purchaseReceiptDialog [data-preview] :is(th,td){text-align:left;padding:8px 6px;border-bottom:1px solid #ddd}
+#purchaseReceiptDialog [data-preview] :is(th,td):last-child,#purchaseReceiptDialog [data-preview] .totals{text-align:right}
+#purchaseReceiptDialog [data-preview] .totals h2{font-weight:700}
