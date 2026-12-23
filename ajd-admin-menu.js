@@ -3,8 +3,8 @@
   'use strict';
   const isMain=Boolean(document.getElementById('tabBtnRepairs'));
   const currentPage=document.body.dataset.page||'';
-  const PAGE_TABS=new Set(['repairs','history','invoices','store','inventory']);
-  const LABELS={repairs:'Repairs',todo:'To-do List',history:'Repair History',invoices:'Invoices & Receipts',store:'Customer Requests',inventory:'Store Management',parts:'Inventory Tracker',expenses:'Business Expenses',plans:'Planned Purchases',links:'Manage Links',editor:'Link Editor',sync:'Cloud Synchronization',settings:'Settings'};
+  const PAGE_TABS=new Set(['repairs','history','invoices','store','inventory','visitors']);
+  const LABELS={repairs:'Repairs',todo:'To-do List',history:'Repair History',invoices:'Invoices & Receipts',store:'Customer Requests',inventory:'Store Management',visitors:'Website Visitors',parts:'Inventory Tracker',expenses:'Business Expenses',plans:'Planned Purchases',links:'Manage Links',editor:'Link Editor',sync:'Cloud Synchronization',settings:'Settings'};
   const sections=[
     {name:'Repairs',items:[
       {id:'repairs',icon:'💻',label:'Repairs',description:'Active repair tickets',tab:'repairs'},
@@ -16,6 +16,7 @@
     {name:'Business & inventory',items:[
       {id:'parts',icon:'📦',label:'Inventory Tracker',description:'Parts, accessories & stock alerts',url:'/inventory'},
       {id:'inventory',icon:'🛍️',label:'Store Management',description:'Products, prices and stock',tab:'inventory'},
+      {id:'visitors',icon:'📈',label:'Website Visitors',description:'How many people open your site',tab:'visitors'},
       {id:'expenses',icon:'💼',label:'Business Expenses',description:'Track spending and export',url:'/expenses'},
       {id:'plans',icon:'🛒',label:'Planned Purchases',description:'Shopping wish list and budget',url:'/planned-purchases'}
     ]},
@@ -59,6 +60,7 @@
     parts:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5',
     inventory:'M3 10l2-6h14l2 6q-2 4-6 1-3 3-6 0-4 3-6-1M5 13v7h14v-7M10 20v-5h4v5',
     expenses:'M3 5h18v14H3zM3 10h18M7 15h3',
+    visitors:'M4 20V11M10 20V4M16 20v-7M21 20H3',
     plans:'M2 4h3l3 12h11l3-9H6M10 20h.2M18 20h.2',
     links:'M10 14l4-4M8 10l-3 3a4 4 0 0 0 6 6l3-3M16 14l3-3a4 4 0 0 0-6-6l-3 3',
     editor:'M4 16L17 3l4 4-13 13-5 1zM14 6l4 4',
@@ -177,7 +179,7 @@
     const content=$('appContent');
     if(isMain||!content||$('deskTabs'))return;
     const nav=make('nav');nav.id='deskTabs';nav.setAttribute('aria-label','Shop sections');
-    for(const [tab,label] of [['repairs','Repairs'],['store','Requests'],['invoices','Invoices'],['history','History'],['inventory','Store']]){
+    for(const [tab,label] of [['repairs','Repairs'],['store','Requests'],['invoices','Invoices'],['history','History'],['inventory','Store'],['visitors','Visitors']]){
       const link=make('a');link.href='/#'+tab;link.append(lineIcon(tab),label);
       nav.append(link);
     }

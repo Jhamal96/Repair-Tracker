@@ -1,0 +1,49 @@
+/* Visitors section of the admin dashboard. Uses the workspace color tokens. */
+/* Repair money totals belong to the other sections. */
+html body[data-active-tab=visitors] #metricsBar{display:none!important}
+#viewVisitors{--viz:#257de0;color:var(--ink);font-size:14px}
+html.dark #viewVisitors{--viz:#338ced}
+#viewVisitors .vis-card{background:var(--surface);border:1px solid var(--edge);border-radius:20px;padding:18px;min-width:0}
+#viewVisitors h2,#viewVisitors h3{font-weight:650;letter-spacing:-.025em;margin:0}
+#viewVisitors h2{font-size:20px}#viewVisitors h3{font-size:17px}
+#viewVisitors .vis-note{color:var(--muted);font-size:13px;line-height:1.5;margin:4px 0 0}
+#viewVisitors .vis-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+#viewVisitors .vis-ranges{display:flex;gap:4px;padding:4px;border-radius:24px;background:var(--surface);border:1px solid var(--edge)}
+#viewVisitors .vis-ranges button{min-height:44px;padding:0 14px;border-radius:20px;font-size:14px;font-weight:600;color:var(--muted)}
+#viewVisitors .vis-ranges button[aria-pressed=true]{background:var(--chip);color:var(--blue)}
+#viewVisitors .vis-body{display:grid;gap:14px;transition:opacity .15s}
+#viewVisitors .vis-body[aria-busy=true]{opacity:.55}
+#viewVisitors .vis-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#viewVisitors .vis-tile span{display:block;color:var(--muted);font-size:13px;font-weight:500}
+#viewVisitors .vis-tile strong{display:block;font-size:30px;line-height:1.2;font-weight:650;margin-top:4px}
+#viewVisitors .vis-tile small{display:block;color:var(--muted);font-size:12px;line-height:1.4;margin-top:4px}
+#viewVisitors .vis-plot{position:relative;margin-top:14px}
+#viewVisitors .vis-plot svg{display:block;width:100%;height:220px;overflow:visible}
+#viewVisitors .vis-grid{stroke:var(--edge);stroke-width:1}
+#viewVisitors .vis-axis{fill:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+#viewVisitors .vis-bar{fill:var(--viz)}
+#viewVisitors .vis-hit{fill:transparent;outline:none}
+#viewVisitors .vis-slot:is(:hover,:focus-within) .vis-hit{fill:var(--edge)}
+#viewVisitors .vis-tip{position:absolute;top:0;z-index:2;pointer-events:none;background:var(--ink);color:var(--surface);border-radius:12px;padding:8px 11px;font-size:12px;line-height:1.5;white-space:nowrap}
+#viewVisitors .vis-tip strong{font-size:14px}
+#viewVisitors details{margin-top:12px}
+#viewVisitors summary{color:var(--blue);cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+#viewVisitors .vis-scroll{max-height:320px;overflow:auto}
+#viewVisitors table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#viewVisitors :is(th,td){text-align:right;padding:8px 4px;border-bottom:1px solid var(--edge);font-weight:450}
+#viewVisitors :is(th,td):first-child{text-align:left}
+#viewVisitors thead th{color:var(--muted);font-size:12px;font-weight:600}
+#viewVisitors .vis-lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#viewVisitors .vis-row{margin-top:14px}
+#viewVisitors .vis-row div{display:flex;justify-content:space-between;gap:10px}
+#viewVisitors .vis-row b{font-weight:500;overflow-wrap:anywhere}
+#viewVisitors .vis-row em{font-style:normal;font-weight:650;font-variant-numeric:tabular-nums}
+#viewVisitors .vis-row i{display:block;height:8px;margin-top:6px;border-radius:0 4px 4px 0;background:var(--viz);min-width:2px}
+#viewVisitors .vis-row small{color:var(--muted);font-size:12px}
+@media(max-width:900px){#viewVisitors .vis-lists{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:740px){
+ #viewVisitors .vis-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #viewVisitors .vis-card{padding:15px}
+ #viewVisitors .vis-ranges{width:100%}#viewVisitors .vis-ranges button{flex:1;padding:0 4px}
+}
+@media(prefers-reduced-motion:reduce){#viewVisitors .vis-body{transition:none}}
