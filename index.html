@@ -16,7 +16,7 @@ body:not(.admin-locked) #adminLoginGate{display:none!important}
 #adminLoginGate button{min-height:42px}
 #adminInstallHelp .modal-inner{max-width:460px}html.ajd-installed [data-admin-install-button]{display:none!important}
 @media screen{html.ultra-dark,html.ultra-dark body{background:#000!important;color:#f1f3f5}html.ultra-dark .dark-card{background:#090909!important;border-color:#252525!important}html.ultra-dark .field{background:#090909!important;border-color:#292929!important;color:#f7f7f7}html.ultra-dark .bg-slate-900,html.ultra-dark .bg-slate-800{background-color:#0b0b0b!important}}
-</style><script>try{if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||navigator.userAgent.includes('AJD-Android-App'))document.documentElement.classList.add('ajd-installed')}catch(e){}</script><link rel="manifest" href="./admin.webmanifest"><link rel="apple-touch-icon" href="./admin-icon-192.png?v=20261024-logo2"><link rel="icon" sizes="192x192" type="image/png" href="./admin-icon-192.png?v=20261024-logo2"><link rel="stylesheet" href="./ajd-admin-menu.css?v=20261025-header1"><link rel="stylesheet" href="./ajd-premium-admin.css?v=20261113-request-layout1"><link rel="stylesheet" href="./ajd-store-device-catalog.css"><link rel="stylesheet" href="./ajd-receipts.css?v=20261026-invoice1"><script src="./ajd-pdf-tools.js?v=20261026-invoice1" defer></script><script src="./ajd-invoice-fonts.js?v=20261026-invoice1" defer></script><script src="./ajd-invoices.js?v=20261026-invoice1" defer></script><script src="./ajd-receipts.js?v=20261026-invoice1" defer></script><script src="./ajd-admin-menu.js?v=visitors1" defer></script><script src="./ajd-store-device-catalog.js" defer></script><link rel="stylesheet" href="/ajd-logo.css?v=20261026-home1"><link rel="stylesheet" href="/ajd-todo.css?v=20261024-todo1"><script src="/ajd-todo.js?v=20261025-header1" defer></script><script src="/ajd-pricing.js?v=20261026-1" defer></script><script src="/ajd-store-photo-manager.js?v=20261026-gallery1" defer></script>
+</style><script>try{if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||navigator.userAgent.includes('AJD-Android-App'))document.documentElement.classList.add('ajd-installed')}catch(e){}</script><link rel="manifest" href="./admin.webmanifest"><link rel="apple-touch-icon" href="./admin-icon-192.png?v=20261024-logo2"><link rel="icon" sizes="192x192" type="image/png" href="./admin-icon-192.png?v=20261024-logo2"><link rel="stylesheet" href="./ajd-admin-menu.css?v=20261025-header1"><link rel="stylesheet" href="./ajd-premium-admin.css?v=20261223-availability1"><link rel="stylesheet" href="./ajd-store-device-catalog.css"><link rel="stylesheet" href="./ajd-receipts.css?v=20261026-invoice1"><script src="./ajd-pdf-tools.js?v=20261026-invoice1" defer></script><script src="./ajd-invoice-fonts.js?v=20261026-invoice1" defer></script><script src="./ajd-order-availability.js?v=20261223-1"></script><script src="./ajd-invoices.js?v=20261026-invoice1" defer></script><script src="./ajd-receipts.js?v=20261026-invoice1" defer></script><script src="./ajd-admin-menu.js?v=visitors1" defer></script><script src="./ajd-store-device-catalog.js" defer></script><link rel="stylesheet" href="/ajd-logo.css?v=20261026-home1"><link rel="stylesheet" href="/ajd-todo.css?v=20261024-todo1"><script src="/ajd-todo.js?v=20261025-header1" defer></script><script src="/ajd-pricing.js?v=20261026-1" defer></script><script src="/ajd-store-photo-manager.js?v=20261026-gallery1" defer></script>
 <!-- AJD opening animation: decorative and never blocks the page. -->
 <style>
 :root{--ajd-open-bg:#f1f7fa;--ajd-open-glow:#cde6ef;--ajd-open-accent:#287e9a;--ajd-open-ink:#173648;}
@@ -194,7 +194,7 @@ html body[data-active-tab] #ajdAdminOverview{overflow:visible}
 <div id="repairListPanel" class="lg:col-span-12 space-y-3"><div class="dark-card p-3 rounded-2xl flex flex-col sm:flex-row gap-2"><input id="repairSearchInput" aria-label="Search repair tickets" type="search" class="field flex-1" placeholder="Search customer, ticket ID, device..." oninput="renderRepairs()"><select id="repairStatusFilter" aria-label="Filter by repair status" class="field sm:w-auto" onchange="renderRepairs()"><option value="all">Active Repair Tickets</option><option value="pending">⏳ Checked In</option><option value="in-progress">⚙️ In Repair</option><option value="completed">✅ Ready Pickup</option></select></div><div id="repairsContainer" class="space-y-3"><div class="dark-card p-8 rounded-3xl text-center">Loading repair history...</div></div></div></div></section>
 <section id="viewHistory" class="hidden space-y-3"><div class="dark-card p-5 rounded-3xl"><h2 class="font-black text-lg">Past tickets</h2><p class="mini">Picked-up and declined repairs stay here with their original details and recorded payments. Reopen a repair when the customer returns.</p><div class="flex flex-col sm:flex-row gap-2 mt-3"><input class="field flex-1" id="historySearchInput" type="search" aria-label="Search repair history" placeholder="Search customer, device, invoice or ticket..." oninput="renderHistory()"><select id="historyStatusFilter" class="field sm:w-auto" onchange="renderHistory()" aria-label="Filter repair history"><option value="all">All History</option><option value="declined">Repair Declined</option><option value="picked_up">Picked Up</option></select></div></div><div id="historyContainer" class="space-y-3"></div></section>
 <section id="viewInvoices" class="hidden"><div class="dark-card p-5 rounded-3xl space-y-4"><div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 border-b border-slate-700/20 pb-3"><div><h2 class="font-black text-lg">Customer documents</h2><p class="mini mt-1">Send a full-page invoice before payment. Issue a payment receipt after a deposit or full payment is recorded.</p></div><label class="w-full sm:max-w-xs"><span class="sr-only">Search invoices</span><input class="field" id="invoiceSearchInput" type="search" placeholder="Search invoice #, customer, device…" oninput="renderInvoicesList()"></label></div><div class="ajd-doc-filters"><label for="invoiceStatus">Payment status</label><select class="field" id="invoiceStatus" onchange="renderInvoicesList()"><option value="all">All payments</option><option value="unpaid">Unpaid</option><option value="deposit_paid">Deposit paid</option><option value="paid_in_full">Paid in full</option></select></div><div id="invoicesListContainer" class="ajd-invoice-list"></div></div></section>
-<section id="viewStore" class="hidden space-y-4"><div class="dark-card p-5 rounded-3xl"><h2 class="font-black">Request inbox</h2><p class="mini">Review store purchases and online repair requests in one inbox. New requests refresh automatically.</p></div><div class="dark-card p-5 rounded-3xl space-y-3"><div class="flex flex-wrap justify-between items-center gap-2"><h3 class="font-black">Store orders</h3><button type="button" class="btn bg-slate-200 dark:bg-slate-800" onclick="fetchStoreOrders()">↻ Refresh Requests</button></div><p class="mini">Approving an order reserves stock. You can add a shop note before updating its status.</p><div id="storeOrders" class="space-y-3" aria-live="polite" aria-label="Customer purchase requests"></div></div><div class="dark-card p-5 rounded-3xl"><div class="flex justify-between"><h3 class="font-black">Ticket requests</h3><span id="requestsCountBadge" class="mini">0 Pending</span></div><div id="purchaseRequestsContainer" class="space-y-3 mt-3"></div></div><div class="dark-card p-5 rounded-3xl space-y-3"><div class="flex items-center justify-between gap-2"><div><h3 class="font-black">Online repairs</h3><p class="mini">Approve a request to start check-in.</p></div><button class="btn bg-slate-200 dark:bg-slate-800" onclick="fetchOnlineRepairRequests()">↻ Refresh</button></div><p id="onlineRepairRequestsStatus" class="mini">Sign in to load online repair requests.</p><div id="onlineRepairRequestsList" class="space-y-3"></div></div></section>
+<section id="viewStore" class="hidden space-y-4"><div class="dark-card p-5 rounded-3xl"><h2 class="font-black">Request inbox</h2><p class="mini">Review store purchases and online repair requests in one inbox. New requests refresh automatically.</p></div><div class="dark-card p-5 rounded-3xl space-y-3"><div class="flex flex-wrap justify-between items-center gap-2"><h3 class="font-black">Store orders</h3><button type="button" class="btn bg-slate-200 dark:bg-slate-800" onclick="fetchStoreOrders()">↻ Refresh Requests</button></div><p class="mini">Mark each item available or sold out, then approve. Approving reserves the available items. Items marked sold out stop selling in the shop.</p><div id="storeOrders" class="space-y-3" aria-live="polite" aria-label="Customer purchase requests"></div></div><div class="dark-card p-5 rounded-3xl"><div class="flex justify-between"><h3 class="font-black">Ticket requests</h3><span id="requestsCountBadge" class="mini">0 Pending</span></div><div id="purchaseRequestsContainer" class="space-y-3 mt-3"></div></div><div class="dark-card p-5 rounded-3xl space-y-3"><div class="flex items-center justify-between gap-2"><div><h3 class="font-black">Online repairs</h3><p class="mini">Approve a request to start check-in.</p></div><button class="btn bg-slate-200 dark:bg-slate-800" onclick="fetchOnlineRepairRequests()">↻ Refresh</button></div><p id="onlineRepairRequestsStatus" class="mini">Sign in to load online repair requests.</p><div id="onlineRepairRequestsList" class="space-y-3"></div></div></section>
 <section id="viewInventory" class="hidden space-y-4">
 <div class="dark-card p-5 rounded-3xl space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><h2 class="font-black text-lg">Product catalog</h2><div class="flex gap-2 flex-wrap"><a href="/inventory" class="btn bg-slate-200 dark:bg-slate-800">Parts inventory</a><a href="/store" target="_blank" class="btn bg-blue-600 text-white">View storefront</a></div></div><p class="mini">Update products, prices, and stock for the customer store.</p><p id="inventoryCloudStatus" class="text-xs font-bold text-amber-500">Checking cloud inventory…</p></div>
 <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 items-start"><form id="productForm" class="dark-card ajd-store-form rounded-3xl p-5 space-y-3 lg:col-span-3" onsubmit="saveStoreProduct(event)">
@@ -960,7 +960,17 @@ function closeInvoiceModal(){
  else $('invoiceModal').classList.add('hidden');
 }
 function handleBackdropClick(e,id){if(e.target.id===id){if(id==='invoiceModal')closeInvoiceModal();else $(id).classList.add('hidden')}}
-function renderPurchaseRequests(){const pending=purchaseRequests.filter(r=>r.status==='pending');$('requestsCountBadge').textContent=pending.length+' Pending';updateRequestBadge();$('purchaseRequestsContainer').innerHTML=purchaseRequests.length?purchaseRequests.map(r=>`<div class="dark-card p-4 rounded-2xl space-y-2 text-xs"><div class="flex justify-between"><div><b>${esc(r.customerName)}</b><p class="text-blue-500">Device: ${esc(r.itemTitle)}</p><p class="mini">📞 ${esc(r.customerPhone)}</p></div><b>${esc(r.status)}</b></div>${r.notes?`<p class="italic">${esc(r.notes)}</p>`:''}${r.shop_note?`<p class="text-blue-500">Shop Note: ${esc(r.shop_note)}</p>`:''}${r.status==='pending'?`<div class="flex gap-2"><button class="btn bg-emerald-600 text-white" onclick="approveRequestPrompt('${esc(r.id)}')">✅ Approve</button><button class="btn bg-rose-600 text-white" onclick="declineRequestPrompt('${esc(r.id)}')">❌ Decline</button></div>`:''}</div>`).join(''):'<p class="mini text-center py-6">No requests logged.</p>'}
+// Decided requests show Edit only. Edit offers the other decision, or a way back.
+const requestEditing=new Set();
+function toggleRequestEdit(id,render){if(!requestEditing.delete(id))requestEditing.add(id);window[render]()}
+function requestDecisionButtons(r,render,approve,decline,approveLabel){
+ const id=esc(r.id),pending=r.status==='pending',name=esc(r.customerName||r.customer_name||'customer');
+ const button=(color,action,label)=>`<button type="button" class="btn ${color}" onclick="${action}">${label}</button>`;
+ if(!pending&&!requestEditing.has(r.id))return `<button type="button" class="btn bg-slate-200 dark:bg-slate-800" onclick="toggleRequestEdit('${id}','${render}')" aria-label="Edit decision for ${name}">Edit</button> `;
+ return `<div class="flex gap-2 flex-wrap">${r.status!=='approved'?button('bg-emerald-600 text-white',`${approve}('${id}')`,approveLabel):''}${r.status!=='declined'?button('bg-rose-600 text-white',`${decline}('${id}')`,'Decline'):''}${pending?'':button('bg-slate-200 dark:bg-slate-800',`toggleRequestEdit('${id}','${render}')`,'Cancel')}</div>`;
+}
+const approveOnlineRepairRequest=id=>decideOnlineRepairRequest(id,'approved'),declineOnlineRepairRequest=id=>decideOnlineRepairRequest(id,'declined');
+function renderPurchaseRequests(){const pending=purchaseRequests.filter(r=>r.status==='pending');$('requestsCountBadge').textContent=pending.length+' Pending';updateRequestBadge();$('purchaseRequestsContainer').innerHTML=purchaseRequests.length?purchaseRequests.map(r=>`<div class="dark-card p-4 rounded-2xl space-y-2 text-xs"><div class="flex justify-between"><div><b>${esc(r.customerName)}</b><p class="text-blue-500">Device: ${esc(r.itemTitle)}</p><p class="mini">📞 ${esc(r.customerPhone)}</p></div><b>${esc(r.status)}</b></div>${r.notes?`<p class="italic">${esc(r.notes)}</p>`:''}${r.shop_note?`<p class="text-blue-500">Shop Note: ${esc(r.shop_note)}</p>`:''}${requestDecisionButtons(r,'renderPurchaseRequests','approveRequestPrompt','declineRequestPrompt','Approve')}</div>`).join(''):'<p class="mini text-center py-6">No requests logged.</p>'}
 async function fetchOnlineRepairRequests(){
  const status=$('onlineRepairRequestsStatus');
  if(!isCloudAdmin){status.textContent='Cloud administrator sign-in required to view customer requests.';$('onlineRepairRequestsList').innerHTML='';return}
@@ -977,18 +987,18 @@ async function fetchOnlineRepairRequests(){
 function renderOnlineRepairRequests(){
  updateRequestBadge();
  const el=$('onlineRepairRequestsList');
- el.innerHTML=onlineRepairRequests.length?onlineRepairRequests.map(r=>`<div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-3 space-y-2 text-xs"><div class="flex flex-wrap items-center justify-between gap-2"><b class="text-blue-500">${esc(r.reference_code)}</b><span class="mini">${esc(r.status)} · ${esc(new Date(r.created_at).toLocaleDateString())}</span></div><b>${esc(r.customer_name)}</b><p class="mini">${esc(r.make_model)} · ${esc(r.contact_preference)}</p>${r.customer_phone?`<p>📞 ${esc(r.customer_phone)}</p>`:''}${r.customer_email?`<p>✉️ ${esc(r.customer_email)}</p>`:''}<p>${esc(r.issue)}</p>${r.shop_note?`<p class="text-blue-500">Shop note: ${esc(r.shop_note)}</p>`:''}${r.status==='pending'?`<div class="flex gap-2 flex-wrap"><button class="btn bg-emerald-600 text-white" onclick="decideOnlineRepairRequest('${r.id}','approved')">✅ Approve & Prepare Check-In</button><button class="btn bg-rose-600 text-white" onclick="decideOnlineRepairRequest('${r.id}','declined')">❌ Decline</button></div>`:''}${r.status==='approved'?`<button class="btn bg-blue-600 text-white" onclick="fillCheckinFromOnlineRequest('${r.id}')">📝 Open Check-In</button>`:''}</div>`).join(''):'<p class="mini">No online repair requests yet.</p>';
+ el.innerHTML=onlineRepairRequests.length?onlineRepairRequests.map(r=>`<div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-3 space-y-2 text-xs"><div class="flex flex-wrap items-center justify-between gap-2"><b class="text-blue-500">${esc(r.reference_code)}</b><span class="mini">${esc(r.status)} · ${esc(new Date(r.created_at).toLocaleDateString())}</span></div><b>${esc(r.customer_name)}</b><p class="mini">${esc(r.make_model)} · ${esc(r.contact_preference)}</p>${r.customer_phone?`<p>📞 ${esc(r.customer_phone)}</p>`:''}${r.customer_email?`<p>✉️ ${esc(r.customer_email)}</p>`:''}<p>${esc(r.issue)}</p>${r.shop_note?`<p class="text-blue-500">Shop note: ${esc(r.shop_note)}</p>`:''}${requestDecisionButtons(r,'renderOnlineRepairRequests','approveOnlineRepairRequest','declineOnlineRepairRequest','Approve & Prepare Check-In')}${r.status==='approved'?`<button class="btn bg-blue-600 text-white" onclick="fillCheckinFromOnlineRequest('${r.id}')">📝 Open Check-In</button>`:''}</div>`).join(''):'<p class="mini">No online repair requests yet.</p>';
 }
 async function decideOnlineRepairRequest(id,decision){
  if(!isCloudAdmin){toast('Cloud admin sign-in required');return}
- const req=onlineRepairRequests.find(r=>r.id===id);if(!req||req.status!=='pending')return;
- const shopNote=prompt(decision==='approved'?'Optional approval note:':'Reason for declining:','');
+ const req=onlineRepairRequests.find(r=>r.id===id);if(!req||(req.status!=='pending'&&!requestEditing.has(id)))return;
+ const shopNote=prompt(decision==='approved'?'Optional approval note:':'Reason for declining:',req.shop_note||'');
  if(shopNote===null)return;
  try{
-   const {data,error}=await sb.from('repair_requests').update({status:decision,shop_note:shopNote.slice(0,1000),updated_at:new Date().toISOString()}).eq('id',id).eq('status','pending').select('id,status');
+   const {data,error}=await sb.from('repair_requests').update({status:decision,shop_note:shopNote.slice(0,1000),updated_at:new Date().toISOString()}).eq('id',id).eq('status',req.status).select('id,status');
    if(error)throw error;
    if(!data?.length)throw Error('Request was already updated by another administrator');
-   req.status=decision;req.shop_note=shopNote.slice(0,1000);
+   requestEditing.delete(id);req.status=decision;req.shop_note=shopNote.slice(0,1000);
    renderOnlineRepairRequests();
    if(decision==='approved'){fillCheckinFromOnlineRequest(id);toast('Approved. Review costs, then register the repair ticket.')}else toast('Request declined in cloud');
  }catch(err){setCloudMessage('Request decision not saved: '+err.message,true);toast('Could not update cloud request')}
@@ -1004,9 +1014,9 @@ function fillCheckinFromOnlineRequest(id){
  $('intakePanel').scrollIntoView({behavior:'smooth',block:'start'});
  toast('Review this request and pricing, then register a new AJ ticket.');
 }
-async function updateRequest(req,changes){if(!isCloudAdmin){toast('Admin cloud login required to approve or decline requests');return false}try{const {data,error}=await sb.from('purchase_requests').update(changes).eq('id',req.id).select('id');if(error)throw error;if(!data?.length)throw Error('Request not present in cloud');Object.assign(req,changes);localStorage.setItem('ajd_purchase_requests',JSON.stringify(purchaseRequests));renderPurchaseRequests();return true}catch(e){setCloudMessage('Request update failed: '+e.message,true);toast('Approval was not saved to cloud');return false}}
-async function approveRequestPrompt(id){const req=purchaseRequests.find(r=>r.id===id);if(!req||req.status!=='pending')return;const note=prompt('Optional approval note:','Parts in stock! Bring device in today.');if(note===null)return;if(!await updateRequest(req,{status:'approved',shop_note:note}))return;const job=norm({id:shortId(),customer_name:req.customerName,customer_phone:req.customerPhone,make_model:req.itemTitle,issue:req.notes||'Online Request',status:'pending',amount:0});await saveJob(job);toast('Approved; created ticket '+job.id)}
-async function declineRequestPrompt(id){const req=purchaseRequests.find(r=>r.id===id);if(!req||req.status!=='pending')return;const note=prompt('Reason for declining:','Parts backordered / Unrepairable.');if(note===null)return;if(await updateRequest(req,{status:'declined',shop_note:note}))toast('Request declined')}
+async function updateRequest(req,changes){if(!isCloudAdmin){toast('Admin cloud login required to approve or decline requests');return false}try{const {data,error}=await sb.from('purchase_requests').update(changes).eq('id',req.id).select('id');if(error)throw error;if(!data?.length)throw Error('Request not present in cloud');Object.assign(req,changes);requestEditing.delete(req.id);localStorage.setItem('ajd_purchase_requests',JSON.stringify(purchaseRequests));renderPurchaseRequests();return true}catch(e){setCloudMessage('Request update failed: '+e.message,true);toast('Approval was not saved to cloud');return false}}
+async function approveRequestPrompt(id){const req=purchaseRequests.find(r=>r.id===id);if(!req||(req.status!=='pending'&&!requestEditing.has(id)))return;const note=prompt('Optional approval note:','Parts in stock! Bring device in today.');if(note===null)return;if(!await updateRequest(req,{status:'approved',shop_note:note}))return;const existing=repairs.find(x=>x.customer_name===req.customerName&&x.customer_phone===req.customerPhone&&x.make_model===req.itemTitle&&x.issue===(req.notes||'Online Request'));if(existing){toast('Approved. Ticket '+existing.id+' already exists');return}const job=norm({id:shortId(),customer_name:req.customerName,customer_phone:req.customerPhone,make_model:req.itemTitle,issue:req.notes||'Online Request',status:'pending',amount:0});await saveJob(job);toast('Approved; created ticket '+job.id)}
+async function declineRequestPrompt(id){const req=purchaseRequests.find(r=>r.id===id);if(!req||(req.status!=='pending'&&!requestEditing.has(id)))return;const note=prompt('Reason for declining:','Parts backordered / Unrepairable.');if(note===null)return;if(await updateRequest(req,{status:'declined',shop_note:note}))toast('Request declined')}
 function toast(msg){const e=document.createElement('div');e.className='px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-xl';e.textContent=msg;$('toastContainer').appendChild(e);setTimeout(()=>e.remove(),3500)}
 function exportBackup(){const blob=new Blob([JSON.stringify({version:2,exported_at:new Date().toISOString(),repairs,purchaseRequests,presets,shopPhone,shopEmail},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='AJD_Backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 async function importBackup(e){const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data.repairs))throw Error('Not a valid AJD backup');if(!confirm('Import '+data.repairs.length+' repair tickets? Existing tickets with matching IDs will be replaced locally.'))return;const map=new Map(repairs.map(r=>[r.id,r]));data.repairs.map(norm).forEach(r=>map.set(r.id,r));repairs=[...map.values()];saveLocal();if(Array.isArray(data.presets)){presets=data.presets;localStorage.setItem('ajd_labor_presets_v2',JSON.stringify(presets));renderLaborPresets()}if(Array.isArray(data.purchaseRequests)){const reqmap=new Map(purchaseRequests.map(r=>[r.id,r]));data.purchaseRequests.forEach(r=>reqmap.set(r.id,r));purchaseRequests=[...reqmap.values()];localStorage.setItem('ajd_purchase_requests',JSON.stringify(purchaseRequests))}renderRepairs();renderPurchaseRequests();toast('Backup imported locally; cloud not overwritten')}catch(err){alert('Could not import backup: '+err.message)}finally{e.target.value=''}}
@@ -1146,7 +1156,7 @@ async function pasteProductImageFromClipboard(){
   }
   zone.focus();
 }
-async function fetchInventory(){if(!isCloudAdmin){invStatus('Sign in with an authorized admin account to load all products.');return}if(!initSupabase()){invStatus('Supabase library unavailable.');return}try{const {data,error}=await sb.from('store_items').select('*').order('created_at',{ascending:false});if(error)throw error;storeProducts=data||[];invStatus('Cloud catalog loaded · '+storeProducts.length+' items',true);renderInventory()}catch(e){invStatus('Catalog unavailable: '+e.message);$('inventoryItems').innerHTML='<p class="mini">Run the provided SQL migration, then refresh.</p>'}}
+async function fetchInventory(){if(!isCloudAdmin){invStatus('Sign in with an authorized admin account to load all products.');return}if(!initSupabase()){invStatus('Supabase library unavailable.');return}try{const {data,error}=await sb.from('store_items').select('*').order('created_at',{ascending:false});if(error)throw error;storeProducts=data||[];invStatus('Cloud catalog loaded · '+storeProducts.length+' items',true);renderInventory();if(storeOrders.length)renderStoreOrders()}catch(e){invStatus('Catalog unavailable: '+e.message);$('inventoryItems').innerHTML='<p class="mini">Run the provided SQL migration, then refresh.</p>'}}
 function renderInventory(){const q=($('inventorySearch').value||'').toLowerCase(),items=storeProducts.filter(p=>[p.title,p.sku,p.category].some(v=>String(v||'').toLowerCase().includes(q)));$('inventoryItems').innerHTML=items.length?items.map(p=>`<div class="dark-card rounded-2xl p-3 flex gap-3 items-center"><div class="h-20 w-20 rounded-xl bg-slate-900 shrink-0 flex items-center justify-center overflow-hidden relative"><span class="text-2xl" aria-hidden="true">📷</span>${productImageSafe(p.image_url)?`<img class="absolute inset-0 h-full w-full object-cover" src="${esc(productImageSafe(p.image_url))}" alt="${esc(p.title)}" onerror="this.remove();console.warn('Product image could not load:',this.src)">`:''}</div><div class="flex-1 min-w-0"><b class="text-xs block">${esc(p.title)}</b><p class="mini">${esc(p.category)} · ${esc(p.sku||'No SKU')} · ${money(p.price)}</p><p class="mini">Stock: ${Number(p.stock_quantity)||0} · Reserved: ${Number(p.reserved_quantity)||0} · ${esc(p.status)}</p><div class="flex gap-2 mt-2"><button class="btn bg-blue-600 text-white" onclick="editStoreProduct('${esc(p.id)}')">Edit</button><button class="btn text-rose-500" onclick="deleteStoreProduct('${esc(p.id)}')">Delete</button></div></div></div>`).join(''):'<p class="mini text-center p-8">No products found in cloud inventory.</p>'}
 function editStoreProduct(id){const p=storeProducts.find(x=>x.id===id);if(!p)return;[['productId',p.id],['productTitle',p.title],['productCategory',p.category],['productPrice',p.price],['productSku',p.sku],['productCondition',p.condition],['productStock',p.stock_quantity],['productStatus',p.status],['productDescription',p.description],['productImageUrl',p.image_url]].forEach(([id,v])=>$(id).value=v??'');stagedProductImage=null;$('productImageFile').value='';window.AJDDeviceCatalog?.loadProduct(p);void previewProductImage();setProductImageStatus('Checking this product’s saved image…','info');window.AJDAdminPopups?.openProduct('edit')}
 function resetProductForm(){stagedProductImage=null;$('productForm').reset();$('productImageFile').value='';$('productId').value='';$('productStock').value='1';window.AJDDeviceCatalog?.reset();void previewProductImage();setProductImageStatus('Choose a photo or paste a link. File images upload when you save the product (5 MB maximum).')}
@@ -1216,6 +1226,13 @@ async function saveStoreProduct(e){
 }
 async function deleteStoreProduct(id){if(!isCloudAdmin)return toast('Admin cloud login required');if(!confirm('Delete this product? Existing purchase requests will retain their item reference.'))return;const {error}=await sb.from('store_items').delete().eq('id',id);if(error)return toast('Delete blocked: '+error.message);toast('Product deleted');await fetchInventory()}
 const storeOrderUpdating=new Set();
+// Unsaved work on a request: note, availability picks, and whether a decided request is open for editing.
+const storeOrderDrafts=new Map();
+function storeOrderDraft(id){
+ if(!storeOrderDrafts.has(id))storeOrderDrafts.set(id,{status:storeOrders.find(o=>o.id===id)?.status,editing:false,note:null,picks:{}});
+ return storeOrderDrafts.get(id);
+}
+function storeOrderSummary(o){return AJDOrderAvailability.summary(o,id=>storeProducts.find(p=>p.id===id),storeOrderDrafts.get(o.id)?.picks)}
 const storeOrderStatusLabels={
  pending:'Pending',
  approved:'Approved · Stock Reserved',
@@ -1251,7 +1268,7 @@ async function fetchStoreOrders(){
  const grouped=new Map();
  for(let i=0;i<ids.length;i+=100){
    const {data:lines,error:linesError}=await sb.from('store_purchase_request_items')
-     .select('request_id,item_id,item_title,item_price,quantity')
+     .select('request_id,item_id,item_title,item_price,quantity,available')
      .in('request_id',ids.slice(i,i+100));
    if(linesError){
      list.innerHTML='<p class="mini text-rose-500">Unable to load full request item details: '+esc(linesError.message)+'</p>';
@@ -1263,54 +1280,77 @@ async function fetchStoreOrders(){
    }
  }
  storeOrders=requests.map(o=>({...o,cart_lines:grouped.get(o.id)||[]}));
+ for(const [id,draft] of storeOrderDrafts){const order=storeOrders.find(o=>o.id===id);if(!order||draft.status!==order.status)storeOrderDrafts.delete(id)}
  renderStoreOrders();
  return true;
+}
+function storeOrderCard(o){
+ const status=String(o.status||'pending'),id=esc(o.id),name=esc(o.customer_name);
+ const draft=storeOrderDrafts.get(o.id),decided=status!=='pending',editing=!decided||Boolean(draft?.editing);
+ const saving=storeOrderUpdating.has(o.id),off=saving?' disabled':'';
+ const info=storeOrderSummary(o),quantity=Number(o.quantity)||1,note=draft?.note??o.shop_note??'';
+ const usd=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
+ const items=info.rows.map(({line,available,deleted,hint,confirm},i)=>{
+   const key='storeAvail-'+id+'-'+i,label=esc(line.item_title);
+   const option=(value,text,on)=>'<label><input type="radio" id="'+key+'-'+value+'" name="'+key+'" value="'+value+'" data-store-order-pick="'+esc(line.item_id)+'"'+(on?' checked':'')+off+'><span>'+text+'</span></label>';
+   const control=editing&&!deleted
+     ?'<div class="ajd-avail" role="radiogroup" aria-label="Availability of '+label+'">'+option('yes','Available',available)+option('no','Sold out',!available)+'</div>'
+     :'<span class="ajd-avail-state'+(available?'':' is-out')+'">'+(available?'Available':deleted?'Unavailable':'Sold out')+'</span>';
+   const detail=editing||deleted?hint+(confirm&&editing?'. Approving corrects the shop listing.':''):'';
+   return '<li class="ajd-order-item'+(available?'':' is-out')+'"><div class="ajd-order-item-main"><span>'+label+' <b>×'+(Number(line.quantity)||1)+'</b></span><strong>'+usd(Number(line.item_price||0)*(Number(line.quantity)||1))+'</strong></div>'+
+     '<div class="ajd-order-item-stock">'+control+(detail?'<span class="mini">'+esc(detail)+'</span>':'')+'</div></li>';
+ }).join('');
+ const action=(value,label,color,blocked)=>'<button type="button" class="btn '+color+'" data-store-order-action="'+value+'" data-store-order-id="'+id+'"'+(blocked?' disabled':off)+'>'+label+'</button>';
+ const date=o.created_at?new Date(o.created_at).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}):'';
+ const contact=[o.customer_email,o.customer_phone].filter(Boolean).map(esc).join(' · ');
+ return '<article class="ajd-store-request-card dark-card rounded-2xl p-4 space-y-3 text-xs" data-request-id="'+id+'">'+
+  '<div class="ajd-order-summary-head"><strong class="text-sm ajd-order-customer-name">'+name+'</strong><span class="ajd-order-status '+(storeOrderStatusColors[status]||'ajd-order-pending')+'">'+esc(storeOrderStatusLabels[status]||status)+'</span></div>'+
+  '<div class="ajd-admin-cart-items"><strong>'+info.rows.length+' product'+(info.rows.length===1?'':'s')+' · '+quantity+' unit'+(quantity===1?'':'s')+'</strong>'+
+   '<ul class="ajd-admin-cart-lines">'+items+'</ul>'+
+   '<div class="ajd-admin-cart-total"><span>'+(info.someSoldOut?'Total for available items':'Requested item subtotal')+'</span><b>'+usd(info.total)+'</b></div></div>'+
+  '<div class="ajd-order-contact"><p class="mini mt-1">'+contact+'</p>'+(date?'<p class="mini mt-1">Requested '+esc(date)+'</p>':'')+'</div>'+
+  (o.notes?'<p class="ajd-order-customer-note">'+esc(o.notes)+'</p>':'')+
+  (editing
+   ?'<label class="ajd-order-note-label" for="storeRequestNote-'+id+'">Shop note (optional)</label>'+
+    '<textarea id="storeRequestNote-'+id+'" class="field ajd-order-note-input" rows="2" maxlength="2000" data-store-order-note placeholder="Add a message or note for this request…"'+off+'>'+esc(note)+'</textarea>'+
+    (info.anyAvailable?'':'<p class="mini">Everything is marked sold out, so this can’t be approved. Await restock or decline it.</p>')+
+    '<div class="ajd-order-actions" role="group" aria-label="Decision for '+name+'">'+
+     action('approved',status==='approved'?'Save changes':'Approve','bg-emerald-600 text-white',!info.anyAvailable)+
+     action('awaiting_restock',status==='awaiting_restock'?'Keep awaiting restock':'Await restock','bg-amber-600 text-white')+
+     action('declined',status==='declined'?'Keep declined':'Decline','bg-rose-600 text-white')+
+     (decided?'<button type="button" class="btn bg-slate-200 dark:bg-slate-800" data-store-order-cancel="'+id+'"'+off+'>Cancel</button>':'')+
+    '</div>'
+   :(o.shop_note?'<p class="ajd-order-customer-note"><b>Shop note</b><br>'+esc(o.shop_note)+'</p>':'')+
+    '<div class="ajd-order-actions"><button type="button" class="btn bg-slate-200 dark:bg-slate-800" data-store-order-edit="'+id+'" aria-label="Edit decision for '+name+'">Edit</button>'+
+     (status==='approved'?'<button type="button" class="btn bg-blue-600 text-white" onclick="openPurchaseReceipt(\''+id+'\')">Create / Edit Invoice</button>':'')+'</div>')+
+  '<div class="ajd-request-product-links" aria-label="Products in this order">'+
+   info.rows.filter(({line})=>line.item_id)
+    .map(({line})=>'<a class="ajd-request-product-link" href="/store?product='+encodeURIComponent(String(line.item_id))+'" target="_blank" rel="noopener noreferrer" aria-label="View '+esc(line.item_title||'product')+' in customer store">↗ '+esc(line.item_title||'View product')+'</a>').join('')+'</div>'+
+  '<p class="ajd-order-feedback mini" data-store-order-feedback role="status" aria-live="polite"></p>'+
+ '</article>';
 }
 function renderStoreOrders(){
  renderPurchaseHistory();
  updateRequestBadge();
- const root=$('storeOrders');
- root.innerHTML=storeOrders.some(o=>o.status!=='declined')?storeOrders.filter(o=>o.status!=='declined').map(o=>{
-   const status=String(o.status||'pending');
-   const statusLabel=storeOrderStatusLabels[status]||status;
-   const statusColor=storeOrderStatusColors[status]||'ajd-order-pending';
-   const quantity=Number(o.quantity)||1;
-   const id=esc(o.id);
-   const product=esc(o.item_title);
-   const lines=Array.isArray(o.cart_lines)?o.cart_lines:[];
-   const cartSum=lines.reduce((sum,line)=>sum+Number(line.item_price||0)*Number(line.quantity||0),0);
-   const itemDetails=lines.length?
-     '<div class="ajd-admin-cart-items"><strong>🛒 '+lines.length+' selected product'+(lines.length===1?'':'s')+' · '+quantity+' unit'+(quantity===1?'':'s')+'</strong>'+
-       '<div class="ajd-admin-cart-lines">'+lines.map(line=>
-         '<div class="ajd-admin-cart-line"><span>'+esc(line.item_title)+' <b>×'+Number(line.quantity)+'</b></span>'+
-         '<strong>'+new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(Number(line.item_price)*Number(line.quantity))+'</strong></div>'
-       ).join('')+'</div>'+
-       '<div class="ajd-admin-cart-total"><span>Requested Item Subtotal</span><b>'+new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(cartSum)+'</b></div></div>'
-     : '<p class="text-blue-500 font-bold mt-1">'+product+' · Qty '+quantity+'</p>';
-   const name=esc(o.customer_name);
-   const note=esc(o.shop_note||'');
-   const pending=storeOrderUpdating.has(o.id);
-   const date=o.created_at?new Date(o.created_at).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}):'';
-   return '<article class="ajd-store-request-card dark-card rounded-2xl p-4 space-y-3 text-xs" data-request-id="'+id+'">'+
-    '<div class="ajd-order-summary-head"><strong class="text-sm ajd-order-customer-name">'+name+'</strong><span class="ajd-order-status '+statusColor+'">'+esc(statusLabel)+'</span></div>'+
-    itemDetails+
-    '<div class="ajd-order-contact"><p class="mini mt-1">'+esc(o.customer_email||'')+' · '+esc(o.customer_phone||'')+'</p>'+
-     (date?'<p class="mini mt-1">Requested '+esc(date)+'</p>':'')+'</div>'+
-    (o.notes?'<p class="ajd-order-customer-note">'+esc(o.notes)+'</p>':'')+
-    '<label class="ajd-order-note-label" for="storeRequestNote-'+id+'">Shop note (optional)</label>'+
-    '<textarea id="storeRequestNote-'+id+'" class="field ajd-order-note-input" rows="2" maxlength="2000" data-store-order-note placeholder="Add a message or note for this request…">'+note+'</textarea>'+
-    '<div class="ajd-order-actions" role="group" aria-label="Update request status for '+name+'">'+
-      '<button type="button" class="btn bg-emerald-600 text-white" data-store-order-action="approved" data-store-order-id="'+id+'" '+(pending?'disabled':'')+'><span aria-hidden="true">✓</span> Approve</button>'+
-      '<button type="button" class="btn bg-amber-600 text-white" data-store-order-action="awaiting_restock" data-store-order-id="'+id+'" '+(pending?'disabled':'')+'><span aria-hidden="true">↻</span> Await Restock</button>'+
-      '<button type="button" class="btn bg-rose-600 text-white" data-store-order-action="declined" data-store-order-id="'+id+'" '+(pending?'disabled':'')+'><span aria-hidden="true">✕</span> Decline</button>'+
-    '</div>'+
-    (status==='approved'?'<button type="button" class="btn bg-blue-600 text-white" onclick="openPurchaseReceipt(\''+id+'\')">🧾 Create / Edit Invoice</button>':'')+
-    '<div class="ajd-request-product-links" aria-label="Products in this order">'+
-      (lines.length?lines:[{item_id:o.item_id,item_title:o.item_title}]).filter(line=>line.item_id)
-      .map(line=>'<a class="ajd-request-product-link" href="/store?product='+encodeURIComponent(String(line.item_id))+'" target="_blank" rel="noopener noreferrer" aria-label="View '+esc(line.item_title||'product')+' in customer store">↗ '+esc(line.item_title||'View product')+'</a>').join('')+'</div>'+
-    '<p class="ajd-order-feedback mini" data-store-order-feedback role="status" aria-live="polite"></p>'+
-   '</article>';
- }).join(''):'<p class="mini text-center py-6">No customer purchase requests yet.</p>';
+ const root=$('storeOrders'),active=root.contains(document.activeElement)?document.activeElement:null;
+ const focusId=active?.id,caret=active?.matches('textarea')?[active.selectionStart,active.selectionEnd]:null;
+ const visible=storeOrders.filter(o=>o.status!=='declined'||storeOrderDrafts.get(o.id)?.editing);
+ root.innerHTML=visible.length?visible.map(storeOrderCard).join(''):'<p class="mini text-center py-6">No customer purchase requests yet.</p>';
+ if(focusId){const next=$(focusId);next?.focus({preventScroll:true});if(caret)next?.setSelectionRange(...caret)}
+}
+function storeOrderCardNode(id){return [...$('storeOrders').querySelectorAll('[data-request-id]')].find(node=>node.dataset.requestId===id)}
+function editStoreOrder(id){
+ const order=storeOrders.find(o=>o.id===id);if(!order)return;
+ storeOrderDraft(id).editing=true;
+ if($('viewStore').classList.contains('hidden'))switchTab('store');
+ renderStoreOrders();
+ const card=storeOrderCardNode(id);
+ card?.scrollIntoView({block:'nearest'});
+ card?.querySelector('input:checked,textarea')?.focus({preventScroll:true});
+}
+function cancelStoreOrderEdit(id){
+ storeOrderDrafts.delete(id);renderStoreOrders();
+ storeOrderCardNode(id)?.querySelector('[data-store-order-edit]')?.focus({preventScroll:true});
 }
 function setStoreOrderFeedback(card,message,isError=false){
  const feedback=card?.querySelector('[data-store-order-feedback]');
@@ -1318,70 +1358,61 @@ function setStoreOrderFeedback(card,message,isError=false){
 }
 async function setStoreOrderStatus(id,status){
  const request=storeOrders.find(o=>o.id===id);
- const card=[...$('storeOrders').querySelectorAll('[data-request-id]')]
-   .find(node=>node.getAttribute('data-request-id')===id);
  if(!request||!['approved','awaiting_restock','declined'].includes(status)){
-   setStoreOrderFeedback(card,'Request is unavailable. Refresh the list and try again.',true);
+   setStoreOrderFeedback(storeOrderCardNode(id),'Request is unavailable. Refresh the list and try again.',true);
    return false;
  }
  if(storeOrderUpdating.has(id))return false;
  if(!isCloudAdmin||!initSupabase()){
-   setStoreOrderFeedback(card,'Administrator session required. Sign in again and retry.',true);
+   setStoreOrderFeedback(storeOrderCardNode(id),'Administrator session required. Sign in again and retry.',true);
    return false;
  }
- const textarea=card?.querySelector('[data-store-order-note]');
- const note=(textarea?.value||'').trim().slice(0,2000);
- const buttons=card?[...card.querySelectorAll('[data-store-order-action]')]:[];
+ const note=(storeOrderDrafts.get(id)?.note??request.shop_note??'').trim().slice(0,2000);
+ const info=storeOrderSummary(request);
  storeOrderUpdating.add(id);
- buttons.forEach(button=>{button.disabled=true;button.setAttribute('aria-busy','true')});
- setStoreOrderFeedback(card,'Saving '+(storeOrderStatusLabels[status]||status).toLowerCase()+' securely…');
+ renderStoreOrders();
+ setStoreOrderFeedback(storeOrderCardNode(id),'Saving…');
+ let failure='';
  try{
-   const {error}=await sb.rpc('admin_update_store_request',{
-     p_request_id:id,p_status:status,p_note:note
+   const {error}=await sb.rpc('ajd_decide_store_request',{
+     p_request_id:id,p_status:status,p_note:note,p_sold_out:info.soldOut,p_in_stock:info.inStock
    });
    if(error)throw error;
    request.status=status;
    request.shop_note=note;
-   updateRequestBadge();
-   renderStoreOrders();
-   // Update the status in place without clearing the response message or textbox.
-   if(card){
-     const badge=card.querySelector('.ajd-order-status');
-     if(badge){
-       badge.textContent=storeOrderStatusLabels[status];
-       badge.className='ajd-order-status '+storeOrderStatusColors[status];
-     }
-   }
-   setStoreOrderFeedback(card,'✓ Saved: '+storeOrderStatusLabels[status]+'. '+(status==='approved'?'Available stock was reserved.':'No stock is reserved for this status.'));
-   toast('Purchase request '+(storeOrderStatusLabels[status]||status).toLowerCase()+' · Saved');
-   // Refresh stock without rebuilding the request card: rebuilding it here
-   // erased the visible Saved message and made working buttons look inert.
-   // This request's local status and note were already updated above.
-   try{await fetchInventory()}
-   catch(refreshError){console.warn('AJD request was saved but stock refresh failed:',refreshError)}
-   return true;
- }catch(error){
-   const explanation=error?.message||'Unexpected server error';
-   setStoreOrderFeedback(card,'Could not save this decision: '+explanation+'. Please retry.',true);
-   setCloudMessage('Purchase request decision was not saved: '+explanation,true);
-   toast('Update failed: '+explanation);
-   return false;
- }finally{
-   storeOrderUpdating.delete(id);
-   buttons.forEach(button=>{button.disabled=false;button.removeAttribute('aria-busy')});
+   if(request.cart_lines?.length)request.cart_lines.forEach((line,i)=>{line.available=info.rows[i].available});
+   else request.item_available=info.rows[0].available;
+   storeOrderDrafts.delete(id);
+ }catch(error){failure=error?.message||'Unexpected server error'}
+ finally{storeOrderUpdating.delete(id)}
+ renderStoreOrders();
+ if(failure){
+   setStoreOrderFeedback(storeOrderCardNode(id),'Could not save this decision: '+failure+' Please retry.',true);
+   setCloudMessage('Purchase request decision was not saved: '+failure,true);
+   toast('Update failed: '+failure);
+ }else{
+   toast(status==='declined'?'Request declined. It moved to History.':'Purchase request saved: '+storeOrderStatusLabels[status]);
+   storeOrderCardNode(id)?.querySelector('[data-store-order-edit]')?.focus({preventScroll:true});
  }
+ // Stock moved, or it was not what this page showed. fetchInventory redraws the requests.
+ await fetchInventory();
+ if(failure)setStoreOrderFeedback(storeOrderCardNode(id),'Could not save this decision: '+failure+' Please retry.',true);
+ return !failure;
 }
 // Delegated listeners work after list refreshes and do not depend on inline
 // JavaScript attributes or browser-native prompt dialogs.
 $('storeOrders').addEventListener('click',event=>{
- const action=event.target.closest('button[data-store-order-action]');
- if(!action||!$('storeOrders').contains(action))return;
- const id=action.dataset.storeOrderId,status=action.dataset.storeOrderAction;
- if(!id||!status)return;
- void setStoreOrderStatus(id,status);
+ const button=event.target.closest('button');if(!button)return;
+ const {storeOrderId:id,storeOrderAction:status,storeOrderEdit:edit,storeOrderCancel:cancel}=button.dataset;
+ if(edit)editStoreOrder(edit);
+ else if(cancel)cancelStoreOrderEdit(cancel);
+ else if(id&&status)void setStoreOrderStatus(id,status);
 });
-
-
+$('storeOrders').addEventListener('input',event=>{
+ const id=event.target.closest('[data-request-id]')?.dataset.requestId;if(!id)return;
+ if(event.target.matches('[data-store-order-note]'))storeOrderDraft(id).note=event.target.value;
+ else if(event.target.matches('[data-store-order-pick]')){storeOrderDraft(id).picks[event.target.dataset.storeOrderPick]=event.target.value==='yes';renderStoreOrders()}
+});
 
 function openRequestedProduct(id){
  switchTab('inventory');
@@ -1392,13 +1423,13 @@ function renderPurchaseHistory(){
  let root=$('purchaseOrderHistory');
  if(!root){root=document.createElement('div');root.id='purchaseOrderHistory';root.className='dark-card p-5 rounded-3xl space-y-3';$('viewHistory').append(root);}
  const declined=storeOrders.filter(o=>o.status==='declined');
- root.innerHTML='<h3 class="font-black">Declined Purchase Requests</h3>'+ (declined.length?declined.map(o=>'<article class="dark-card p-4 rounded-2xl"><strong>'+esc(o.customer_name)+'</strong><p>'+esc(o.item_title)+' · Declined</p><p class="mini">'+esc(new Date(o.created_at).toLocaleString())+'</p><p>'+esc(o.shop_note||'')+'</p></article>').join(''):'<p class="mini">No declined purchases.</p>');
+ root.innerHTML='<h3 class="font-black">Declined Purchase Requests</h3>'+ (declined.length?declined.map(o=>'<article class="dark-card p-4 rounded-2xl"><strong>'+esc(o.customer_name)+'</strong><p>'+esc(o.item_title)+' · Declined</p><p class="mini">'+esc(new Date(o.created_at).toLocaleString())+'</p><p>'+esc(o.shop_note||'')+'</p><button type="button" class="btn bg-slate-200 dark:bg-slate-800 mt-2" onclick="editStoreOrder(\''+esc(o.id)+'\')" aria-label="Edit decision for '+esc(o.customer_name)+'">Edit</button></article>').join(''):'<p class="mini">No declined purchases.</p>');
 }
 async function openPurchaseReceipt(id){
  const o=storeOrders.find(r=>r.id===id&&r.status==='approved');if(!o||!isCloudAdmin)return;
  const {data,error}=await sb.from('ajd_purchase_invoices').select('details').eq('request_id',id).maybeSingle();
  if(error){toast('Invoice could not load: '+error.message);return;}
- const original=o.cart_lines?.length?o.cart_lines:[{item_title:o.item_title,item_price:o.item_price,quantity:o.quantity||1}];
+ const original=AJDOrderAvailability.lines(o).filter(line=>line.available!==false);
  const draft=data?.details||{lines:original.map(l=>({title:l.item_title,price:Number(l.item_price)||0,quantity:Number(l.quantity)||1})),discountType:'amount',discount:0,date:new Date().toLocaleDateString('en-CA')};
  const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
  let modal=$('purchaseReceiptDialog');if(!modal){modal=document.createElement('dialog');modal.id='purchaseReceiptDialog';document.body.append(modal);}
@@ -1436,11 +1467,8 @@ function updateRequestBadge(){
 let customerInboxRefreshing=false;
 async function refreshCustomerInbox(){
  if(!isCloudAdmin||customerInboxRefreshing)return;
- // Do not erase a shop note being written or interrupt a status decision.
- if(storeOrderUpdating.size||[...document.querySelectorAll('[data-store-order-note]')].some(el=>{
-   const id=el.closest('[data-request-id]')?.dataset.requestId;
-   return el.value!==(storeOrders.find(o=>o.id===id)?.shop_note||'');
- }))return;
+ // Drafts survive a refresh. Only wait while someone is typing a note or a decision is saving.
+ if(storeOrderUpdating.size||document.activeElement?.matches('[data-store-order-note]'))return;
  customerInboxRefreshing=true;
  try{await Promise.all([fetchRequests(),fetchOnlineRepairRequests(),fetchStoreOrders()]);}
  catch(error){setCloudMessage('Customer inbox refresh failed: '+error.message,true);}
