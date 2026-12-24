@@ -1,12 +1,13 @@
 /* AJD's Wireless Repairs • unified admin drawer, no extra dependencies */
 (function(){
   'use strict';
-  const isMain=Boolean(document.getElementById('tabBtnRepairs'));
+  const isMain=Boolean(document.getElementById('tabBtnHome'));
   const currentPage=document.body.dataset.page||'';
-  const PAGE_TABS=new Set(['repairs','history','invoices','store','inventory','visitors']);
-  const LABELS={repairs:'Repairs',todo:'To-do List',history:'Repair History',invoices:'Invoices & Receipts',store:'Customer Requests',inventory:'Store Management',visitors:'Website Visitors',parts:'Inventory Tracker',expenses:'Business Expenses',plans:'Planned Purchases',links:'Manage Links',editor:'Link Editor',sync:'Cloud Synchronization',settings:'Settings'};
+  const PAGE_TABS=new Set(['home','repairs','history','invoices','store','inventory','visitors']);
+  const LABELS={home:'Home',repairs:'Repairs',todo:'To-do List',history:'Repair History',invoices:'Invoices & Receipts',store:'Customer Requests',inventory:'Store Management',visitors:'Website Visitors',parts:'Inventory Tracker',expenses:'Business Expenses',plans:'Planned Purchases',links:'Manage Links',editor:'Link Editor',sync:'Cloud Synchronization',settings:'Settings'};
   const sections=[
     {name:'Repairs',items:[
+      {id:'home',icon:'',label:'Home',description:'New requests and today’s visitors',tab:'home'},
       {id:'repairs',icon:'💻',label:'Repairs',description:'Active repair tickets',tab:'repairs'},
       {id:'todo',icon:'☑',label:'To-do List',description:'Shop reminders, follow-ups & daily tasks',url:'/todo'},
       {id:'history',icon:'🗂️',label:'Repair History',description:'Picked-up & declined repairs; reopen anytime',tab:'history'},
@@ -38,7 +39,7 @@
       {id:'tracking',icon:'📦',label:'Track a Repair',description:'Customer ticket lookup',url:'/track'}
     ]}
   ];
-  let drawer,backdrop,toggle,search,contextText,quickPanel,quickButton,previousFocus=null,currentSection=isMain?'repairs':(LABELS[currentPage]?currentPage:'plans'),lastHandledHash='';
+  let drawer,backdrop,toggle,search,contextText,quickPanel,quickButton,previousFocus=null,currentSection=isMain?'home':(LABELS[currentPage]?currentPage:'plans'),lastHandledHash='';
   const $=id=>document.getElementById(id);
   function make(tag,cls,text){
     const n=document.createElement(tag);
@@ -52,6 +53,7 @@
     }
   }
   const paths={
+    home:'M3 11l9-8 9 8M5 9.5V20h14V9.5M10 20v-6h4v6',
     repairs:'M8 2h8q2 0 2 2v16q0 2-2 2H8q-2 0-2-2V4q0-2 2-2M11 18h2',
     todo:'M20 11v9H4V4h11M9 10l3 3 9-9',
     history:'M3 5v5h5M3 10a9 9 0 1 1 2 8M12 7v6l3 2',
@@ -179,7 +181,7 @@
     const content=$('appContent');
     if(isMain||!content||$('deskTabs'))return;
     const nav=make('nav');nav.id='deskTabs';nav.setAttribute('aria-label','Shop sections');
-    for(const [tab,label] of [['repairs','Repairs'],['store','Requests'],['invoices','Invoices'],['history','History'],['inventory','Store'],['visitors','Visitors']]){
+    for(const [tab,label] of [['home','Home'],['repairs','Repairs'],['store','Requests'],['invoices','Invoices'],['history','History'],['inventory','Store']]){
       const link=make('a');link.href='/#'+tab;link.append(lineIcon(tab),label);
       nav.append(link);
     }
