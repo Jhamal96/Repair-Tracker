@@ -99,7 +99,7 @@ html.ajd-opening-enabled .ajd-opening{position:fixed;inset:0;z-index:2147483647;
 
 
 
-<link rel="stylesheet" href="/ajd-customer.css?v=20261222-4">
+<link rel="stylesheet" href="/ajd-customer.css?v=20261225-1">
 <script src="/ajd-customer.js?v=20261222-3"></script>
 <script src="/ajd-model-help.js?v=20261222-3" defer></script>
 <script src="/ajd-visit-counter.js?v=20261222-1" defer></script>
@@ -146,22 +146,30 @@ html.ajd-opening-enabled .ajd-opening{position:fixed;inset:0;z-index:2147483647;
       <!-- Request Form -->
       <form id="customerIntakeForm" onsubmit="window.handleCustomerSubmit(event)" class="space-y-4 text-xs">
         
-        <!-- Name & Phone -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Your Full Name *</label>
-            <input type="text" id="custName" required maxlength="120" placeholder="e.g. Kayla Smith" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500">
-          </div>
-          <div>
-            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Phone Number (Optional)</label>
-            <input type="tel" id="custPhone" maxlength="35" placeholder="e.g. (305) 555-0147" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500">
-          </div>
+        <div>
+          <label for="custName" class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Your Full Name *</label>
+          <input type="text" id="custName" required maxlength="120" autocomplete="name" placeholder="e.g. Kayla Smith" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500">
         </div>
 
-        <!-- Email Address -->
+        <!-- Contact preference: the matching phone or email field becomes required (syncContactFields). -->
         <div>
-          <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Email Address (Optional)</label>
-          <input type="email" id="custEmail" maxlength="254" placeholder="e.g. kayla@example.com" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500">
+          <label for="custContactPref" class="block font-bold text-slate-700 dark:text-slate-300 mb-1">How should we contact you? *</label>
+          <select id="custContactPref" required class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer">
+            <option value="">Choose one</option>
+            <option value="SMS Text Message">Text message</option>
+            <option value="Phone Call">Phone call</option>
+            <option value="Email">Email</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="custPhone" class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Phone Number<span id="custPhoneMark"></span></label>
+            <input type="tel" id="custPhone" maxlength="35" autocomplete="tel" placeholder="e.g. (305) 555-0147" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label for="custEmail" class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Email Address<span id="custEmailMark"></span></label>
+            <input type="email" id="custEmail" maxlength="254" autocomplete="email" placeholder="e.g. kayla@example.com" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
         </div>
 
         <!-- Device, model and model number (sent together as one line) -->
@@ -207,25 +215,13 @@ html.ajd-opening-enabled .ajd-opening{position:fixed;inset:0;z-index:2147483647;
           <textarea id="custIssue" rows="3" required maxlength="3000" placeholder="Describe what needs repair (e.g. Cracked front screen, battery draining fast, liquid damage, charge port broken)..." class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500"></textarea>
         </div>
 
-        <p class="text-[11px] text-slate-500 dark:text-slate-400">Provide at least one contact method (phone or email). Select Email below if you prefer email-only contact.</p>
-
-        <!-- Preferred Contact Method -->
-        <div>
-          <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Preferred Contact Method</label>
-          <select id="custContactPref" class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl text-slate-900 dark:text-white font-bold outline-none cursor-pointer">
-            <option value="SMS Text Message">📱 Text Message (SMS)</option>
-            <option value="Phone Call">📞 Phone Call</option>
-            <option value="Email">✉️ Email</option>
-          </select>
-        </div>
-
         <p id="requestFormStatus" class="text-xs text-rose-500 font-semibold hidden" role="alert" aria-live="polite"></p>
         <!-- Honeypot field (helps catch basic automated spam; not a substitute for server-side protection) -->
         <div class="absolute left-[-10000px]" aria-hidden="true"><label for="websiteField">Website</label><input id="websiteField" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 
         <!-- Submit Button -->
         <button type="submit" id="submitBtn" class="w-full py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-black text-sm rounded-2xl shadow-xl transition active:scale-95 cursor-pointer flex items-center justify-center space-x-2">
-          <span>🚀 Submit Repair Request</span>
+          <span>Submit Repair Request</span>
         </button>
 
       </form>
@@ -309,6 +305,19 @@ html.ajd-opening-enabled .ajd-opening{position:fixed;inset:0;z-index:2147483647;
         if (data) renderPublicContact(data.phone, data.email);
       } catch (err) { console.warn('Public contact settings not available:', err.message); }
     }
+    function syncContactFields() {
+      // The chosen contact method decides which detail is required.
+      const preference = document.getElementById('custContactPref').value;
+      const mark = (field, label, needed) => {
+        document.getElementById(field).required = needed;
+        document.getElementById(label).textContent = !preference ? '' : needed ? ' *' : ' (Optional)';
+      };
+      mark('custPhone', 'custPhoneMark', !!preference && preference !== 'Email');
+      mark('custEmail', 'custEmailMark', preference === 'Email');
+    }
+    document.getElementById('custContactPref').addEventListener('change', syncContactFields);
+    document.getElementById('customerIntakeForm').addEventListener('reset', () => setTimeout(syncContactFields, 0));
+    window.addEventListener('pageshow', syncContactFields);
     window.handleCustomerSubmit = async function(event) {
       event.preventDefault();
       requestStatus('');
@@ -333,14 +342,14 @@ html.ajd-opening-enabled .ajd-opening{position:fixed;inset:0;z-index:2147483647;
       if (document.getElementById('websiteField').value.trim()) {
         requestStatus('Unable to submit your request.'); return;
       }
-      if (!phone && !email) {
-        requestStatus('Please provide a phone number or email address so we can contact you.'); return;
+      if (!preference) {
+        requestStatus('Choose how we should contact you.'); return;
       }
       if (preference === 'Email' && !email) {
         requestStatus('Enter an email address or choose a different contact method.'); return;
       }
       if (preference !== 'Email' && !phone) {
-        requestStatus('Enter a phone number, or select Email as your preferred contact method.'); return;
+        requestStatus('Enter a phone number, or choose Email as your contact method.'); return;
       }
       if (!supabaseClient) {
         requestStatus('Cloud connection unavailable. Your request has not been sent. Check your internet connection and retry.'); return;

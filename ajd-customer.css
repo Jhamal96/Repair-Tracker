@@ -90,6 +90,8 @@ html.ajd-cx :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),s
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:box-shadow .2s,border-color .2s;
 }
 html.ajd-cx :is(input,select,textarea):focus{outline:none!important;border-color:var(--a-blue)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--a-blue) 22%,transparent)!important}
+/* A field the browser jumps to must not hide under the sticky nav */
+html.ajd-cx form :is(input,select,textarea){scroll-margin-top:150px}
 html.ajd-cx ::placeholder{color:var(--a-faint)!important;opacity:1}
 html.ajd-cx label{color:var(--a-soft)!important;letter-spacing:-.005em}
 
