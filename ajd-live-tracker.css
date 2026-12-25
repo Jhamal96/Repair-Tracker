@@ -11,8 +11,10 @@ body.ajd-public-track { background:
 .ajd-tracker-form-head p {font-size:11px;color:#a7b9d2;margin-top:4px;line-height:1.6}
 #trackLookupForm {display:grid;gap:12px}
 #trackLookupForm label {display:block;font-size:11px;letter-spacing:.15px;color:#bfdbfe;font-weight:900}
-#trackLookupForm input {display:block;margin-top:7px;width:100%;min-height:49px;padding:11px 13px;border-radius:12px;background:#081326;border:1px solid #2b435f;color:#f8fafc;font-size:13px;outline:none;transition:box-shadow .18s,border-color .18s}
-#trackLookupForm input:focus {border-color:#60a5fa;box-shadow:0 0 0 3px rgba(59,130,246,.16)}
+#trackLookupForm label[hidden] {display:none}
+#trackLookupForm :is(input,select) {font-weight:500}
+#trackLookupForm :is(input,select) {display:block;margin-top:7px;width:100%;min-height:49px;padding:11px 13px;border-radius:12px;background:#081326;border:1px solid #2b435f;color:#f8fafc;font-size:13px;outline:none;transition:box-shadow .18s,border-color .18s}
+#trackLookupForm :is(input,select):focus {border-color:#60a5fa;box-shadow:0 0 0 3px rgba(59,130,246,.16)}
 #trackLookupForm input::placeholder {color:#8fa3c0}
 .ajd-track-submit{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;width:100%;border:1px solid rgba(147,197,253,.26);border-radius:12px;background:linear-gradient(110deg,#2563eb,#1d4ed8);box-shadow:0 8px 22px rgba(37,99,235,.25);color:white;font-size:13px;font-weight:900;cursor:pointer;transition:transform .18s,filter .18s}
 .ajd-track-submit:disabled{opacity:.65;cursor:wait}

@@ -105,7 +105,7 @@ function resetSession(showPrompt=true){
  hideUpdateNotice();
  $('printReceiptButton').disabled=true;
  $('downloadStatusPdfButton').disabled=true;
- if(showPrompt)showInitial('Search for your repair','Enter your invoice or repair ticket above. Phone number or email is optional.','🔎');
+ if(showPrompt)showInitial('Search for your repair','Choose how to track your repair above, then enter your details.','🔎');
 }
 function signature(job){
  return [job.status,job.amount,job.deposit_amount,job.payment_status,job.picked_up_at,job.make_model,job.invoice_number].map(v=>String(v??'')).join('|');
@@ -190,7 +190,7 @@ async function loadTrackedJob(kind='automatic'){
   if(kind!=='automatic')setConnection('checking','Checking for updates…',timeSinceCheck()||'Requesting secure repair status');
   else setConnection('checking','Checking repair status…',timeSinceCheck()||'Contacting the shop');
  }else{
-  setConnection('checking','Verifying your repair…','Checking your invoice or ticket and contact information');
+  setConnection('checking','Verifying your repair…','Checking the details you entered');
  }
  try{
   if(!supabaseClient)throw Error('Unable to contact the secure tracking service.');
@@ -224,12 +224,32 @@ function updateLiveToggle(){
  $('toggleLiveButton').textContent=automatic?'⏸ Pause checks':'▶ Resume checks';
  $('toggleLiveButton').setAttribute('aria-pressed',String(automatic));
 }
+const METHODS={
+ invoice:{search:'Invoice number',example:'e.g. AJD-00001'},
+ ticket:{search:'Repair ticket number',example:'e.g. AJ7K2M'},
+ phone:{search:'Invoice or ticket number',example:'e.g. AJD-00001',contact:'Phone number',contactExample:'e.g. (305) 555-0147',type:'tel'},
+ email:{search:'Invoice or ticket number',example:'e.g. AJD-00001',contact:'Email address',contactExample:'e.g. kayla@example.com',type:'email'}
+};
+const trackingMethod=()=>METHODS[$('trackerMethod').value]||METHODS.invoice;
+function showMethodFields(){
+ const method=trackingMethod(),contact=$('trackerContactInput');
+ $('trackerSearchLabel').textContent=method.search;
+ $('trackerSearchInput').placeholder=method.example;
+ $('trackerContactField').hidden=!method.contact;
+ contact.required=!!method.contact;contact.disabled=!method.contact;
+ if(method.contact){
+  $('trackerContactLabel').textContent=method.contact;
+  contact.placeholder=method.contactExample;
+  if(contact.type!==method.type){contact.value='';contact.type=method.type}
+ }
+}
 function performCustomerSearch(){
  const ticket=$('trackerSearchInput').value.trim();
- const contact=$('trackerContactInput').value.trim();
- if(!ticket||(contact&&contact.length<5)){
+ const method=trackingMethod();
+ const contact=method.contact?$('trackerContactInput').value.trim():'';
+ if(!ticket||(method.contact&&contact.length<5)){
   resetSession(false);
-  showInitial('Verification needed','Enter your full invoice or ticket number . Phone number or email is optional.','🔒');
+  showInitial('Verification needed','Enter your full '+method.search.toLowerCase()+(method.contact?' and '+method.contact.toLowerCase():'')+'.','🔒');
   return;
  }
  resetSession(false);
@@ -301,6 +321,9 @@ function init(){
  $('footerYear').textContent=String(new Date().getFullYear());
  const params=new URLSearchParams(location.search);
  $('trackerSearchInput').value=params.get('id')||params.get('track')||'';
+ if(/^AJ(?!D-)/i.test($('trackerSearchInput').value))$('trackerMethod').value='ticket';
+ showMethodFields();
+ window.addEventListener('pageshow',showMethodFields);
  $('printReceiptButton').addEventListener('click',handlePrint);
  $('downloadStatusPdfButton').addEventListener('click',downloadStatusPDF);
  $('trackLookupForm').addEventListener('submit',e=>{e.preventDefault();performCustomerSearch()});
@@ -309,6 +332,7 @@ function init(){
  const onEdit=()=>{if(activeCredentials)resetSession(true)};
  $('trackerSearchInput').addEventListener('input',onEdit);
  $('trackerContactInput').addEventListener('input',onEdit);
+ $('trackerMethod').addEventListener('change',()=>{showMethodFields();onEdit()});
  window.addEventListener('online',()=>{if(activeCredentials){void loadTrackedJob('manual')}});
  window.addEventListener('offline',()=>{stopTimer();if(activeCredentials)setConnection('offline','Device offline','Waiting for an internet connection before refreshing')});
  document.addEventListener('visibilitychange',()=>{
