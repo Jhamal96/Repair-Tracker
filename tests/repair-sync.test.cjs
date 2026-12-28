@@ -32,3 +32,8 @@ test('missing or empty legacy types cannot clear an existing cloud category',()=
   assert.equal(payload(job,true).device_type,'Device');
  }
 });
+
+test('photos travel with a ticket, and tickets loaded without them never clear them',()=>{
+ assert.deepEqual(payload({...repair,photos:['a.jpg']}).photos,['a.jpg']);
+ assert.ok(!Object.hasOwn(payload(repair),'photos'));
+});

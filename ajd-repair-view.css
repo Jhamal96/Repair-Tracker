@@ -31,3 +31,18 @@
  @keyframes repair-view-in{from{opacity:0;transform:translateY(10px)}}
 }
 @media print{#repairViewDialog{display:none!important}}
+
+/* Device photos on the repair forms and in the quick view. */
+.rp-grid,#repairViewDialog .rv-photos{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.rp-grid[hidden],.rp .rp-add[hidden]{display:none}
+.rp-grid img,.rv-photos img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--paper)}
+html body .rp .rp-grid button{display:block;width:100%;min-height:44px;color:var(--blue);background:none;font-size:14px;font-weight:600}
+.rp .rp-add{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:16px;background:var(--chip);color:var(--blue);font-size:14px;font-weight:600;cursor:pointer}
+.rp .rp-add:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+.rp [role=status]:not(:empty){margin-top:8px}
+html body :is(#intakePanel,#editRepairModal) .rp .rp-error{color:#b92039!important}
+html.dark body :is(#intakePanel,#editRepairModal) .rp .rp-error{color:#ff9fad!important}
+.rp[inert]{opacity:.6}
+#repairViewDialog .rv-photos{margin:0}
+#repairViewDialog .rv-photos a{display:block;border-radius:12px}
+#repairViewDialog .rv-note{margin:0;color:var(--muted)}

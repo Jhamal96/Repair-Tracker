@@ -15,8 +15,7 @@ end;
 $$;
 revoke all on function public.ajd_remember_repair_step() from public, anon, authenticated;
 
-drop trigger if exists ajd_remember_repair_step on public.repairs;
-create trigger ajd_remember_repair_step before update of status on public.repairs
+create or replace trigger ajd_remember_repair_step before update of status on public.repairs
  for each row execute function public.ajd_remember_repair_step();
 
 -- A declined order holds no stock, so going back to pending moves none.

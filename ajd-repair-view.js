@@ -71,6 +71,18 @@ api.open=id=>{
   ['Checked in',when(job.created_at)],
   ['Picked up',job.status==='picked_up'?when(job.picked_up_at):'']
  ]));
+ if(job.photos?.length){
+  const grid=el('ul','rv-photos'),note=el('p','rv-note','Loading photos…');note.setAttribute('role','status');
+  body.append(el('h3','','Photos'),note);
+  AJDRepairPhotos.signed(job.photos).then(urls=>{
+   if(!note.isConnected)return;
+   grid.append(...urls.filter(Boolean).map((url,i)=>{
+    const li=el('li'),a=el('a'),img=el('img');a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+    img.src=url;img.alt='Photo '+(i+1)+' of '+job.make_model;a.append(img);li.append(a);return li;
+   }));
+   if(grid.children.length)note.replaceWith(grid);else note.textContent='Photos could not load.';
+  }).catch(()=>{note.textContent='Photos could not load. Check your connection and open this again.'});
+ }
  const amounts=rows=>rows.map(([label,value])=>[label,usd(value)]);
  body.append(el('h3','','Costs and payment'));
  if(money.rows.length)body.append(list(amounts(money.rows),'rv-money'));
