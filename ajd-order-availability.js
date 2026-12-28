@@ -12,7 +12,8 @@ function lineState(order,line,product,picked){
  const quantity=Number(line.quantity)||1;
  if(!line.item_id)return {available:false,deleted:true,confirm:false,hint:'No longer in the catalog'};
  // An order waiting for restock follows the live listing, so it shows when the item is back.
- const decided=['approved','declined'].includes(order.status)&&typeof line.available==='boolean';
+ // A reopened order is pending again and keeps the answers it was given.
+ const decided=['pending','approved','declined'].includes(order.status)&&typeof line.available==='boolean';
  // Units this order already holds are free for this order.
  const held=order.status==='approved'&&line.available!==false?quantity:0;
  const free=product?Math.max(0,Number(product.stock_quantity)-Number(product.reserved_quantity||0)+held):null;

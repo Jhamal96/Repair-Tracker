@@ -1,0 +1,33 @@
+/* Repair quick view. Uses the workspace color tokens. */
+#repairViewDialog{width:min(520px,calc(100% - 24px));max-width:none;max-height:min(92dvh,780px);margin:auto;padding:0;overflow:hidden;background:var(--surface);color:var(--ink);border:1px solid var(--edge);border-radius:21px;font-size:15px;line-height:1.45}
+#repairViewDialog[open]{display:flex;flex-direction:column}
+#repairViewDialog::backdrop{background:rgba(5,12,25,.6)}
+#repairViewDialog header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px 20px 14px}
+#repairViewDialog header>div{min-width:0;overflow-wrap:anywhere}
+#repairViewDialog h2{margin:0;font-size:20px;font-weight:650;letter-spacing:-.025em;line-height:1.25}
+#repairViewDialog h3{margin:22px 0 6px;font-size:17px;font-weight:650;letter-spacing:-.025em}
+#repairViewDialog header p{margin:3px 0 0;color:var(--muted)}
+#repairViewDialog .rv-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 20px 20px}
+#repairViewDialog .rv-issue{margin:0 0 14px;font-size:16px;white-space:pre-line;overflow-wrap:anywhere}
+#repairViewDialog dl{margin:0}
+#repairViewDialog dl>div{display:flex;justify-content:space-between;gap:20px;padding:3px 0}
+#repairViewDialog dt{color:var(--muted);min-width:0;overflow-wrap:anywhere}
+#repairViewDialog dd{margin:0;font-weight:500;text-align:right;min-width:0;overflow-wrap:anywhere}
+#repairViewDialog .rv-money dd{font-variant-numeric:tabular-nums;white-space:nowrap}
+#repairViewDialog .rv-money+.rv-summary{margin-top:8px;padding-top:8px;border-top:1px solid var(--edge)}
+#repairViewDialog .rv-summary>:last-child :is(dt,dd){color:var(--ink);font-weight:650}
+#repairViewDialog a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+#repairViewDialog footer{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--edge)}
+#repairViewDialog button{flex:none;min-height:44px;padding:9px 16px;border-radius:16px;background:var(--chip);color:var(--blue);font-size:14px;font-weight:600;transition:transform .12s cubic-bezier(.23,1,.32,1)}
+#repairViewDialog button.is-primary{background:#0963cb;color:#fff}
+#repairViewDialog button:active{transform:scale(.97)}
+#repairViewDialog :is(button,a,.rv-body):focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+#repairViewDialog button.is-primary:focus-visible{outline-offset:2px}
+#repairsContainer [data-repair-id]{scroll-margin-top:150px}
+#repairsContainer [data-repair-id]:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:740px){#repairsContainer [data-repair-id]{scroll-margin-top:85px}}
+@media(prefers-reduced-motion:no-preference){
+ #repairViewDialog[open]{animation:repair-view-in .2s cubic-bezier(.23,1,.32,1)}
+ @keyframes repair-view-in{from{opacity:0;transform:translateY(10px)}}
+}
+@media print{#repairViewDialog{display:none!important}}

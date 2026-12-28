@@ -16,7 +16,7 @@ body:not(.admin-locked) #adminLoginGate{display:none!important}
 #adminLoginGate button{min-height:42px}
 #adminInstallHelp .modal-inner{max-width:460px}html.ajd-installed [data-admin-install-button]{display:none!important}
 @media screen{html.ultra-dark,html.ultra-dark body{background:#000!important;color:#f1f3f5}html.ultra-dark .dark-card{background:#090909!important;border-color:#252525!important}html.ultra-dark .field{background:#090909!important;border-color:#292929!important;color:#f7f7f7}html.ultra-dark .bg-slate-900,html.ultra-dark .bg-slate-800{background-color:#0b0b0b!important}}
-</style><script>try{if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||navigator.userAgent.includes('AJD-Android-App'))document.documentElement.classList.add('ajd-installed')}catch(e){}</script><link rel="manifest" href="./admin.webmanifest"><link rel="apple-touch-icon" href="./admin-icon-192.png?v=20261024-logo2"><link rel="icon" sizes="192x192" type="image/png" href="./admin-icon-192.png?v=20261024-logo2"><link rel="stylesheet" href="./ajd-admin-menu.css?v=20261025-header1"><link rel="stylesheet" href="./ajd-premium-admin.css?v=20261223-availability1"><link rel="stylesheet" href="./ajd-store-device-catalog.css"><link rel="stylesheet" href="./ajd-receipts.css?v=20261223-receipt1"><script src="./ajd-pdf-tools.js?v=20261223-receipt1" defer></script><script src="./ajd-invoice-fonts.js?v=20261223-receipt1" defer></script><script src="./ajd-order-receipt.js?v=20261223-1"></script><script src="./ajd-order-availability.js?v=20261223-1"></script><script src="./ajd-invoices.js?v=20261223-receipt1" defer></script><script src="./ajd-receipts.js?v=20261223-receipt1" defer></script><script src="./ajd-admin-menu.js?v=home1" defer></script><script src="./ajd-store-device-catalog.js" defer></script><link rel="stylesheet" href="/ajd-logo.css?v=20261026-home1"><link rel="stylesheet" href="/ajd-todo.css?v=20261024-todo1"><script src="/ajd-todo.js?v=20261025-header1" defer></script><script src="/ajd-pricing.js?v=20261026-1" defer></script><script src="/ajd-store-photo-manager.js?v=20261026-gallery1" defer></script>
+</style><script>try{if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||navigator.userAgent.includes('AJD-Android-App'))document.documentElement.classList.add('ajd-installed')}catch(e){}</script><link rel="manifest" href="./admin.webmanifest"><link rel="apple-touch-icon" href="./admin-icon-192.png?v=20261024-logo2"><link rel="icon" sizes="192x192" type="image/png" href="./admin-icon-192.png?v=20261024-logo2"><link rel="stylesheet" href="./ajd-admin-menu.css?v=20261025-header1"><link rel="stylesheet" href="./ajd-premium-admin.css?v=20261223-availability1"><link rel="stylesheet" href="./ajd-store-device-catalog.css"><link rel="stylesheet" href="./ajd-receipts.css?v=20261223-receipt1"><script src="./ajd-pdf-tools.js?v=20261223-receipt1" defer></script><script src="./ajd-invoice-fonts.js?v=20261223-receipt1" defer></script><script src="./ajd-order-receipt.js?v=20261223-1"></script><script src="./ajd-order-availability.js?v=20261228-1"></script><script src="./ajd-invoices.js?v=20261223-receipt1" defer></script><script src="./ajd-receipts.js?v=20261223-receipt1" defer></script><script src="./ajd-admin-menu.js?v=home1" defer></script><script src="./ajd-store-device-catalog.js" defer></script><link rel="stylesheet" href="/ajd-logo.css?v=20261026-home1"><link rel="stylesheet" href="/ajd-todo.css?v=20261024-todo1"><script src="/ajd-todo.js?v=20261025-header1" defer></script><script src="/ajd-pricing.js?v=20261026-1" defer></script><script src="/ajd-store-photo-manager.js?v=20261026-gallery1" defer></script>
 <!-- AJD opening animation: decorative and never blocks the page. -->
 <style>
 :root{--ajd-open-bg:#f1f7fa;--ajd-open-glow:#cde6ef;--ajd-open-accent:#287e9a;--ajd-open-ink:#173648;}
@@ -845,7 +845,7 @@ function recalculate(prefix){const t=totals(prefix);$(prefix+'TotalAmount').valu
  }if(prefix==='edit'){const status=$('editPaymentStatus').value;const paid=status==='paid_in_full'?t.total:status==='deposit_paid'?t.deposit:0;$('editPickupBalanceDisplay').textContent=money(Math.max(0,t.total-paid))}return t}
 function payment(job){const total=cents(job.amount),required=cents(job.deposit_amount),paid=job.payment_status==='paid_in_full'?total:job.payment_status==='deposit_paid'?Math.min(total,required):0;return{total,required,paid,balance:cents(Math.max(0,total-paid))}}
 async function handleCreateRepair(e){e.preventDefault();const t=recalculate('intake');const job=norm({id:shortId(),customer_name:$('intakeName').value.trim(),customer_phone:$('intakePhone').value.trim(),make_model:$('intakeDevice').value.trim(),issue:$('intakeIssue').value.trim(),repair_type:$('intakeRepairType').value,parts:t.parts,part_note:t.parts.map(p=>p.name).filter(Boolean).join(', '),part_cost:t.partCost,labor_cost:t.labor,discount:t.discount,amount:t.total,deposit_amount:t.deposit,payment_status:$('intakePaymentStatus').value,payment_info:'Zelle / Cash: '+shopPhone,status:'pending',created_at:new Date().toISOString()});await saveJob(job);$('intakeForm').reset();$('intakePartsList').innerHTML='';addPartRow('intake');percentage.intake={Discount:null,Deposit:null};highlight('intake','Discount');highlight('intake','Deposit');recalculate('intake');closeNewRepairForm();toast('Ticket '+job.id+' created')}
-function renderRepairs(){const q=($('repairSearchInput').value||'').toLowerCase(),filter=$('repairStatusFilter').value;const data=repairs.filter(r=>([r.customer_name,r.id,r.invoice_number,r.make_model,r.issue].some(v=>String(v||'').toLowerCase().includes(q)))&&!['picked_up','declined'].includes(r.status)&&(filter==='all'||r.status===filter));$('repairsContainer').innerHTML=data.length?data.map(r=>{const p=payment(r);return `<div class="dark-card p-4 sm:p-5 rounded-3xl space-y-3"><div class="flex justify-between items-start gap-2"><div><div class="flex gap-2 flex-wrap items-center"><h3 class="text-sm font-black">${esc(r.customer_name)}</h3><span class="text-[10px] font-mono font-black text-blue-500" title="Internal repair ticket: ${esc(r.id)}">${esc(receiptNumber(r)||"Awaiting invoice")}</span></div><p class="text-xs font-black text-blue-500">${esc(r.make_model)}</p></div><select class="field !w-auto" aria-label="Repair status" onchange="updateJobStatus('${esc(r.id)}',this.value)"><option value="pending" ${r.status==='pending'?'selected':''}>Checked In</option><option value="in-progress" ${r.status==='in-progress'?'selected':''}>In Repair</option><option value="completed" ${r.status==='completed'?'selected':''}>Ready Pickup</option><option value="picked_up">Picked Up → History</option><option value="declined">⊘ Repair Declined → History</option></select></div><p class="text-xs"><b>Issue:</b> ${esc(r.issue)}</p><div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-50 dark:bg-slate-950 p-3 rounded-2xl text-xs"><div><span class="mini uppercase">Total</span><p class="font-black">${money(p.total)}</p></div><div><span class="mini uppercase">Required Deposit</span><p class="font-black text-blue-500">${money(p.required)}</p></div><div><span class="mini uppercase">Payment</span><select class="field !p-1" aria-label="Payment status" onchange="updatePaymentStatus('${esc(r.id)}',this.value)"><option value="unpaid" ${r.payment_status==='unpaid'?'selected':''}>Unpaid</option><option value="deposit_paid" ${r.payment_status==='deposit_paid'?'selected':''}>Deposit Paid</option><option value="paid_in_full" ${r.payment_status==='paid_in_full'?'selected':''}>Paid in Full</option></select></div><div><span class="mini uppercase">Balance</span><p class="font-black ${p.balance?'text-rose-500':'text-emerald-500'}">${money(p.balance)}</p></div></div><div class="flex gap-2 flex-wrap border-t border-slate-700/20 pt-3"><button type="button" class="btn bg-blue-600 text-white" data-repair-document="invoice" onclick="openInvoiceModal('${esc(r.id)}','invoice')">Invoice</button><button type="button" class="btn bg-slate-200 dark:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed" data-repair-document="receipt" onclick="openInvoiceModal('${esc(r.id)}','receipt')" ${p.paid>0?'':'disabled title="Record a deposit or full payment to issue a receipt"'}>Receipt</button><button class="btn bg-slate-200 dark:bg-slate-800" onclick="openEditModal('${esc(r.id)}')">Edit</button><button type="button" class="btn bg-blue-600 text-white" onclick="AJDStorePhotoManager.open('${esc(p.id)}')">📷 Manage Photos</button><button class="btn text-rose-500 ml-auto" onclick="deleteRepair('${esc(r.id)}')">Delete</button></div></div>`}).join(''):'<div class="dark-card p-8 rounded-3xl text-center text-xs">No repair tickets found.</div>';updateMetricsSummary()}
+function renderRepairs(){const q=($('repairSearchInput').value||'').toLowerCase(),filter=$('repairStatusFilter').value;const data=repairs.filter(r=>([r.customer_name,r.id,r.invoice_number,r.make_model,r.issue].some(v=>String(v||'').toLowerCase().includes(q)))&&!['picked_up','declined'].includes(r.status)&&(filter==='all'||r.status===filter));$('repairsContainer').innerHTML=data.length?data.map(r=>{const p=payment(r);return `<div class="dark-card p-4 sm:p-5 rounded-3xl space-y-3" data-repair-id="${esc(r.id)}"><div class="flex justify-between items-start gap-2"><div><div class="flex gap-2 flex-wrap items-center"><h3 class="text-sm font-black">${esc(r.customer_name)}</h3><span class="text-[10px] font-mono font-black text-blue-500" title="Internal repair ticket: ${esc(r.id)}">${esc(receiptNumber(r)||"Awaiting invoice")}</span></div><p class="text-xs font-black text-blue-500">${esc(r.make_model)}</p></div><select class="field !w-auto" aria-label="Repair status" onchange="updateJobStatus('${esc(r.id)}',this.value)"><option value="pending" ${r.status==='pending'?'selected':''}>Checked In</option><option value="in-progress" ${r.status==='in-progress'?'selected':''}>In Repair</option><option value="completed" ${r.status==='completed'?'selected':''}>Ready Pickup</option><option value="picked_up">Picked Up → History</option><option value="declined">⊘ Repair Declined → History</option></select></div><p class="text-xs"><b>Issue:</b> ${esc(r.issue)}</p><div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-50 dark:bg-slate-950 p-3 rounded-2xl text-xs"><div><span class="mini uppercase">Total</span><p class="font-black">${money(p.total)}</p></div><div><span class="mini uppercase">Required Deposit</span><p class="font-black text-blue-500">${money(p.required)}</p></div><div><span class="mini uppercase">Payment</span><select class="field !p-1" aria-label="Payment status" onchange="updatePaymentStatus('${esc(r.id)}',this.value)"><option value="unpaid" ${r.payment_status==='unpaid'?'selected':''}>Unpaid</option><option value="deposit_paid" ${r.payment_status==='deposit_paid'?'selected':''}>Deposit Paid</option><option value="paid_in_full" ${r.payment_status==='paid_in_full'?'selected':''}>Paid in Full</option></select></div><div><span class="mini uppercase">Balance</span><p class="font-black ${p.balance?'text-rose-500':'text-emerald-500'}">${money(p.balance)}</p></div></div><div class="flex gap-2 flex-wrap border-t border-slate-700/20 pt-3"><button type="button" class="btn bg-slate-200 dark:bg-slate-800" onclick="AJDRepairView.open('${esc(r.id)}')" aria-label="View repair for ${esc(r.customer_name)}">View</button><button type="button" class="btn bg-blue-600 text-white" data-repair-document="invoice" onclick="openInvoiceModal('${esc(r.id)}','invoice')">Invoice</button><button type="button" class="btn bg-slate-200 dark:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed" data-repair-document="receipt" onclick="openInvoiceModal('${esc(r.id)}','receipt')" ${p.paid>0?'':'disabled title="Record a deposit or full payment to issue a receipt"'}>Receipt</button><button class="btn bg-slate-200 dark:bg-slate-800" onclick="openEditModal('${esc(r.id)}')">Edit</button><button class="btn text-rose-500 ml-auto" onclick="deleteRepair('${esc(r.id)}')">Delete</button></div></div>`}).join(''):'<div class="dark-card p-8 rounded-3xl text-center text-xs">No repair tickets found.</div>';updateMetricsSummary()}
 function updateMetricsSummary(){
  let total=0,deposits=0,unpaid=0,active=0;
  repairs.forEach(r=>{
@@ -874,23 +874,38 @@ async function updateJobStatus(id,status){
  if(status==='declined'&&r.status!=='declined'&&!await confirmRepairDecline()){renderRepairs();return false}
  if(status==='picked_up'&&!confirm('Confirm customer collected this device? It will move to Repair History.')){renderRepairs();return false}
  if(!isCloudAdmin)return false;
- await saveJob({...r,status,picked_up_at:status==='picked_up'?new Date().toISOString():null});
+ // The database keeps the same note, so another device reopens to the same step.
+ const leaving=['picked_up','declined'].includes(status)&&!['picked_up','declined'].includes(r.status);
+ await saveJob({...r,status,reopen_status:leaving?r.status:r.reopen_status,picked_up_at:status==='picked_up'?new Date().toISOString():null});
  renderHistory();
  if(status==='declined')toast('Repair declined. Saved in Repair History; reopen it anytime.');
  return true;
 }
 async function reopenRepair(id){
- const r=repairs.find(job=>job.id===id);
- if(!r||!['declined','picked_up'].includes(r.status))return;
- const next=r.status==='declined'?'pending':'completed';
- if(await updateJobStatus(id,next)){
-  $('repairSearchInput').value='';$('repairStatusFilter').value='all';
-  window.switchTab('repairs');renderRepairs();
-  toast(next==='pending'?'Repair reopened — Checked In. Original ticket, quote and payments kept.':'Repair reopened — Ready for Pickup.');
+ if(!isCloudAdmin){toast('Sign in to update this repair.');return}
+ // Start from the saved ticket. An older copy on this device must not replace newer parts, prices or payments.
+ if(!pendingRepairs.some(op=>op.id===id)){
+  try{
+   const {data,error}=await sb.from('repairs').select('*').eq('id',id).maybeSingle();
+   if(error)throw error;
+   const i=repairs.findIndex(job=>job.id===id);
+   if(data&&i>=0){repairs[i]=norm(data);saveLocal()}
+  }catch(error){toast('Could not load the saved ticket, so it was not reopened. Check your connection and try again.');console.warn('Reopen failed',error);return}
  }
+ const r=repairs.find(job=>job.id===id);
+ if(!r)return;
+ const closed=['declined','picked_up'].includes(r.status),next=AJDRepairView.reopenStep(r);
+ if(closed&&!await updateJobStatus(id,next))return;
+ $('repairSearchInput').value='';$('repairStatusFilter').value='all';
+ window.switchTab('repairs');renderRepairs();renderHistory();
+ const card=[...$('repairsContainer').querySelectorAll('[data-repair-id]')].find(node=>node.dataset.repairId===id);
+ if(card){card.tabIndex=-1;card.scrollIntoView({block:'start'});card.focus({preventScroll:true})}
+ toast(closed?'Repair reopened at '+({pending:'Checked In','in-progress':'In Repair',completed:'Ready for Pickup'})[next]+' with everything saved on it.':'This repair is already open.');
 }
 async function updatePaymentStatus(id,status){const r=repairs.find(r=>r.id===id);if(r){r.payment_status=status;await saveJob(r)}}
-function openEditModal(id){const r=repairs.find(r=>r.id===id);if(!r)return;$('editRepairId').value=r.id;$('editTicketBadge').textContent=receiptNumber(r)||r.id;[['editCustomerName',r.customer_name],['editCustomerPhone',r.customer_phone],['editMakeModel',r.make_model],['editIssue',r.issue],['editLaborCost',r.labor_cost],['editDiscount',r.discount],['editDepositAmount',r.deposit_amount],['editPaymentStatus',r.payment_status]].forEach(([id,v])=>$(id).value=v??'');$('editRepairType').value=r.repair_type||'';$('editPartsList').innerHTML='';(r.parts?.length?r.parts:[{name:r.part_note||'',cost:r.part_cost||0}]).forEach(p=>addPartRow('edit',p));percentage.edit={Discount:null,Deposit:null};highlight('edit','Discount');highlight('edit','Deposit');recalculate('edit');$('editRepairModal').classList.remove('hidden')}
+function openEditModal(id){const r=repairs.find(r=>r.id===id);if(!r)return;$('editRepairId').value=r.id;$('editTicketBadge').textContent=receiptNumber(r)||r.id;[['editCustomerName',r.customer_name],['editCustomerPhone',r.customer_phone],['editMakeModel',r.make_model],['editIssue',r.issue],['editLaborCost',r.labor_cost],['editDiscount',r.discount],['editDepositAmount',r.deposit_amount],['editPaymentStatus',r.payment_status]].forEach(([id,v])=>$(id).value=v??'');setEditRepairType(r.repair_type||'');$('editPartsList').innerHTML='';(r.parts?.length?r.parts:[{name:r.part_note||'',cost:r.part_cost||0}]).forEach(p=>addPartRow('edit',p));percentage.edit={Discount:null,Deposit:null};highlight('edit','Discount');highlight('edit','Deposit');recalculate('edit');$('editRepairModal').classList.remove('hidden')}
+// Repair types live on each device. Keep one this device does not know, or saving the ticket would erase it.
+function setEditRepairType(id){const el=$('editRepairType');el.querySelector('[data-saved-type]')?.remove();if(id&&!presets.some(p=>p.id===id)){const option=new Option('Saved repair type',id);option.dataset.savedType='';el.add(option)}el.value=id}
 function closeEditModal(){$('editRepairModal').classList.add('hidden')}
 async function handleUpdateRepair(e){e.preventDefault();const id=$('editRepairId').value,r=repairs.find(r=>r.id===id);if(!r)return;const t=recalculate('edit');Object.assign(r,{customer_name:$('editCustomerName').value.trim(),customer_phone:$('editCustomerPhone').value.trim(),make_model:$('editMakeModel').value.trim(),issue:$('editIssue').value.trim(),repair_type:$('editRepairType').value,parts:t.parts,part_note:t.parts.map(p=>p.name).filter(Boolean).join(', '),part_cost:t.partCost,labor_cost:t.labor,discount:t.discount,amount:t.total,deposit_amount:t.deposit,payment_status:$('editPaymentStatus').value});await saveJob(r);closeEditModal();toast('Ticket '+id+' updated')}
 async function deleteRepair(id){if(!confirm('Delete ticket '+id+'? A synchronized deletion cannot be undone.'))return;const wasQueuedInsert=pendingRepairs.some(op=>op.id===id&&op.kind==='insert');repairs=repairs.filter(r=>r.id!==id);saveLocal();renderRepairs();renderHistory();renderInvoicesList();if(wasQueuedInsert){pendingRepairs=pendingRepairs.filter(op=>op.id!==id);persistPendingRepairs();toast('Local-only ticket deleted');return}queueRepair({id,kind:'delete'});if(isCloudAdmin)await syncPendingRepairs();else toast('Ticket removed locally; cloud deletion queued until admin sign-in')}
@@ -907,7 +922,8 @@ function renderHistory(){
     <p class="mini">${declined?'Saved quote':'Total'}: ${money(p.total)} · Paid to date: ${money(p.paid)}</p>
    </div>
    <div class="flex flex-wrap gap-2">
-    <button type="button" class="btn bg-blue-600 text-white" data-history-action="edit" data-repair-id="${esc(r.id)}">View / Edit</button>
+    <button type="button" class="btn bg-blue-600 text-white" data-history-action="view" data-repair-id="${esc(r.id)}">View</button>
+    <button type="button" class="btn bg-slate-200 dark:bg-slate-800" data-history-action="edit" data-repair-id="${esc(r.id)}">Edit</button>
     <button type="button" class="btn bg-slate-200 dark:bg-slate-800" data-history-action="invoice" data-repair-id="${esc(r.id)}">Invoice</button>
     <button type="button" class="btn bg-slate-200 dark:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed" data-history-action="receipt" data-repair-id="${esc(r.id)}" ${p.paid>0?'':'disabled title="Record a deposit or full payment to issue a receipt"'}>Receipt</button>
     <button type="button" class="btn bg-emerald-600 text-white" data-history-action="reopen" data-repair-id="${esc(r.id)}">↶ Reopen Repair</button>
@@ -918,6 +934,7 @@ $('historyContainer').addEventListener('click',event=>{
  const action=event.target.closest('button[data-history-action]');if(!action)return;
  const id=action.dataset.repairId;
  if(action.dataset.historyAction==='reopen')void reopenRepair(id);
+ else if(action.dataset.historyAction==='view')AJDRepairView.open(id);
  else if(action.dataset.historyAction==='edit')openEditModal(id);
  else if(action.dataset.historyAction==='invoice')openInvoiceModal(id,'invoice');
  else if(action.dataset.historyAction==='receipt')openInvoiceModal(id);
@@ -964,10 +981,39 @@ function handleBackdropClick(e,id){if(e.target.id===id){if(id==='invoiceModal')c
 // Decided requests show Edit only. Edit offers the other decision, or a way back.
 const requestEditing=new Set();
 function toggleRequestEdit(id,render){if(!requestEditing.delete(id))requestEditing.add(id);window[render]()}
+function showRequestCard(id){
+ if($('viewStore').classList.contains('hidden'))switchTab('store');
+ const card=[...$('viewStore').querySelectorAll('[data-request-id]')].find(node=>node.dataset.requestId===id);
+ if(card){card.tabIndex=-1;card.scrollIntoView({block:'nearest'});card.focus({preventScroll:true})}
+}
+// Back to pending with the customer's details and the shop note untouched.
+const reopening=new Set();
+async function reopenRequest(kind,id){
+ if(!isCloudAdmin||!initSupabase()){toast('Cloud admin sign-in required');return}
+ const [list,render]={online:[onlineRepairRequests,renderOnlineRepairRequests],ticket:[purchaseRequests,renderPurchaseRequests],order:[storeOrders,renderStoreOrders]}[kind];
+ const request=list.find(r=>r.id===id);if(!request||request.status!=='declined'||reopening.has(id))return;
+ reopening.add(id);
+ try{
+  if(kind==='order'){
+   const {error}=await sb.rpc('ajd_reopen_store_request',{p_request_id:id});if(error)throw error;
+   storeOrderDrafts.delete(id);
+  }else{
+   const {data,error}=await sb.from(kind==='online'?'repair_requests':'purchase_requests').update({status:'pending',...(kind==='online'?{updated_at:new Date().toISOString()}:{})}).eq('id',id).eq('status','declined').select('id');
+   if(error)throw error;
+   if(!data?.length)throw Error('it was already updated on another device. Refresh the requests');
+  }
+  // A refresh may have replaced the list while this was saving.
+  const current={online:onlineRepairRequests,ticket:purchaseRequests,order:storeOrders}[kind].find(r=>r.id===id)||request;
+  current.status='pending';requestEditing.delete(id);
+  if(kind==='ticket')localStorage.setItem('ajd_purchase_requests',JSON.stringify(purchaseRequests));
+  render();showRequestCard(id);toast('Request reopened with its details and notes.');
+ }catch(error){setCloudMessage('Request was not reopened: '+error.message,true);toast('Could not reopen: '+error.message)}
+ finally{reopening.delete(id)}
+}
 function requestDecisionButtons(r,render,approve,decline,approveLabel){
  const id=esc(r.id),pending=r.status==='pending',name=esc(r.customerName||r.customer_name||'customer');
  const button=(color,action,label)=>`<button type="button" class="btn ${color}" onclick="${action}">${label}</button>`;
- if(!pending&&!requestEditing.has(r.id))return `<button type="button" class="btn bg-slate-200 dark:bg-slate-800" onclick="toggleRequestEdit('${id}','${render}')" aria-label="Edit decision for ${name}">Edit</button> `;
+ if(!pending&&!requestEditing.has(r.id))return `<button type="button" class="btn bg-slate-200 dark:bg-slate-800" onclick="toggleRequestEdit('${id}','${render}')" aria-label="Edit decision for ${name}">Edit</button> ${r.status==='declined'?`<button type="button" class="btn bg-slate-200 dark:bg-slate-800" onclick="reopenRequest('${render==='renderPurchaseRequests'?'ticket':'online'}','${id}')" aria-label="Reopen request from ${name}">Reopen Request</button> `:''}`;
  return `<div class="flex gap-2 flex-wrap">${r.status!=='approved'?button('bg-emerald-600 text-white',`${approve}('${id}')`,approveLabel):''}${r.status!=='declined'?button('bg-rose-600 text-white',`${decline}('${id}')`,'Decline'):''}${pending?'':button('bg-slate-200 dark:bg-slate-800',`toggleRequestEdit('${id}','${render}')`,'Cancel')}</div>`;
 }
 const approveOnlineRepairRequest=id=>decideOnlineRepairRequest(id,'approved'),declineOnlineRepairRequest=id=>decideOnlineRepairRequest(id,'declined');
@@ -988,7 +1034,7 @@ async function fetchOnlineRepairRequests(){
 function renderOnlineRepairRequests(){
  updateRequestBadge();
  const el=$('onlineRepairRequestsList');
- el.innerHTML=onlineRepairRequests.length?onlineRepairRequests.map(r=>`<div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-3 space-y-2 text-xs" data-request-id="${esc(r.id)}"><div class="flex flex-wrap items-center justify-between gap-2"><b class="text-blue-500">${esc(r.reference_code)}</b><span class="mini">${esc(r.status)} · ${esc(new Date(r.created_at).toLocaleDateString())}</span></div><b>${esc(r.customer_name)}</b><p class="mini">${esc(r.make_model)} · ${esc(r.contact_preference)}</p>${r.customer_phone?`<p>📞 ${esc(r.customer_phone)}</p>`:''}${r.customer_email?`<p>✉️ ${esc(r.customer_email)}</p>`:''}<p>${esc(r.issue)}</p>${r.shop_note?`<p class="text-blue-500">Shop note: ${esc(r.shop_note)}</p>`:''}${requestDecisionButtons(r,'renderOnlineRepairRequests','approveOnlineRepairRequest','declineOnlineRepairRequest','Approve & Prepare Check-In')}${r.status==='approved'?`<button class="btn bg-blue-600 text-white" onclick="fillCheckinFromOnlineRequest('${r.id}')">📝 Open Check-In</button>`:''}</div>`).join(''):'<p class="mini">No online repair requests yet.</p>';
+ el.innerHTML=onlineRepairRequests.length?onlineRepairRequests.map(r=>`<div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-3 space-y-2 text-xs" data-request-id="${esc(r.id)}"><div class="flex flex-wrap items-center justify-between gap-2"><b class="text-blue-500">${esc(r.reference_code)}</b><span class="mini">${esc(r.status)} · ${esc(new Date(r.created_at).toLocaleDateString())}</span></div><b>${esc(r.customer_name)}</b><p class="mini">${esc(r.make_model)} · ${esc(r.contact_preference)}</p>${r.customer_phone?`<p>📞 ${esc(r.customer_phone)}</p>`:''}${r.customer_email?`<p>✉️ ${esc(r.customer_email)}</p>`:''}<p>${esc(r.issue)}</p>${r.shop_note?`<p class="text-blue-500">Shop note: ${esc(r.shop_note)}</p>`:''}${requestDecisionButtons(r,'renderOnlineRepairRequests','approveOnlineRepairRequest','declineOnlineRepairRequest','Approve & Prepare Check-In')}${r.status==='approved'?`<button class="btn bg-blue-600 text-white" onclick="fillCheckinFromOnlineRequest('${r.id}')">${AJDRepairView.ticketFor(r,repairs)?'View Ticket':'Open Check-In'}</button>`:''}</div>`).join(''):'<p class="mini">No online repair requests yet.</p>';
 }
 async function decideOnlineRepairRequest(id,decision){
  if(!isCloudAdmin){toast('Cloud admin sign-in required');return}
@@ -1001,11 +1047,13 @@ async function decideOnlineRepairRequest(id,decision){
    if(!data?.length)throw Error('Request was already updated by another administrator');
    requestEditing.delete(id);req.status=decision;req.shop_note=shopNote.slice(0,1000);
    renderOnlineRepairRequests();
-   if(decision==='approved'){fillCheckinFromOnlineRequest(id);toast('Approved. Review costs, then register the repair ticket.')}else toast('Request declined in cloud');
+   if(decision==='approved'){toast(AJDRepairView.ticketFor(req,repairs)?'Approved. This request already has a ticket.':'Approved. Review costs, then register the repair ticket.');fillCheckinFromOnlineRequest(id)}else toast('Request declined in cloud');
  }catch(err){setCloudMessage('Request decision not saved: '+err.message,true);toast('Could not update cloud request')}
 }
 function fillCheckinFromOnlineRequest(id){
  const r=onlineRepairRequests.find(x=>x.id===id);if(!r)return;
+ const ticket=AJDRepairView.ticketFor(r,repairs);
+ if(ticket){AJDRepairView.open(ticket.id);return}
  switchTab('repairs');
  openNewRepairForm();
  $('intakeName').value=r.customer_name||'';
@@ -1017,7 +1065,7 @@ function fillCheckinFromOnlineRequest(id){
 }
 async function updateRequest(req,changes){if(!isCloudAdmin){toast('Admin cloud login required to approve or decline requests');return false}try{const {data,error}=await sb.from('purchase_requests').update(changes).eq('id',req.id).select('id');if(error)throw error;if(!data?.length)throw Error('Request not present in cloud');Object.assign(req,changes);requestEditing.delete(req.id);localStorage.setItem('ajd_purchase_requests',JSON.stringify(purchaseRequests));renderPurchaseRequests();return true}catch(e){setCloudMessage('Request update failed: '+e.message,true);toast('Approval was not saved to cloud');return false}}
 async function approveRequestPrompt(id){const req=purchaseRequests.find(r=>r.id===id);if(!req||(req.status!=='pending'&&!requestEditing.has(id)))return;const note=prompt('Optional approval note:','Parts in stock! Bring device in today.');if(note===null)return;if(!await updateRequest(req,{status:'approved',shop_note:note}))return;const existing=repairs.find(x=>x.customer_name===req.customerName&&x.customer_phone===req.customerPhone&&x.make_model===req.itemTitle&&x.issue===(req.notes||'Online Request'));if(existing){toast('Approved. Ticket '+existing.id+' already exists');return}const job=norm({id:shortId(),customer_name:req.customerName,customer_phone:req.customerPhone,make_model:req.itemTitle,issue:req.notes||'Online Request',status:'pending',amount:0});await saveJob(job);toast('Approved; created ticket '+job.id)}
-async function declineRequestPrompt(id){const req=purchaseRequests.find(r=>r.id===id);if(!req||(req.status!=='pending'&&!requestEditing.has(id)))return;const note=prompt('Reason for declining:','Parts backordered / Unrepairable.');if(note===null)return;if(await updateRequest(req,{status:'declined',shop_note:note}))toast('Request declined')}
+async function declineRequestPrompt(id){const req=purchaseRequests.find(r=>r.id===id);if(!req||(req.status!=='pending'&&!requestEditing.has(id)))return;const note=prompt('Reason for declining:',req.shop_note||'Parts backordered / Unrepairable.');if(note===null)return;if(await updateRequest(req,{status:'declined',shop_note:note}))toast('Request declined')}
 function toast(msg){const e=document.createElement('div');e.className='px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-xl';e.textContent=msg;$('toastContainer').appendChild(e);setTimeout(()=>e.remove(),3500)}
 function exportBackup(){const blob=new Blob([JSON.stringify({version:2,exported_at:new Date().toISOString(),repairs,purchaseRequests,presets,shopPhone,shopEmail},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='AJD_Backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 async function importBackup(e){const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data.repairs))throw Error('Not a valid AJD backup');if(!confirm('Import '+data.repairs.length+' repair tickets? Existing tickets with matching IDs will be replaced locally.'))return;const map=new Map(repairs.map(r=>[r.id,r]));data.repairs.map(norm).forEach(r=>map.set(r.id,r));repairs=[...map.values()];saveLocal();if(Array.isArray(data.presets)){presets=data.presets;localStorage.setItem('ajd_labor_presets_v2',JSON.stringify(presets));renderLaborPresets()}if(Array.isArray(data.purchaseRequests)){const reqmap=new Map(purchaseRequests.map(r=>[r.id,r]));data.purchaseRequests.forEach(r=>reqmap.set(r.id,r));purchaseRequests=[...reqmap.values()];localStorage.setItem('ajd_purchase_requests',JSON.stringify(purchaseRequests))}renderRepairs();renderPurchaseRequests();toast('Backup imported locally; cloud not overwritten')}catch(err){alert('Could not import backup: '+err.message)}finally{e.target.value=''}}
@@ -1427,7 +1475,7 @@ function renderPurchaseHistory(){
  let root=$('purchaseOrderHistory');
  if(!root){root=document.createElement('div');root.id='purchaseOrderHistory';root.className='dark-card p-5 rounded-3xl space-y-3';$('viewHistory').append(root);}
  const declined=storeOrders.filter(o=>o.status==='declined');
- root.innerHTML='<h3 class="font-black">Declined Purchase Requests</h3>'+ (declined.length?declined.map(o=>'<article class="dark-card p-4 rounded-2xl"><strong>'+esc(o.customer_name)+'</strong><p>'+esc(o.item_title)+' · Declined</p><p class="mini">'+esc(new Date(o.created_at).toLocaleString())+'</p><p>'+esc(o.shop_note||'')+'</p><button type="button" class="btn bg-slate-200 dark:bg-slate-800 mt-2" onclick="editStoreOrder(\''+esc(o.id)+'\')" aria-label="Edit decision for '+esc(o.customer_name)+'">Edit</button></article>').join(''):'<p class="mini">No declined purchases.</p>');
+ root.innerHTML='<h3 class="font-black">Declined Purchase Requests</h3>'+ (declined.length?declined.map(o=>'<article class="dark-card p-4 rounded-2xl"><strong>'+esc(o.customer_name)+'</strong><p>'+esc(o.item_title)+' · Declined</p><p class="mini">'+esc(new Date(o.created_at).toLocaleString())+'</p><p>'+esc(o.shop_note||'')+'</p><button type="button" class="btn bg-slate-200 dark:bg-slate-800 mt-2" onclick="editStoreOrder(\''+esc(o.id)+'\')" aria-label="Edit decision for '+esc(o.customer_name)+'">Edit</button> <button type="button" class="btn bg-slate-200 dark:bg-slate-800 mt-2" onclick="reopenRequest(\'order\',\''+esc(o.id)+'\')" aria-label="Reopen request from '+esc(o.customer_name)+'">Reopen Request</button></article>').join(''):'<p class="mini">No declined purchases.</p>');
 }
 // The saved invoice and payment of an approved order, matched to the items that are still available.
 async function loadOrderInvoice(id){
@@ -1528,5 +1576,5 @@ async function installAdminApp(){
  showAdminInstallHelp(iphone?'Open this page in Safari, tap Share, then Add to Home Screen, then Add.':'Open your browser menu and select Install app or Add to Home Screen. Try Chrome or Edge over HTTPS if you do not see the option.');
 }
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(e=>console.warn('Install support unavailable',e)));
-</script><link rel="stylesheet" href="/ajd-home.css?v=20261224-1"><script src="/ajd-home.js?v=20261224-1" defer></script><link rel="stylesheet" href="/ajd-visitors.css?v=20261222-1"><script src="/ajd-visitors.js?v=20261222-1" defer></script></body></html>
+</script><link rel="stylesheet" href="/ajd-repair-view.css?v=20261228-1"><script src="/ajd-repair-view.js?v=20261228-1" defer></script><link rel="stylesheet" href="/ajd-home.css?v=20261224-1"><script src="/ajd-home.js?v=20261224-1" defer></script><link rel="stylesheet" href="/ajd-visitors.css?v=20261222-1"><script src="/ajd-visitors.js?v=20261222-1" defer></script></body></html>
 
