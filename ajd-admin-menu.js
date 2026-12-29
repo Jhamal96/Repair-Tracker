@@ -1,4 +1,9 @@
 /* AJD's Wireless Repairs • unified admin drawer, no extra dependencies */
+// The AJD Android app up to 1.1 returns nothing from a picker that allows several files, so every
+// photo or PDF chosen there was lost. Ask that app for one file at a time.
+if(/AJD-Android-App\/1\.[01]\./.test(navigator.userAgent))document.addEventListener('click',event=>{
+  if(event.target instanceof HTMLInputElement&&event.target.type==='file')event.target.multiple=false;
+},true);
 (function(){
   'use strict';
   const isMain=Boolean(document.getElementById('tabBtnHome'));
