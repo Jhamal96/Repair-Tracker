@@ -89,7 +89,7 @@ function announce(status){
 function describe({state,percent,message}){
  if(state==='downloading')return percent?'Downloading, '+percent+'% done':'Starting the download';
  if(state==='permission')return 'Android needs your permission first. Turn on “Allow from this source”, then come back here.';
- if(state==='installing')return app.id==='win32'?'Installing. The app will close and open again.':'Android will ask you to confirm. Tap Update, then open the app again.';
+ if(state==='installing')return app.id==='win32'?'Installing. The app will close and open again.':'Android will ask you to confirm. When it finishes, tap Open.';
  return message||'The update did not install. Try again.';
 }
 function install(){

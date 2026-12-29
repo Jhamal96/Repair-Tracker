@@ -134,16 +134,19 @@ final class AppUpdater {
     }
 
     // Android repeats these checks, but only says "App not installed" when one fails.
+    @SuppressWarnings("deprecation")
     private void check(File apk) throws UpdateException, PackageManager.NameNotFoundException {
         PackageManager manager = activity.getPackageManager();
-        PackageInfo update = manager.getPackageArchiveInfo(apk.getPath(), signingFlag());
+        // The replacement flag, GET_SIGNING_CERTIFICATES, finds no signature in a file on Android 9.
+        int signingFlag = PackageManager.GET_SIGNATURES;
+        PackageInfo update = manager.getPackageArchiveInfo(apk.getPath(), signingFlag);
         if (update == null || !activity.getPackageName().equals(update.packageName)) {
             throw new UpdateException("The downloaded file is not a valid update. Try again in a few minutes.");
         }
         if (update.versionCode <= BuildConfig.VERSION_CODE) {
             throw new UpdateException("This is already the newest version.");
         }
-        Set<Signature> current = signatures(manager.getPackageInfo(activity.getPackageName(), signingFlag()));
+        Set<Signature> current = signatures(manager.getPackageInfo(activity.getPackageName(), signingFlag));
         Set<Signature> next = signatures(update);
         // Some Android versions cannot read the signature of a file. Their installer still checks it.
         if (!next.isEmpty() && !next.equals(current)) {
@@ -152,18 +155,8 @@ final class AppUpdater {
         }
     }
 
-    @SuppressWarnings("deprecation")
-    private static int signingFlag() {
-        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
-                ? PackageManager.GET_SIGNING_CERTIFICATES : PackageManager.GET_SIGNATURES;
-    }
-
-    @SuppressWarnings("deprecation")
     private static Set<Signature> signatures(PackageInfo info) {
-        Signature[] found = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
-                ? (info.signingInfo == null ? null : info.signingInfo.getApkContentsSigners())
-                : info.signatures;
-        return found == null ? new HashSet<>() : new HashSet<>(Arrays.asList(found));
+        return info.signatures == null ? new HashSet<>() : new HashSet<>(Arrays.asList(info.signatures));
     }
 
     private boolean mayInstall() {
@@ -182,7 +175,9 @@ final class AppUpdater {
             Uri uri = FileProvider.getUriForFile(activity, activity.getPackageName() + ".files", ready);
             Intent installer = new Intent(Intent.ACTION_VIEW);
             installer.setDataAndType(uri, "application/vnd.android.package-archive");
-            installer.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            // Its own task, because Android closes this app during the update and would close the
+            // installer with it, before the person can tap Open.
+            installer.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
             activity.startActivity(installer);
             report("installing", 100, "");
         } catch (ActivityNotFoundException error) {
