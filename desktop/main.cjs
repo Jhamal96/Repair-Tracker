@@ -13,7 +13,7 @@ function allowHostedURL(raw) {
 function openSafeExternal(raw) {
   try {
     const u = new URL(raw);
-    if (u.protocol === "https:" || u.protocol === "mailto:" || u.protocol === "tel:") {
+    if (u.protocol === "https:" || u.protocol === "mailto:" || u.protocol === "tel:" || u.protocol === "sms:") {
       shell.openExternal(u.href).catch(() => {});
     }
   } catch (_) {}

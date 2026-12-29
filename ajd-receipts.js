@@ -13,6 +13,7 @@ let current=null;
 let currentPayment=null;
 let currentConfig={};
 let currentKind='receipt';
+let currentShare=null; // the customer, amounts and wording for the share prompt
 let currentFile=null; // resolves to the PDF, prepared on open so sharing starts inside the tap
 const androidApp=()=>navigator.userAgent.includes('AJD-Android-App');
 function receiptMessage(message){const info=$('receiptReadyMessage');if(info)info.textContent=message}
@@ -40,6 +41,7 @@ function openOrder(order,details,config={}){
  $('receiptPrintButton').textContent='Print';$('receiptPrintButton').title='Print this receipt';
  $('receiptPdfButton').textContent='Download PDF';
  receiptMessage('Prints on 80mm receipt paper. Share sends the same receipt as a PDF.');
+ currentShare={kind:'receipt',number:data.number,customer:data.customer,phone:data.customerPhone,total:data.total/100,paid:data.paid/100,balance:data.balance/100,shopPhone:data.phone};
  prepare(()=>({bytes:window.AJDPdfTools.pdfBytes(window.AJDOrderReceipt.rows(data)),name:'AJD-Receipt-'+data.number+'.pdf'}));
  $('invoiceModal').classList.remove('hidden');$('receiptPrintButton').focus({preventScroll:true});
 }
@@ -53,6 +55,7 @@ function open(job,payment,config={}){
  const r=payment||{total:0,required:0,paid:0,balance:0};
  currentKind=config.document==='invoice'||!(Number(r.paid)>0)?'invoice':'receipt';
  const invoice=currentKind==='invoice';setPage(currentKind);
+ currentShare={kind:currentKind,number:num,customer:job.customer_name,phone:job.customer_phone,what:job.make_model||'device',total:Number(r.total)||0,paid:Number(r.paid)||0,balance:Number(r.balance)||0,declined:job.status==='declined',trackable:job.status!=='picked_up',shopPhone:config.phone};
  prepare(()=>invoice?window.AJDInvoices.file(job,payment,config):window.AJDPdfTools.receiptFile(job,payment,config));
  $('invoiceModal').dataset.document=currentKind;
  $('invoiceModalTitle').textContent=invoice?'Customer invoice':'Payment receipt';
@@ -123,7 +126,8 @@ function open(job,payment,config={}){
  $('receiptPrintButton').focus({preventScroll:true});
 }
 function close(){
- $('invoiceModal').classList.add('hidden');current=null;currentPayment=null;currentConfig={};currentFile=null;pageSetup.remove();
+ window.AJDShareText?.close();
+ $('invoiceModal').classList.add('hidden');current=null;currentPayment=null;currentConfig={};currentFile=null;currentShare=null;pageSetup.remove();
  currentKind='receipt';
  if(returnFocus&&document.contains(returnFocus))returnFocus.focus({preventScroll:true});
  returnFocus=null;
@@ -161,24 +165,31 @@ function print(){
    if(text)text.textContent='Printing is unavailable in this browser. Use Download PDF and print the saved file instead.';
  }
 }
-async function exportPDF(action){
+async function exportPDF(action,text='',phone=''){
  if(!current)return;
  const job=current,kind=currentKind,button=$(action==='share'?'receiptShareButton':'receiptPdfButton');
- const say=message=>{if(current===job)receiptMessage(message)};
+ let said='',done=false;
+ const say=message=>{said=message;if(current===job)receiptMessage(message)};
  try{
-   if(androidApp()&&!window.AJDNativePrint?.savePdf){print();return}
+   if(androidApp()&&!window.AJDNativePrint?.savePdf){print();return {done:true}}
    button.disabled=true;
    const file=await currentFile;
-   const result=action==='share'?await window.AJDPdfTools.share(file):window.AJDPdfTools.save(file.bytes,file.name);
+   const result=action==='share'?await window.AJDPdfTools.share(file,text,phone):window.AJDPdfTools.save(file.bytes,file.name);
+   done=result.kind==='shared';
    if(result.kind==='shared')say('Your '+kind+' was handed to the app you chose.');
    else if(result.kind==='android')say('Choose where to save your '+kind+(action==='share'?', then share the saved file.':'.'));
    else if(result.kind==='download')say(action==='share'?'This browser can’t share files, so the PDF was downloaded. Attach it to a message or email.':'Your '+kind+' PDF download has started.');
  }catch(err){
    console.warn('Receipt PDF export failed:',err);
-   say(err.name==='NotAllowedError'?'The share sheet was blocked. Tap Share again.':'Could not create the PDF: '+err.message);
+   say(err.name==='NotAllowedError'?'The share sheet was blocked. Tap Share PDF again.':'Could not create the PDF: '+err.message);
  }finally{button.disabled=false}
+ return {done,message:said};
 }
-const downloadPDF=()=>exportPDF('save'),share=()=>exportPDF('share');
+const downloadPDF=()=>exportPDF('save'),sharePDF=(text,phone)=>exportPDF('share',text,phone);
+function share(){
+ if(!current)return;
+ if(window.AJDShareText)window.AJDShareText.open(currentShare,sharePDF);else sharePDF();
+}
 function printDocument(controls=false){
  if(!current)return '';
  const sheet=$('invoicePrintSheet');
@@ -220,7 +231,7 @@ function copyNumber(){
  const value=invoiceNo(current);if(!value)return;
  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(value).catch(()=>{});
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('invoiceModal')?.classList.contains('hidden'))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!window.AJDShareText?.isOpen()&&!$('invoiceModal')?.classList.contains('hidden'))close()});
 window.addEventListener('ajd-receipt-native-status',event=>{if(current&&typeof event.detail?.message==='string')receiptMessage(currentKind==='invoice'?event.detail.message.replace(/receipt/gi,word=>word[0]==='R'?'Invoice':'invoice'):event.detail.message)});
 window.AJDReceipts={open,openOrder,close,print,downloadPDF,share,printView,printDocument,copyNumber,invoiceNo};
 })();

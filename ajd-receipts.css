@@ -99,3 +99,33 @@
 #purchaseReceiptDialog [data-preview] :is(th,td){text-align:left;padding:8px 6px;border-bottom:1px solid #ddd}
 #purchaseReceiptDialog [data-preview] :is(th,td):last-child,#purchaseReceiptDialog [data-preview] .totals{text-align:right}
 #purchaseReceiptDialog [data-preview] .totals h2{font-weight:700}
+
+/* Share prompt: the same dialog, fields and buttons as the repair quick view. */
+#shareTextDialog{width:min(460px,calc(100% - 24px));max-width:none;max-height:min(92dvh,720px);margin:auto;padding:0;overflow:hidden;background:var(--surface);color:var(--ink);border:1px solid var(--edge);border-radius:21px;font-size:15px;line-height:1.45}
+#shareTextDialog::backdrop{background:rgba(5,12,25,.6)}
+#shareTextDialog form{display:flex;flex-direction:column;max-height:inherit;margin:0}
+#shareTextDialog header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px 12px}
+#shareTextDialog h2{margin:0;font-size:20px;font-weight:650;letter-spacing:-.025em;line-height:1.25}
+#shareTextDialog .st-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 20px 16px}
+#shareTextDialog label{display:block;margin:0 0 6px;font-size:14px;font-weight:600}
+#shareTextDialog :is(input,textarea){display:block;box-sizing:border-box;width:100%;min-height:46px;margin:0 0 16px;padding:10px 12px;border:1px solid var(--field-edge);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;font-size:16px}
+#shareTextDialog textarea{margin-bottom:10px;resize:vertical;field-sizing:content;min-height:150px}
+#shareTextDialog input[aria-invalid]{margin-bottom:6px;border-color:#b92039}
+#shareTextDialog p{margin:0;color:var(--muted);font-size:14px}
+#shareTextDialog .st-error:not(:empty){margin-bottom:14px;color:#b92039}
+.dark #shareTextDialog .st-error{color:#ff9fad}
+.dark #shareTextDialog input[aria-invalid]{border-color:#ff9fad}
+#shareTextDialog footer{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--edge)}
+#shareTextDialog button{flex:none;font-family:inherit;min-height:44px;padding:9px 16px;border:0;border-radius:16px;background:var(--chip);color:var(--blue);font-size:14px;font-weight:600;cursor:pointer;transition:transform .12s cubic-bezier(.23,1,.32,1)}
+#shareTextDialog footer button{flex:1 1 auto}
+#shareTextDialog footer .is-primary{flex-basis:100%;min-height:48px;background:#0963cb;color:#fff;font-size:16px}
+#shareTextDialog button:active{transform:scale(.97)}
+#shareTextDialog button:disabled{opacity:.52;cursor:not-allowed}
+#shareTextDialog :is(button,input,textarea):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#shareTextDialog footer p:empty{position:absolute}
+#shareTextDialog footer p:not(:empty){flex-basis:100%;margin-top:4px}
+@media(prefers-reduced-motion:no-preference){
+ #shareTextDialog[open]{animation:share-text-in .2s cubic-bezier(.23,1,.32,1)}
+ @keyframes share-text-in{from{opacity:0;transform:translateY(10px)}}
+}
+@media(prefers-reduced-motion:reduce){#shareTextDialog button{transition:none}#shareTextDialog button:active{transform:none}}
