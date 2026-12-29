@@ -2,24 +2,46 @@ plugins {
     id 'com.android.application'
 }
 
+def store = project.hasProperty('ajdStore')
+// Release builds pass the workflow run number, so every published build is newer than the last.
+def build = (project.findProperty('ajdBuild') ?: '0') as int
+def releases = 'https://github.com/Jhamal96/Repair-Tracker/releases/download'
+
 android {
     namespace 'org.ajdapp.wirelessrepairs'
     compileSdk 35
 
     defaultConfig {
-        applicationId (project.hasProperty('ajdStore') ? 'org.ajdapp.wirelessrepairs.store' : 'org.ajdapp.wirelessrepairs')
-        manifestPlaceholders = [appLabel: project.hasProperty('ajdStore') ? "AJD's Wireless Repairs Store" : 'AJD Wireless Repairs']
-        buildConfigField 'String', 'HOME_URL', project.hasProperty('ajdStore') ? '"https://repair.ajdapp.org/store"' : '"https://repair.ajdapp.org/"'
+        applicationId (store ? 'org.ajdapp.wirelessrepairs.store' : 'org.ajdapp.wirelessrepairs')
+        manifestPlaceholders = [appLabel: store ? "AJD's Wireless Repairs Store" : 'AJD Wireless Repairs']
+        buildConfigField 'String', 'HOME_URL', store ? '"https://repair.ajdapp.org/store"' : '"https://repair.ajdapp.org/"'
+        buildConfigField 'String', 'CHANNEL', store ? '"store"' : '"admin"'
+        buildConfigField 'String', 'UPDATE_URL', store
+                ? "\"${releases}/store-android-latest/AJD-Wireless-Repairs-Store.apk\""
+                : "\"${releases}/android-latest/AJD-Wireless-Repairs-Admin.apk\""
         minSdk 24
         targetSdk 35
-        versionCode 3
-        versionName '1.2.0'
+        versionCode 100 + build
+        versionName "1.3.${build}"
     }
 
     buildFeatures { buildConfig true }
 
+    // The key is never in the repository. The workflows read it from a GitHub secret.
+    signingConfigs {
+        if (System.getenv('AJD_KEYSTORE')) {
+            ajd {
+                storeFile file(System.getenv('AJD_KEYSTORE'))
+                storePassword 'ajd-signing'
+                keyAlias 'ajd'
+                keyPassword 'ajd-signing'
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig signingConfigs.findByName('ajd')
             minifyEnabled false
         }
     }

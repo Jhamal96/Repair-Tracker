@@ -17,8 +17,8 @@ The app opens the live admin dashboard, including the separate **Business Expens
 
 Visit [GitHub Actions: Build AJD Android APK](https://github.com/Jhamal96/Repair-Tracker/actions/workflows/android-apk.yml), choose **Run workflow**, select **main**, and follow the build. The APK appears under **Artifacts** on that run and at the permanent Releases URL once the build succeeds.
 
-## Note on updates and signing
+## Updates
 
-The workflow creates a **debug-signed test APK**. Because cloud build runners may generate new debug signing keys, some updates require uninstalling the previous version before installing a new build. Sign-in details stored inside the app can be lost during uninstall, but repair/finance records already saved in Supabase remain there. For seamless upgrades or Play Store releases, configure a persistent signed release keystore using GitHub Secrets.
+The app updates itself: tap **Update now** when it says a new version is ready, or open **Settings > App updates**. Versions 1.2.0 and older cannot be updated in place. Check Cloud Sync for anything waiting, uninstall the old app, then install the new one once.
 
 You need internet access to use the app.

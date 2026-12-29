@@ -15,9 +15,18 @@ Business Expenses and Planned Purchases pages from the main dashboard.
   workflow artifact after the build completes.
 
 Android may ask you to approve installation of apps from the browser/download
-app. Only install an APK you trust. Debug APKs are signed automatically with
-the build runner's debug key; repeat downloads may have a different key and
-require uninstalling an old APK before installing an updated one.
+app. Only install an APK you trust.
+
+## Updates
+- Every merge to `main` that changes `android/` builds and publishes a new
+  version (`1.3.<run number>`). Installed apps find it, show a notice, and
+  install it from the app. **Settings > App updates** checks on demand.
+- Edit `android/whats-new.md` to change the "What's new" text for a version.
+- Android only accepts an update signed with the same key as the installed app.
+  The key is the `ANDROID_SIGNING_KEY` repository secret (a base64 PKCS12 file).
+  Without it, or with a different key, the workflow stops and publishes nothing.
+  Losing the key means every phone has to reinstall once.
+- Versions 1.2.0 and older used a throwaway key, so they must be uninstalled first.
 
 ## Install button behavior
 - Inside the APK the install buttons are hidden via the `AJD-Android-App`
@@ -34,9 +43,6 @@ require uninstalling an old APK before installing an updated one.
 - Upload product photos through Android's document/photo picker.
 - Cloud-based Business Expenses and Planned Purchases.
 - An internet connection is required.
-- APK downloads are installable debug builds suitable for personal use. For
-  distributing updates without reinstalls, configure a persistent signing key
-  and release signing in a protected GitHub Actions environment.
 
 ## Build locally
 Install JDK 17, Android SDK platform 35, and Gradle 8.9:

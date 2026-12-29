@@ -13,7 +13,8 @@ This is the Windows and macOS wrapper for https://repair.ajdapp.org/. It **does 
 
 ## Notes
 
-- These are **unsigned test installers**. Code signing/notarization and an ongoing stable update plan are still required for wider distribution; do not disable system-wide device protections.
+- These are **unsigned test installers**. Code signing/notarization is still required for wider distribution; do not disable system-wide device protections.
+- Every merge to `main` that changes `desktop/` publishes a new version (`1.1.<run number>`), with the "What's new" text from `whats-new.md`. Windows installs it from inside the app. macOS only allows that for apps signed with an Apple developer certificate, so the Mac app opens the download instead. Version 1.0.0 has no updater and needs one manual install.
 - This private GitHub repository requires authorized GitHub account access to download release assets.
 - The app is a site shell. It requires connectivity to the hosted website. Local desktop Chromium session storage is separate from the web browser / Android APK, but cloud repair records remain shared through Supabase login.
 - The existing website's print/receipt features operate through Chromium printing. External navigation opens the system browser; the embedded Electron renderer has Node.js access disabled, context isolation and sandbox enabled.

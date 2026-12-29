@@ -1,0 +1,2 @@
+- On Windows, updates now install from inside the app. On a Mac, the app tells you when to download one.
+- Check for updates any time in Settings.
