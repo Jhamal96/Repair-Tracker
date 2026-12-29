@@ -1,6 +1,7 @@
 package org.ajdapp.wirelessrepairs;
 
 import android.app.Activity;
+import android.content.ClipData;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.Context;
@@ -27,6 +28,9 @@ import android.widget.FrameLayout;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 import android.util.Base64;
+import androidx.core.content.FileProvider;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.OutputStream;
 import java.io.IOException;
 import java.io.ByteArrayInputStream;
@@ -78,7 +82,7 @@ public class MainActivity extends Activity {
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
         settings.setSupportMultipleWindows(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        settings.setUserAgentString(settings.getUserAgentString() + " AJD-Android-App/1.1.0");
+        settings.setUserAgentString(settings.getUserAgentString() + " AJD-Android-App/1.2.0");
 
         // Keep printing inside the native app: Android WebView doesn't always
         // support JavaScript window.print() like Chrome does.
@@ -296,6 +300,69 @@ public class MainActivity extends Activity {
                     receiptStatus("No Android file picker is available. Use Print Receipt and choose Save as PDF.");
                     Toast.makeText(MainActivity.this,
                             "No app is available to save PDFs.", Toast.LENGTH_LONG).show();
+                }
+            });
+        }
+
+        // Opens the messaging app with the customer and message filled in.
+        // The admin reviews the text and sends it there.
+        @JavascriptInterface
+        public void sendText(String phone, String message) {
+            final String number = phone == null ? "" : phone.replaceAll("[^+0-9]", "");
+            final String body = message == null ? "" : message;
+            if (body.length() > 5_000) return;
+            runOnUiThread(() -> {
+                if (!isTrustedPage()) return;
+                Intent text = new Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:" + Uri.encode(number)));
+                text.putExtra("sms_body", body);
+                try {
+                    startActivity(text);
+                } catch (ActivityNotFoundException error) {
+                    Toast.makeText(MainActivity.this,
+                            "No messaging app is available.", Toast.LENGTH_LONG).show();
+                }
+            });
+        }
+
+        // Opens Android's share sheet with the PDF attached.
+        @JavascriptInterface
+        public void sharePdf(String base64, String requestedName, String message, String phone) {
+            if (base64 == null || base64.length() > 6_000_000 || base64.isEmpty()) return;
+            final String cleaned = (requestedName == null ? "" : requestedName)
+                    .replaceAll("[^A-Za-z0-9_-]", "_").replaceAll("_pdf$", "");
+            final String fileName = (cleaned.isEmpty() ? "AJD-Receipt" : cleaned) + ".pdf";
+            final String number = phone == null ? "" : phone.replaceAll("[^+0-9]", "");
+            runOnUiThread(() -> {
+                if (!isTrustedPage()) return;
+                try {
+                    // Only this folder is shareable. Drop customer PDFs older than a day.
+                    File folder = new File(getCacheDir(), "shared");
+                    if (!folder.isDirectory() && !folder.mkdirs()) throw new IOException("No space for the PDF.");
+                    File[] earlier = folder.listFiles();
+                    if (earlier != null) for (File old : earlier) {
+                        if (System.currentTimeMillis() - old.lastModified() > 86_400_000L) old.delete();
+                    }
+                    File pdf = new File(folder, fileName);
+                    try (OutputStream stream = new FileOutputStream(pdf)) {
+                        stream.write(Base64.decode(base64, Base64.DEFAULT));
+                    }
+                    Uri uri = FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".files", pdf);
+                    Intent send = new Intent(Intent.ACTION_SEND);
+                    send.setType("application/pdf");
+                    send.putExtra(Intent.EXTRA_STREAM, uri);
+                    if (message != null && !message.isEmpty()) {
+                        send.putExtra(Intent.EXTRA_TEXT, message);
+                        send.putExtra("sms_body", message);
+                    }
+                    // Some messaging apps use this to address the text.
+                    if (!number.isEmpty()) send.putExtra("address", number);
+                    send.setClipData(ClipData.newRawUri(fileName, uri));
+                    send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    startActivity(Intent.createChooser(send, null));
+                } catch (Exception error) {
+                    receiptStatus("The receipt PDF could not be shared. Use Download PDF instead.");
+                    Toast.makeText(MainActivity.this,
+                            "Unable to share the PDF.", Toast.LENGTH_LONG).show();
                 }
             });
         }

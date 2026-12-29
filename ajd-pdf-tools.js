@@ -80,14 +80,13 @@ function pdfBytes(rows){
  file+='trailer\n<< /Size '+(objects.length+1)+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF';
  return Uint8Array.from(file,character=>character.charCodeAt(0));
 }
+function base64(bytes){let binary='';for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);return btoa(binary)}
 const safeName=name=>String(name||'AJD-Receipt.pdf').replace(/[^A-Za-z0-9_.-]/g,'_').slice(0,110);
 function save(bytes,name){
  const filename=safeName(name);
  if(window.AJDNativePrint?.savePdf){
   try{
-   let binary='';
-   for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);
-   window.AJDNativePrint.savePdf(btoa(binary),filename);
+   window.AJDNativePrint.savePdf(base64(bytes),filename);
    return {ok:true,kind:'android'};
   }catch(err){console.warn('Native Android PDF picker not available:',err)}
  }
@@ -98,11 +97,13 @@ function save(bytes,name){
  setTimeout(()=>URL.revokeObjectURL(url),60000);
  return {ok:true,kind:'download'};
 }
-// Opens the device share sheet with the PDF attached. Saves it instead where files cannot be shared.
-async function share({bytes,name}){
+// Opens the device share sheet with the PDF attached, plus a message where the app accepts one. Saves it instead where files cannot be shared.
+async function share({bytes,name},text='',phone=''){
+ if(window.AJDNativePrint?.sharePdf){window.AJDNativePrint.sharePdf(base64(bytes),safeName(name),text,phone);return {ok:true,kind:'shared'}}
  const file=typeof File==='function'?new File([bytes],safeName(name),{type:'application/pdf'}):null;
  if(!file||!navigator.canShare?.({files:[file]}))return save(bytes,name);
- try{await navigator.share({files:[file]});return {ok:true,kind:'shared'}}
+ const both={files:[file],text};
+ try{await navigator.share(text&&navigator.canShare(both)?both:{files:[file]});return {ok:true,kind:'shared'}}
  catch(error){if(error.name==='AbortError')return {ok:false,kind:'cancelled'};throw error}
 }
 function appendKV(rows,key,value){rows.push({type:'line',text:key+': '+String(value??'')})}
