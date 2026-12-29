@@ -414,8 +414,19 @@ public class MainActivity extends Activity {
             return;
         }
         if (requestCode == FILE_CHOOSE_REQUEST && pendingFileChooser != null) {
-            pendingFileChooser.onReceiveValue(
-                    WebChromeClient.FileChooserParams.parseResult(resultCode, data));
+            Uri[] chosen = null;
+            // Several files arrive as clip data, which parseResult does not read.
+            ClipData clip = resultCode == RESULT_OK && data != null ? data.getClipData() : null;
+            if (clip != null && clip.getItemCount() > 0) {
+                java.util.ArrayList<Uri> uris = new java.util.ArrayList<>();
+                for (int i = 0; i < clip.getItemCount(); i++) {
+                    Uri uri = clip.getItemAt(i).getUri();
+                    if (uri != null) uris.add(uri);
+                }
+                if (!uris.isEmpty()) chosen = uris.toArray(new Uri[0]);
+            }
+            pendingFileChooser.onReceiveValue(chosen != null ? chosen
+                    : WebChromeClient.FileChooserParams.parseResult(resultCode, data));
             pendingFileChooser = null;
         }
     }
