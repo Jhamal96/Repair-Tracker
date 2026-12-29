@@ -1,14 +1,17 @@
 {
   "name": "ajd-wireless-repairs-desktop",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "AJD's Wireless Repairs Admin Desktop — Secure Repair Tracker & Store Manager",
   "main": "main.cjs",
   "scripts": {
     "start": "npm run prepare:icons && electron .",
-    "dist:win": "npm run prepare:icons && electron-builder --win nsis --x64",
-    "dist:mac": "npm run prepare:icons && electron-builder --mac dmg --universal",
+    "dist:win": "npm run prepare:icons && electron-builder --win nsis --x64 --publish never",
+    "dist:mac": "npm run prepare:icons && electron-builder --mac dmg --universal --publish never",
     "prepare:icons": "node prepare-assets.cjs"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.3"
   },
   "devDependencies": {
     "electron": "^34.5.8",
@@ -29,6 +32,11 @@
     "directories": {
       "output": "dist"
     },
+    "publish": {
+      "provider": "generic",
+      "url": "https://github.com/Jhamal96/Repair-Tracker/releases/download/desktop-latest",
+      "channel": "latest"
+    },
     "win": {
       "target": [
         {
@@ -44,7 +52,8 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "createStartMenuShortcut": true
+      "createStartMenuShortcut": true,
+      "differentialPackage": false
     },
     "mac": {
       "category": "public.app-category.business",

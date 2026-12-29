@@ -14,7 +14,9 @@
  <script src="/ajd-admin-tools.js?v=tabs1" defer></script>
  <script src="/ajd-settings-page.js?v=20261024-tools1" defer></script>
  <script src="/ajd-notifications.js?v=20261027-notice1" defer></script>
- <script src="/ajd-admin-menu.js?v=files1" defer></script>
+ <link rel="stylesheet" href="/ajd-updates.css?v=1">
+ <script src="/ajd-updates.js?v=1" defer></script>
+ <script src="/ajd-admin-menu.js?v=updates1" defer></script>
 
 <!-- AJD opening animation: decorative and never blocks the page. -->
 <style>
@@ -83,8 +85,17 @@ html.ajd-opening-enabled .ajd-opening{position:fixed;inset:0;z-index:2147483647;
   <div class="tools-actions"><a id="accessLogin" class="tools-button primary" href="/" hidden>Sign In on Dashboard</a><button id="accessRetry" type="button" class="tools-button" hidden>↻ Retry Verification</button></div>
  </section>
  <div id="appContent" class="tools-stack" hidden>
-  <div class="shop-heading"><h1>Settings</h1><nav aria-label="Settings sections"><a href="#appearance">Appearance</a><a href="#contact">Contact</a><a href="#notifications">Notifications</a><a href="#labor">Labor</a><a href="#backup">Backups</a><a href="#account">Account</a></nav></div>
+  <div class="shop-heading"><h1>Settings</h1><nav aria-label="Settings sections"><a href="#updates">Updates</a><a href="#appearance">Appearance</a><a href="#contact">Contact</a><a href="#notifications">Notifications</a><a href="#labor">Labor</a><a href="#backup">Backups</a><a href="#account">Account</a></nav></div>
   <p id="pageFeedback" class="tools-feedback" role="status" aria-live="polite"></p>
+<section id="updates" class="panel tools-stack" aria-labelledby="updatesHeading">
+  <h2 id="updatesHeading">App updates</h2>
+  <p id="updateStatus" role="status"></p>
+  <progress id="updateProgress" max="100" value="0" aria-label="Update download" hidden></progress>
+  <dl id="updateFacts" class="update-facts"></dl>
+  <div id="updateNotes" class="update-notes" hidden><h3>What’s new</h3><ul id="updateNotesList"></ul></div>
+  <div id="updateReplace" class="update-replace" hidden><h3>Reinstall once to get updates in the app</h3><p>This older app can’t be updated in place. First, open <a href="/cloud-sync">Cloud Sync</a> and make sure nothing is waiting, because uninstalling clears this device. Download the new app, uninstall this one, then open the downloaded file and sign in.</p></div>
+  <div class="tools-actions"><a id="updateApply" class="tools-button primary" role="button" href="#updates" hidden>Update now</a><button id="updateCheck" class="tools-button primary" type="button">Check for updates</button></div>
+ </section>
 <section id="appearance" class="panel tools-stack"><div><h2>Appearance</h2><p>Choose the display mode for AJD admin tools on this device.</p></div>
   <label class="tools-label">Color Mode<select id="themeMode" class="field"><option value="system">📱 Follow System</option><option value="light">☀️ Light</option><option value="dark">🌙 Dark</option><option value="ultra-dark">⬛ Ultra Dark</option></select></label>
   <div class="tools-tip">Appearance is remembered locally. System mode follows your device’s light/dark appearance automatically.</div>

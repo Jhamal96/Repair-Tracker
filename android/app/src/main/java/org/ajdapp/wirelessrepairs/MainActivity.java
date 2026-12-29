@@ -48,6 +48,7 @@ public class MainActivity extends Activity {
     private ValueCallback<Uri[]> pendingFileChooser;
     private String pendingPdfBase64;
     private WebView receiptPrintView;
+    private AppUpdater updater;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -82,11 +83,13 @@ public class MainActivity extends Activity {
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
         settings.setSupportMultipleWindows(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        settings.setUserAgentString(settings.getUserAgentString() + " AJD-Android-App/1.2.0");
+        settings.setUserAgentString(settings.getUserAgentString() + " AJD-Android-App/" + BuildConfig.VERSION_NAME);
 
         // Keep printing inside the native app: Android WebView doesn't always
         // support JavaScript window.print() like Chrome does.
         webView.addJavascriptInterface(new ReceiptPrintBridge(), "AJDNativePrint");
+        updater = new AppUpdater(this, this::updateStatus);
+        webView.addJavascriptInterface(new UpdateBridge(), "AJDNativeUpdate");
         WebView.setWebContentsDebuggingEnabled(false);
         CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, false);
@@ -176,6 +179,33 @@ public class MainActivity extends Activity {
         if (webView == null || !isTrustedPage()) return;
         webView.evaluateJavascript("window.dispatchEvent(new CustomEvent('ajd-receipt-native-status',"
                 + "{detail:{message:" + JSONObject.quote(message) + "}}));", null);
+    }
+
+    private void updateStatus(String state, int percent, String message) {
+        if (webView == null || !isTrustedPage()) return;
+        webView.evaluateJavascript("window.dispatchEvent(new CustomEvent('ajd-update-status',"
+                + "{detail:{state:" + JSONObject.quote(state) + ",percent:" + percent
+                + ",message:" + JSONObject.quote(message) + "}}));", null);
+    }
+
+    private class UpdateBridge {
+        /** "admin" or "store": the two apps have separate downloads. */
+        @JavascriptInterface
+        public String channel() {
+            return BuildConfig.CHANNEL;
+        }
+
+        @JavascriptInterface
+        public String version() {
+            return BuildConfig.VERSION_NAME;
+        }
+
+        @JavascriptInterface
+        public void install() {
+            runOnUiThread(() -> {
+                if (isTrustedPage()) updater.start();
+            });
+        }
     }
 
     private void releaseReceiptPrintView() {
@@ -393,6 +423,10 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == AppUpdater.INSTALL_PERMISSION_REQUEST) {
+            updater.onPermissionResult();
+            return;
+        }
         if (requestCode == PDF_SAVE_REQUEST) {
             final String encoded = pendingPdfBase64;
             pendingPdfBase64 = null;

@@ -1,0 +1,2 @@
+- Updates now install from inside the app.
+- Check for updates any time in Settings.

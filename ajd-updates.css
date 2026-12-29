@@ -1,0 +1,33 @@
+/* App updates. Uses the workspace color tokens; the store pages name theirs differently. */
+#updates .update-facts{margin:0;display:grid}
+#updates .update-facts div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:12px 0;border-top:1px solid var(--edge)}
+#updates .update-facts div:last-child{border-bottom:1px solid var(--edge)}
+#updates dt{color:var(--muted);font-size:14px}
+#updates dd{margin:0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+#updates #updateStatus{margin:0;font-size:15px;font-weight:600;color:var(--ink)}
+#updates #updateStatus:empty{display:none}
+#updates #updateStatus[data-tone=good]{color:var(--ajd-success)}
+#updates #updateStatus[data-tone=bad]{color:var(--ajd-danger)}
+#updates progress{appearance:none;display:block;width:100%;height:8px;border:0;border-radius:4px;overflow:hidden;background:var(--chip)}
+#updates progress::-webkit-progress-bar{background:var(--chip)}
+#updates progress::-webkit-progress-value{background:var(--blue);transition:width .2s linear}
+#updates progress::-moz-progress-bar{background:var(--blue)}
+#updates .update-notes ul{margin:0;padding-left:20px;font-size:14px;line-height:1.6;max-width:65ch}
+#updates .update-notes h3,#updates .update-replace h3{font-size:14px}
+#updates .update-replace p{max-width:65ch;margin:0}
+#updates .update-replace a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+#updates [aria-disabled=true]{opacity:.5;pointer-events:none}
+
+.ajd-update-notice{--notice-ink:var(--ink,var(--text,#191b20));--notice-blue:var(--blue,var(--accent-text,#075ab8));display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px;padding:10px 10px 10px 18px;border:1px solid var(--edge,var(--border,#181d281c));border-radius:20px;background:var(--surface,#fff);color:var(--notice-ink);animation:ajd-update-in .22s cubic-bezier(.23,1,.32,1)}
+.ajd-update-notice p{flex:1 1 200px;margin:0;font-size:15px;font-weight:600;line-height:1.4;color:inherit}
+.ajd-update-notice button{min-height:44px;padding:8px 16px;border:0;border-radius:24px;background:transparent;color:var(--notice-blue);font-family:inherit;font-size:14px;font-weight:600;line-height:1.2;cursor:pointer;transition:transform .12s cubic-bezier(.23,1,.32,1)}
+.ajd-update-notice button.is-primary{background:#0963cb;color:#fff}
+.ajd-update-notice button:active{transform:scale(.97)}
+.ajd-update-notice button:disabled{opacity:.5;cursor:default}
+.ajd-update-notice button:focus-visible{outline:3px solid var(--notice-blue);outline-offset:2px}
+/* The store's front page has no side padding of its own. */
+main:not([class])>.ajd-update-notice{margin:12px 16px}
+@media(max-width:600px){.ajd-update-notice{padding:14px 10px 10px 18px;justify-content:flex-end}.ajd-update-notice p{flex-basis:100%}.ajd-update-notice button.is-primary{order:1}}
+@media(min-width:741px){#appContent #updates{scroll-margin-top:146px}}
+@keyframes ajd-update-in{from{opacity:0;transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.ajd-update-notice{animation:none}.ajd-update-notice button{transition:none}#updates progress::-webkit-progress-value{transition:none}}

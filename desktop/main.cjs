@@ -1,5 +1,6 @@
 "use strict";
 const { app, BrowserWindow, shell, session, ipcMain } = require('electron');
+const { autoUpdater } = require('electron-updater');
 const path=require('node:path');
 const fs=require('node:fs');
 
@@ -22,6 +23,32 @@ function openSafeExternal(raw) {
 const INTRO_MARKER=path.join(app.getPath('userData'),'intro-seen-v2');
 function startBrandedApp(win){return win.loadFile(path.join(__dirname,'intro.html'),{query:{first:fs.existsSync(INTRO_MARKER)?'0':'1'}});}
 ipcMain.on('ajd:intro-done',(event,remember)=>{if(!event.senderFrame?.url.startsWith('file://'))return;const win=BrowserWindow.fromWebContents(event.sender);if(!win||win.isDestroyed())return;if(remember===true){try{fs.mkdirSync(path.dirname(INTRO_MARKER),{recursive:true});fs.writeFileSync(INTRO_MARKER,'1');}catch(_){}}win.loadURL(APP_URL);});
+
+// Windows replaces itself with the newest installer. macOS only allows that for apps signed with
+// an Apple developer certificate, so the Mac app opens the download instead (see ajd-updates.js).
+let updating = false;
+autoUpdater.autoDownload = false;
+autoUpdater.autoInstallOnAppQuit = false;
+function updateStatus(state, percent = 0, message = '') {
+  if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('ajd:update-status', {state, percent, message});
+}
+autoUpdater.on('error', () => {}); // Failures are reported below, where the download is awaited.
+autoUpdater.on('download-progress', ({percent}) => updateStatus('downloading', Math.round(percent)));
+ipcMain.on('ajd:update-install', async (event) => {
+  if (!allowHostedURL(event.senderFrame?.url) || process.platform !== 'win32' || updating) return;
+  updating = true;
+  try {
+    updateStatus('downloading');
+    const found = await autoUpdater.checkForUpdates();
+    if (!found?.isUpdateAvailable) { updateStatus('error', 0, 'This is already the newest version.'); return; }
+    await autoUpdater.downloadUpdate();
+    updateStatus('installing', 100);
+    // Installs without the setup wizard, then opens the app again.
+    setTimeout(() => autoUpdater.quitAndInstall(true, true), 800);
+  } catch (_) {
+    updateStatus('error', 0, 'The update did not download. Check your connection and try again.');
+  } finally { updating = false; }
+});
 function buildWindow() {
   const win = new BrowserWindow({
     title: "AJD's Wireless Repairs",
@@ -32,6 +59,7 @@ function buildWindow() {
     autoHideMenuBar: true,
     webPreferences: {
       preload:path.join(__dirname,'preload.cjs'),
+      additionalArguments:['--ajd-version='+app.getVersion()],
       nodeIntegration: false,
       contextIsolation: true,
       sandbox: true,

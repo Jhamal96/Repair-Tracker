@@ -40,6 +40,11 @@ jobs:
       - name: Install desktop dependencies
         working-directory: desktop
         run: npm install --no-audit --no-fund
+      # The run number makes every published build newer than the last, which is how apps find it.
+      - name: Set the version
+        working-directory: desktop
+        shell: bash
+        run: npm version "1.1.$GITHUB_RUN_NUMBER" --no-git-tag-version
       - name: Create installer
         working-directory: desktop
         run: npm run ${{ matrix.target }}
@@ -52,6 +57,7 @@ jobs:
           path: |
             desktop/dist/*.exe
             desktop/dist/*.dmg
+            desktop/dist/latest.yml
           if-no-files-found: error
           retention-days: 30
 
@@ -61,6 +67,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           pattern: repair-desktop-*
@@ -73,12 +80,13 @@ jobs:
         run: |
           set -euo pipefail
           ls -lh dist/
-          if gh release view desktop-latest >/dev/null 2>&1; then
-            gh release upload desktop-latest dist/*.exe dist/*.dmg --clobber
-          else
-            gh release create desktop-latest dist/*.exe dist/*.dmg \
-              --target "$GITHUB_SHA" \
-              --title "AJD's Wireless Repairs — Windows & macOS" \
-              --notes "Private admin app. Unsigned test installers for Windows x64 and macOS universal (Apple Silicon/Intel). Authorized Supabase administrator login remains required. This GitHub repository is private and downloading its release assets requires repository access." \
-              --prerelease
+          VERSION="1.1.$GITHUB_RUN_NUMBER"
+          TITLE="AJD's Wireless Repairs"
+          if ! gh release view desktop-latest >/dev/null 2>&1; then
+            gh release create desktop-latest --target "$GITHUB_SHA" --title "$TITLE" --notes "" --prerelease
           fi
+          gh release upload desktop-latest dist/*.exe dist/*.dmg --clobber
+          # Windows apps read latest.yml and every app reads the version from the title,
+          # so both change only after the installers are up.
+          gh release upload desktop-latest dist/latest.yml --clobber
+          gh release edit desktop-latest --title "$TITLE $VERSION for Windows and Mac" --notes-file desktop/whats-new.md
