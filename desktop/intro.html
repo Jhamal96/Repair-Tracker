@@ -50,6 +50,8 @@ function render(){document.querySelectorAll(".slide").forEach((x,i)=>x.hidden=i!
 document.getElementById("skip").addEventListener("click",launch);
 document.getElementById("back").addEventListener("click",()=>{if(step>0)step--;render();});
 document.getElementById("next").addEventListener("click",()=>{if(step===2){launch();return;}step++;render();});
-setTimeout(()=>{if(first){splash.style.display="none";wizard.classList.add("open");document.getElementById("skip").classList.remove("close");render();}else{launch();}},950);
+// After the first run, go straight to the site, which shows the loading screen.
+if(!first){document.querySelector("main").style.visibility="hidden";launch();}
+else setTimeout(()=>{splash.style.display="none";wizard.classList.add("open");document.getElementById("skip").classList.remove("close");render();},950);
 })();
 </script></body></html>
