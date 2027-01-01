@@ -18,7 +18,8 @@ class Problem extends Error{
 
 async function resolvesPrivately(host:string){
  if(/^[\d.]+$/.test(host)||host.startsWith('['))return privateAddress(host);
- const found=await Promise.allSettled([Deno.resolveDns(host,'A'),Deno.resolveDns(host,'AAAA')]);
+ const look=async(type:'A'|'AAAA')=>await Deno.resolveDns(host,type);
+ const found=await Promise.allSettled([look('A'),look('AAAA')]);
  return found.some(r=>r.status==='fulfilled'&&r.value.some(ip=>privateAddress(ip)));
 }
 async function read(address:string,accept:string,max:number):Promise<{url:string,status:number,type:string,bytes:Uint8Array}>{
