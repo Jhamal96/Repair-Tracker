@@ -63,7 +63,8 @@ function build(item){
  const facts=[item.price===null?'No price shown':(item.options?'Their price from ':'Their price ')+cash(item.price,item.currency),item.options?item.options+' options':'',item.sku?'SKU '+item.sku:''].filter(Boolean).join(' · ');
  const state=dom('span',null,'imp-state');words.append(dom('b',item.name),dom('small',facts),state);label.append(box,frame,words);
  const edit=dom('label','Your price','imp-price'),price=dom('input');price.type='number';price.inputMode='decimal';price.min='0';price.max='999999999.99';price.step='0.01';price.setAttribute('aria-label','Your price for '+item.name);edit.append(price);
- li.append(label,edit);
+ const view=dom('a','View','imp-view');view.href=item.url;view.target='_blank';view.rel='noopener noreferrer';view.setAttribute('aria-label','Open '+item.name+' on their site');
+ li.append(label,view,edit);
  const row={item,li,box,state,edit,price,on:false,added:false,typed:false};
  box.addEventListener('change',()=>{row.on=box.checked;paint(row);refresh()});
  price.addEventListener('input',()=>{row.typed=price.value!=='';price.removeAttribute('aria-invalid')});
@@ -171,5 +172,5 @@ function mount(options){
  window.addEventListener('hashchange',()=>{if(api.isAdmin())openFromAddress()});
  window.addEventListener('beforeunload',event=>{if(working&&!$('importResults').hidden)event.preventDefault()});
 }
-root.AJDStoreImport={mount,reset,openFromAddress};
+root.AJDStoreImport={mount,reset,openFromAddress,sell,sameItem,record};
 })(typeof window==='undefined'?globalThis:window);

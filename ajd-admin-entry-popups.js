@@ -87,11 +87,15 @@ function initPart(){
  const cancel=button('Cancel');cancel.onclick=()=>setDialogVisible('ajdPartEntryOverlay',false);
  const add=button('＋ Add Part','bg-blue-600 text-white');add.type='submit';actions.append(cancel,add);
  form.append(label1,label2,actions);shell.append(form);
- form.addEventListener('submit',e=>{
+ const finder=window.AJDPartFinder?.attach(form,{name,cost,before:label1,after:label2});
+ form.addEventListener('submit',async e=>{
   e.preventDefault();
   if(!form.reportValidity())return;
   if(!['intake','edit'].includes(partContext))return;
-  window.addPartRow?.(partContext,{name:name.value.trim(),cost:Number(cost.value)});
+  const context=partContext,part={name:name.value.trim(),cost:Number(cost.value),link:finder?.link()||''};
+  add.disabled=true;let ready=true;try{ready=!finder||await finder.save(part)}finally{add.disabled=false}
+  if(!ready||isLocked()||$('ajdPartEntryOverlay').hidden)return;
+  window.addPartRow?.(context,part);
   setDialogVisible('ajdPartEntryOverlay',false);
  });
 }
@@ -99,8 +103,8 @@ function openPart(prefix){
  if(isLocked()||!['intake','edit'].includes(prefix))return;
  if(!$(prefix+'PartsList'))return;
  remember();partContext=prefix;
- const form=$('ajdPartEntryForm');form.reset();$('ajdPartEntryCost').value='0';
- setDialogVisible('ajdPartEntryOverlay',true);$('ajdPartEntryName').focus({preventScroll:true});
+ const form=$('ajdPartEntryForm');form.reset();$('ajdPartEntryCost').value='0';window.AJDPartFinder?.reset();
+ setDialogVisible('ajdPartEntryOverlay',true);form.querySelector('input').focus({preventScroll:true});
 }
 function initLabor(){
  const input=$('newLaborName'),price=$('newLaborPrice');

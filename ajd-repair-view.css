@@ -13,7 +13,7 @@
 #repairViewDialog dl>div{display:flex;justify-content:space-between;gap:20px;padding:3px 0}
 #repairViewDialog dt{color:var(--muted);min-width:0;overflow-wrap:anywhere}
 #repairViewDialog dd{margin:0;font-weight:500;text-align:right;min-width:0;overflow-wrap:anywhere}
-#repairViewDialog .rv-money dd{font-variant-numeric:tabular-nums;white-space:nowrap}
+#repairViewDialog .rv-money dd{flex:none;font-variant-numeric:tabular-nums;white-space:nowrap}
 #repairViewDialog .rv-money+.rv-summary{margin-top:8px;padding-top:8px;border-top:1px solid var(--edge)}
 #repairViewDialog .rv-summary>:last-child :is(dt,dd){color:var(--ink);font-weight:650}
 #repairViewDialog a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}

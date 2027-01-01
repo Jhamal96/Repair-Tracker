@@ -28,6 +28,8 @@ html.dark .imp-status.is-error{color:#ff9db0}
 .imp-words b{font-size:15px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
 .imp-words small,.imp-state{font-size:13px;font-weight:400;color:var(--muted);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .imp-state:empty{display:none}
+#importPanel .imp-view{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--blue);font-size:14px;font-weight:600;text-decoration:none}
+#importPanel .imp-view:hover{text-decoration:underline;text-underline-offset:3px}
 #importPanel .imp-price{flex:none;width:118px;gap:4px;padding:8px 0}
 #importPanel .imp-price input{font-variant-numeric:tabular-nums;background:var(--surface)!important}
 #importPanel input[aria-invalid=true]{border-color:#d11a46!important}
@@ -40,8 +42,9 @@ html body #appContent :is(#importAdd,#importFind){background:#0963cb!important;c
  #importPanel{padding:16px}
  .imp-settings{grid-template-columns:repeat(2,minmax(0,1fr))}
  .imp-row{flex-wrap:wrap;gap:0}
- #importPanel .imp-pick{flex-basis:100%}
- #importPanel .imp-price{width:auto;flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 10px 42px}
+ .imp-row{padding-right:0}
+ #importPanel .imp-pick{padding-right:0}
+ #importPanel .imp-price{width:auto;flex:1 0 100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 10px 10px 42px}
  #importPanel .imp-price input{width:130px}
  .imp-bar{margin:14px -16px -16px;padding:12px 16px}
  #importAdd{width:100%}

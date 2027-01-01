@@ -45,7 +45,7 @@ function list(rows,cls){
  const dl=el('dl',cls);
  for(const [label,value] of rows){
   if(value===''||value===undefined||value===null)continue;
-  const row=el('div'),dd=el('dd');dd.append(value);row.append(el('dt','',label),dd);dl.append(row);
+  const row=el('div'),dt=el('dt'),dd=el('dd');dt.append(label);dd.append(value);row.append(dt,dd);dl.append(row);
  }
  return dl;
 }
@@ -83,9 +83,12 @@ api.open=id=>{
    if(grid.children.length)note.replaceWith(grid);else note.textContent='Photos could not load.';
   }).catch(()=>{note.textContent='Photos could not load. Check your connection and open this again.'});
  }
+ // Parts come first in the cost rows, in the same order as on the ticket.
+ const parts=(job.parts||[]).filter(p=>p.name||Math.round(Number(p.cost||0)*100));
+ const partName=(label,i)=>{const href=webLink(parts[i]?.link);if(!href)return label;const a=link(href,label);a.target='_blank';a.rel='noopener noreferrer';return a};
  const amounts=rows=>rows.map(([label,value])=>[label,usd(value)]);
  body.append(el('h3','','Costs and payment'));
- if(money.rows.length)body.append(list(amounts(money.rows),'rv-money'));
+ if(money.rows.length)body.append(list(amounts(money.rows).map(([label,value],i)=>[partName(label,i),value]),'rv-money'));
  body.append(list(amounts(money.summary),'rv-money rv-summary'));
  const actions=el('footer');
  if(closed(job))actions.append(button('Reopen Repair',()=>void reopenRepair(id),true));
