@@ -18,7 +18,7 @@ test('structured data gives a full item, with the lowest price in stock',()=>{
  assert.deepEqual(page.items,[{name:'iPhone 15 Pro OLED',url:'https://parts.example.com/p/ol-15p',price:92.5,currency:'USD',sku:'OL-15P',brand:'Apple',description:'Soft OLED',images:['https://parts.example.com/a.jpg','https://parts.example.com/b.jpg'],options:0,soldOut:false}]);
 });
 test('a plain category page is read card by card, using the sale price and real photo',()=>{
- const card=(n,price)=>`<li class="product-item"><a href="/p/${n}"><img src="data:image/gif;base64,x" data-src="/img/${n}.jpg" alt="Case ${n}"></a><a class="wish" href="/wishlist/add/${n}">Add to wishlist</a><h3><a href="/p/${n}?utm_source=x">Clear case ${n}</a></h3>${price}`;
+ const card=(n,price)=>`<li class="list-item product-item"><a href="/p/${n}"><img src="data:image/gif;base64,x" data-src="/img/${n}.jpg" alt="Case ${n}"></a><a class="wish" href="/wishlist/add/${n}">Add to wishlist</a><h3><a href="/p/${n}?utm_source=x">Clear case ${n}</a></h3>${price}`;
  const html=`<header><a href="/sale"><img src="/promo.png" alt="Big promo"></a> <b>$5.00 off</b></header><ul>${card(1,'<del>$20.00</del> <span>$12.00</span>')}${card(2,'<span class="old-price">$30</span><span>$18.99</span>')}${card(3,'<span>$7.00</span> Sold out')}</ul><a class="next" href="?p=2">Next</a>`;
  const page=x.pageItems(html,base);
  assert.deepEqual(page.items.map(i=>[i.name,i.price,i.images[0],i.soldOut]),[['Clear case 1',12,'https://parts.example.com/img/1.jpg',false],['Clear case 2',18.99,'https://parts.example.com/img/2.jpg',false],['Clear case 3',7,'https://parts.example.com/img/3.jpg',true]]);

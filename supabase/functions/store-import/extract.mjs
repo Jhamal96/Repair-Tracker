@@ -175,7 +175,7 @@ function cards(root,base){
   const name=heading||named?.t||pictures.map(x=>squash(x.attrs.alt)).find(t=>t.length>3);
   if(!name||name.length>240)return null;
   const target=(named?.a||anchors[0]).attrs.href;
-  const old=n=>{for(let x=n;x&&x!==box.parent;x=x.parent)if(['del','s','strike'].includes(x.tag)||/\b(old|was|compare|regular|list|msrp|strike)/.test(marks(x).replace(/[_]+/g,' ')))return true;return false};
+  const old=n=>{for(let x=n;x&&x!==box;x=x.parent)if(['del','s','strike'].includes(x.tag)||/\b(old|was|compare|regular|list-?price|msrp|strike)/.test(marks(x).replace(/[_]+/g,' ')))return true;return false};
   const prices=[];
   const visit=n=>{if(n.text!==undefined)return;if(RAW.has(n.tag))return;const t=textOf(n);if(!PRICE.test(t))return;const inner=n.children.filter(c=>c.tag&&PRICE.test(textOf(c)));if(inner.length)inner.forEach(visit);else prices.push({old:old(n),text:PRICE.exec(t)[0]})};
   visit(box);
