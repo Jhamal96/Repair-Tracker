@@ -17,7 +17,7 @@ function clearMessage(){$('message').hidden=true}
 function status(msg){$('loading').textContent=msg||''}
 function lock(reason,login=true){
  closeEditor(true);
- admin=false;window.AJDCloudHealth?.setAccess(false);records=[];store=new Map();$('appContent').hidden=true;$('accessBlock').hidden=false;
+ admin=false;window.AJDStoreImport?.reset();window.AJDCloudHealth?.setAccess(false);records=[];store=new Map();$('appContent').hidden=true;$('accessBlock').hidden=false;
  $('accessTitle').textContent=login?'Private Inventory · Sign In Required':'Session verification unavailable';
  $('accessMessage').textContent=reason||'Sign in to the admin dashboard first.';
  $('accessSignInLink').hidden=!login;
@@ -464,7 +464,9 @@ async function init(){
    if(event==='SIGNED_OUT')lock('Signed out. Please sign in on the dashboard.');
    else if(event==='SIGNED_IN'&&!admin)setTimeout(()=>{void verifyAdmin()},0);
   });
+  window.AJDStoreImport?.mount({sb,isAdmin:()=>admin,records:()=>records,allowedPhoto,uploadPhoto,reload:load});
   await verifyAdmin();
+  if(admin)window.AJDStoreImport?.openFromAddress();
  }catch(err){lock('Unable to verify your saved session: '+err.message+'. Refresh the page to retry.',false)}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
