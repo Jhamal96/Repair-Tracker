@@ -177,6 +177,8 @@ function renderCard(r){
  actions.appendChild(button('✎ Edit','',()=>openEditor(r)));
  if(!r.archived)actions.appendChild(button('± Adjust Stock','',()=>openAdjust(r)));
  actions.appendChild(button('↺ History','',()=>showHistory(r)));
+ const source=safeUrl(r.supplier_url);
+ if(source){const a=dom('a','Supplier page ↗');a.href=source;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','Open the supplier page for '+r.item_name);actions.appendChild(a)}
  if(r.archived)actions.appendChild(button('↩ Restore','',()=>restore(r)));
  else{
   actions.appendChild(button(shop?.status==='hidden'?'↗ Republish':shop?'↻ Publish / Sync':'↗ Publish to Store','inv-publish',()=>publish(r)));

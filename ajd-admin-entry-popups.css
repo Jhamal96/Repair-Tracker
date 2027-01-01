@@ -28,3 +28,18 @@ body.ajd-entry-lock{overflow:hidden!important}
 
 /* Never leave detached popup forms visible when the admin session expires. */
 body.admin-locked .ajd-entry-overlay,body.admin-locked #intakePanel.ajd-entry-repair{display:none!important}
+
+/* Saved items and supplier links when adding a repair part. */
+.part-link{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.pf{display:grid;gap:8px;min-width:0}
+.pf-list{list-style:none;margin:0 -8px;padding:0;max-height:264px;overflow-y:auto;overscroll-behavior:contain}
+html body .ajd-entry-shell .pf-list button{display:block;width:100%;min-height:52px;padding:8px;border:0;border-radius:12px;background:none;color:var(--ink);text-align:left;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+html body .ajd-entry-shell .pf-list button:is(:hover,:focus-visible){background:var(--chip)}
+.pf-list small{display:block;margin-top:2px;color:var(--muted);font-size:13px;font-weight:400;font-variant-numeric:tabular-nums}
+.pf-note{margin:0;color:var(--muted);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.pf-note.is-error{color:#b3123a}
+html.dark .pf-note.is-error{color:#ff9db0}
+.pf-note a{display:block;width:fit-content;margin-top:4px;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.pf-save{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+.pf-save input{flex:none;width:20px;height:20px;accent-color:#0963cb}
+:is(.pf-list,.pf-note,.pf-save)[hidden]{display:none}
