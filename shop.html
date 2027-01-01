@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark"><head><meta charset="utf-8"><script>/* Follow the device light/dark setting. */(function(){var d=!window.matchMedia||matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=d?'dark':'light'})()</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>AJD's Wireless Repairs | Shop</title><meta name="theme-color" content="#000000"><link rel="icon" type="image/svg+xml" href="/ajd-logo.svg?v=20261024-logo2"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/ajd-carousel-settings.js?v=20261106-speed1"></script><script src="/ajd-product-images.js?v=20261106-speed1"></script><link rel="stylesheet" href="/ajd-product-images.css?v=20261106-thumbfit2"><script src="/ajd-store-details.js?v=20261106-autodetail2"></script><link rel="stylesheet" href="/ajd-store-details.css?v=20261106-description-on-click"><style>
+<html lang="en" class="dark"><head><meta charset="utf-8"><script>/* Follow the device light/dark setting. */(function(){var d=!window.matchMedia||matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=d?'dark':'light'})()</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>AJD's Wireless Repairs | Shop</title><meta name="theme-color" content="#000000"><link rel="icon" type="image/svg+xml" href="/ajd-logo.svg?v=20261024-logo2"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/ajd-carousel-settings.js?v=20261106-speed1"></script><script src="/ajd-product-images.js?v=20261106-speed1"></script><link rel="stylesheet" href="/ajd-product-images.css?v=20261106-thumbfit2"><script src="/ajd-store-details.js?v=20270101-groups1"></script><link rel="stylesheet" href="/ajd-store-details.css?v=20261106-description-on-click"><style>
 
 /* Shares the slate/black/blue palette and appearance preference of index.html. */
 :root{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:light;--page:#f1f5f9;--surface:#ffffff;--surface-raised:#f8fafc;--surface-deep:#e2e8f0;--text:#0f172a;--muted:#64748b;--border:#cbd5e1;--border-strong:#94a3b8;--accent:#2563eb;--accent-hover:#1d4ed8;--accent-soft:#dbeafe;--accent-text:#1d4ed8;--on-accent:#ffffff;--hero-from:#dbeafe;--hero-to:#f8fafc;--backdrop:rgba(2,6,23,.76)}
@@ -114,6 +114,15 @@ main.wrap{padding-top:8px}
 .lookup svg{position:absolute;left:15px;top:14px;color:var(--muted)}
 #search{padding-left:44px}
 .filters :is(input,select){background:var(--surface);height:48px;border-radius:15px}
+.category-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.category-bar[hidden]{display:none}
+html.ajd-cx .category-bar button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:980px;font-size:14px;font-weight:500;white-space:nowrap;background:var(--a-glass);color:var(--a-ink);box-shadow:var(--a-shine),inset 0 0 0 1px var(--a-field-edge)}
+html.ajd-cx .category-bar button span{color:var(--a-soft);font-size:12px}
+html.ajd-cx .category-bar button[aria-pressed=true]{background:var(--a-ink);color:var(--a-bg);box-shadow:none}
+html.ajd-cx .category-bar button[aria-pressed=true] span{color:inherit;opacity:.75}
+html.ajd-cx .category-bar button:focus-visible{outline:2px solid var(--a-link);outline-offset:2px}
+.grid>.group-title{grid-column:1/-1;margin:22px 0 0;font-size:24px}
+.grid>.group-title:first-child{margin-top:0}
 .summary{display:flex;align-items:center;justify-content:space-between;min-height:50px}
 #resetFilters{min-height:44px}
 .empty{grid-column:1/-1}
@@ -140,6 +149,9 @@ main.wrap{padding-top:8px}
  .service [aria-current]{padding:0 12px}
  .filters{grid-template-columns:1fr 1fr;gap:8px}
  .lookup{grid-column:1/-1}
+ .category-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding:2px 14px}
+ .category-bar::-webkit-scrollbar{display:none}
+ .category-bar button{flex:none}
  #ajdFeatured{margin-bottom:20px}
  #ajdFeatured .ajd-promo-card{grid-template-columns:1fr}
  #ajdFeatured .ajd-promo-art{padding:12px}
@@ -180,6 +192,7 @@ main.wrap{padding-top:8px}
 </style>
 <link rel="stylesheet" href="/ajd-customer.css?v=20261225-1">
 <script src="/ajd-customer.js?v=20261222-2"></script>
+<script src="/ajd-shop-groups.js?v=20270101-1"></script>
 <script src="/ajd-visit-counter.js?v=20261222-1" defer></script>
 <link rel="stylesheet" href="/ajd-updates.css?v=1"><script src="/ajd-updates.js?v=1" defer></script>
 </head><body class="ajd-public ajd-public-store">
@@ -189,7 +202,7 @@ main.wrap{padding-top:8px}
 <main class="wrap">
 <div class="intro"><h1 id="shopProducts">Shop devices &amp; accessories</h1>
 <p class="muted">Add items to your cart or request one directly. We’ll confirm availability before you pay.</p></div>
-<div class="filters"><div class="lookup"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" placeholder="Search by device, brand or model" aria-label="Search products"></div><select id="category" aria-label="Filter category"><option value="all">All categories</option></select><select id="brandFilter" aria-label="Filter by manufacturer"><option value="all">All brands</option></select></div><div class="summary"><p class="muted small" id="cloudStatus" role="status">Loading products from our store…</p><button id="resetFilters" hidden>Clear filters</button></div><div id="products" class="grid"></div></main>
+<div class="filters"><div class="lookup"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" placeholder="Search by device, brand or model" aria-label="Search products"></div><select id="deviceFilter" aria-label="Show products made for a device"><option value="all">Any device</option></select><select id="brandFilter" aria-label="Filter by manufacturer"><option value="all">All brands</option></select></div><div id="categoryBar" class="category-bar" role="group" aria-label="Shop by category" hidden></div><div class="summary"><p class="muted small" id="cloudStatus" role="status">Loading products from our store…</p><button id="resetFilters" hidden>Clear filters</button></div><div id="products" class="grid"></div></main>
 <footer>© <span id="year"></span> AJD's Wireless Repairs · <a href="tel:7869707779" data-shop-tel><span data-shop-phone>786-970-7779</span></a><span data-shop-email-container hidden> · <a href="#" data-shop-mailto><span data-shop-email></span></a></span></footer>
 
 <div class="overlay" id="installHelpOverlay" role="dialog" aria-modal="true" aria-labelledby="installHelpTitle">
@@ -337,20 +350,37 @@ const dollars=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}
 window.AJDStoreRequest=id=>{const product=products.find(p=>p.id===id);if(product)openRequest(product)};
 function safeImage(value){try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
 $('resetFilters').onclick=()=>{
-  $('search').value=''; $('category').value=$('brandFilter').value='all';
+  $('search').value=''; $('deviceFilter').value=$('brandFilter').value='all';category='all';
   render(); $('search').focus();
 };
-let inventoryReady=false;
-function render(){const query=$('search').value.trim().toLowerCase(),category=$('category').value,brand=$('brandFilter').value;const shown=products.filter(p=>(category==='all'||p.category===category)&&(brand==='all'||p.brand===brand)&&[p.title,p.description,p.condition,p.brand,p.model,p.category].some(v=>String(v||'').toLowerCase().includes(query)));const area=$('products');area.replaceChildren();
-$('resetFilters').hidden=!query && category==='all' && brand==='all';
+let inventoryReady=false,category='all';
+const groups=window.AJDShopGroups;
+function renderCategories(){
+  const bar=$('categoryBar'),used=groups.GROUPS.filter(([id])=>products.some(p=>p.group===id));
+  if(!used.some(([id])=>id===category))category='all';
+  bar.replaceChildren(...[['all','All'],...used].map(([id,name])=>{
+    const chip=document.createElement('button'),count=document.createElement('span');
+    chip.type='button';chip.dataset.category=id;chip.setAttribute('aria-pressed',String(id===category));
+    count.textContent=id==='all'?products.length:products.filter(p=>p.group===id).length;
+    chip.append(name,count);
+    chip.onclick=()=>{category=id;chip.scrollIntoView({block:'nearest',inline:'nearest'});render()};
+    return chip;
+  }));
+  bar.hidden=used.length<2;
+}
+function render(){const query=$('search').value.trim().toLowerCase(),device=$('deviceFilter').value,brand=$('brandFilter').value;const shown=products.filter(p=>(category==='all'||p.group===category)&&(device==='all'||p.madeFor.includes(device))&&(brand==='all'||p.brand===brand)&&[p.title,p.description,p.condition,p.brand,p.model,groups.label(p.group),...p.madeFor].some(v=>String(v||'').toLowerCase().includes(query)));const area=$('products');area.replaceChildren();
+$('resetFilters').hidden=!query && category==='all' && device==='all' && brand==='all';
+const order=groups.GROUPS.map(g=>g[0]);if(category==='all')shown.sort((a,b)=>order.indexOf(a.group)-order.indexOf(b.group));
 if(!inventoryReady)return;
+for(const chip of $('categoryBar').children)chip.setAttribute('aria-pressed',String(chip.dataset.category===category));
 $('cloudStatus').textContent=shown.length+' '+(shown.length===1?'product':'products');
-if(!shown.length){const msg=document.createElement('div');msg.className='empty';msg.textContent=products.length?'No products match your search.':'No products are currently listed. Please check back soon.';area.append(msg);return}for(const p of shown){const card=document.createElement('article');card.className='card';card.dataset.productId=p.id;card.append(window.AJDProductImages.gallery(p,{autoRotate:true,onPhotoClick:index=>window.AJDStoreDetails.open(p,index)}));card.addEventListener('click',event=>{if(!event.target.closest('button,a,input,select'))window.AJDStoreDetails.open(p,0,card.querySelector('.ajd-product-title'))});const body=document.createElement('div');body.className='cardbody';const badge=document.createElement('span');badge.className='status';const available=p.status==='available'&&Number(p.stock_quantity)>Number(p.reserved_quantity||0);badge.classList.toggle('sold',!available);badge.textContent=available?'Available':'Out of stock';const h=document.createElement('h3');const titleButton=document.createElement('button');titleButton.type='button';titleButton.className='ajd-product-title';titleButton.textContent=p.title;titleButton.onclick=()=>window.AJDStoreDetails.open(p);h.append(titleButton);const meta=document.createElement('div');meta.className='muted small';meta.textContent=[p.category,p.brand,p.condition].filter(Boolean).join(' · ');const price=document.createElement('div');price.className='price';price.textContent=dollars(p.price);const btn=document.createElement('button');btn.textContent=available?'Request item':'Currently Unavailable';btn.disabled=!available;btn.onclick=()=>openRequest(p);
+if(!shown.length){const msg=document.createElement('div');msg.className='empty';msg.textContent=products.length?'No products match your search.':'No products are currently listed. Please check back soon.';area.append(msg);return}let section='';for(const p of shown){if(category==='all'&&p.group!==section){section=p.group;const title=document.createElement('h2');title.className='group-title';title.textContent=groups.label(section);area.append(title)}const card=document.createElement('article');card.className='card';card.dataset.productId=p.id;card.append(window.AJDProductImages.gallery(p,{autoRotate:true,onPhotoClick:index=>window.AJDStoreDetails.open(p,index)}));card.addEventListener('click',event=>{if(!event.target.closest('button,a,input,select'))window.AJDStoreDetails.open(p,0,card.querySelector('.ajd-product-title'))});const body=document.createElement('div');body.className='cardbody';const badge=document.createElement('span');badge.className='status';const available=p.status==='available'&&Number(p.stock_quantity)>Number(p.reserved_quantity||0);badge.classList.toggle('sold',!available);badge.textContent=available?'Available':'Out of stock';const h=document.createElement('h3');const titleButton=document.createElement('button');titleButton.type='button';titleButton.className='ajd-product-title';titleButton.textContent=p.title;titleButton.onclick=()=>window.AJDStoreDetails.open(p);h.append(titleButton);const meta=document.createElement('div');meta.className='muted small';meta.textContent=[groups.label(p.group),p.brand,p.condition].filter(Boolean).join(' · ');const price=document.createElement('div');price.className='price';price.textContent=dollars(p.price);const btn=document.createElement('button');btn.textContent=available?'Request item':'Currently Unavailable';btn.disabled=!available;btn.onclick=()=>openRequest(p);
 const addToCart=document.createElement('button');addToCart.type='button';addToCart.className='ajd-store-add-cart';addToCart.textContent=available?'Add to cart':'Unavailable';addToCart.disabled=!available;addToCart.addEventListener('click',()=>window.AJDStoreCart?.add(p.id));
 const actions=document.createElement('div');actions.className='ajd-store-card-actions';if(available)actions.append(addToCart,btn);
 const details=document.createElement('button');details.type='button';details.className='ajd-product-details-button';details.textContent='View Details';details.onclick=()=>window.AJDStoreDetails.open(p);body.append(badge,h,meta,price);if(available)body.append(actions);body.append(details);card.append(body);area.append(card)}}
-async function load(){if(!client){$('cloudStatus').textContent='Store connection is unavailable.';render();return}const {data,error}=await client.from('store_items').select('id,title,description,category,brand,model,condition,price,image_url,image_urls,stock_quantity,reserved_quantity,status').neq('status','hidden').order('created_at',{ascending:false});if(error){$('cloudStatus').textContent='Unable to load store inventory: '+error.message;render();return}products=data||[];const categories=[...new Set(products.map(p=>p.category).filter(Boolean))].sort();const brands=[...new Set(products.map(p=>p.brand).filter(Boolean))].sort();
-for(const [id,list,label] of [['category',categories,'All categories'],['brandFilter',brands,'All brands']]){const picker=$(id);const selected=picker.value;picker.replaceChildren();const all=document.createElement('option');all.value='all';all.textContent=label;picker.append(all);for(const name of list){const option=document.createElement('option');option.value=name;option.textContent=name;picker.append(option)}if(list.includes(selected))picker.value=selected;}
+async function load(){if(!client){$('cloudStatus').textContent='Store connection is unavailable.';render();return}const {data,error}=await client.from('store_items').select('id,title,description,category,brand,model,condition,price,image_url,image_urls,stock_quantity,reserved_quantity,status').neq('status','hidden').order('created_at',{ascending:false});if(error){$('cloudStatus').textContent='Unable to load store inventory: '+error.message;render();return}products=(data||[]).map(p=>({...p,group:groups.typeOf(p),madeFor:groups.madeFor(p)}));const devices=[...new Set(products.flatMap(p=>p.madeFor))].sort(groups.byModel);const brands=[...new Set(products.map(p=>p.brand).filter(Boolean))].sort();
+for(const [id,list,label] of [['deviceFilter',devices,'Any device'],['brandFilter',brands,'All brands']]){const picker=$(id);const selected=picker.value;picker.replaceChildren();const all=document.createElement('option');all.value='all';all.textContent=label;picker.append(all);for(const name of list){const option=document.createElement('option');option.value=name;option.textContent=name;picker.append(option)}if(list.includes(selected))picker.value=selected;}
+renderCategories();
 inventoryReady=true;render();window.AJDStoreCart?.refresh()}
 function openRequest(p){
  $('orderForm').reset();
@@ -366,7 +396,7 @@ function openRequest(p){
  $('customerName').focus({preventScroll:true});
 }
 function closeRequest(){$('overlay').classList.remove('open')}
-$('close').onclick=closeRequest;$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closeRequest()});$('search').oninput=render;$('category').onchange=render;$('brandFilter').onchange=render;
+$('close').onclick=closeRequest;$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closeRequest()});$('search').oninput=render;$('deviceFilter').onchange=render;$('brandFilter').onchange=render;
 function showPurchaseMessage(text,isError){
  const box=$('formStatus');box.textContent=text;
  box.className='purchase-form-status small '+(isError?'is-error':'is-success');
