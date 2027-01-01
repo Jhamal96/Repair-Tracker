@@ -11,13 +11,15 @@
 <link rel="stylesheet" href="/ajd-admin-menu.css?v=20261025-header1">
 <link rel="stylesheet" href="/ajd-premium-admin.css">
 <link rel="stylesheet" href="/ajd-inventory.css?v=20261106-featuretoggle1">
+<link rel="stylesheet" href="/ajd-store-import.css?v=import1">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="/ajd-admin-menu.js?v=updates1" defer></script>
 <script src="/ajd-product-images.js?v=20261026-photos1" defer></script>
 <script src="/ajd-inventory-image-enhance.js?v=20261106-enhance1" defer></script>
 <script src="/ajd-carousel-settings.js?v=20261106-speed1" defer></script>
-<script src="/ajd-inventory.js?v=20261106-featuretoggle1" defer></script>
-<link rel="stylesheet" href="/ajd-logo.css?v=20261026-home1"><script src="/ajd-pricing.js?v=20261026-1" defer></script>
+<script src="/ajd-store-import.js?v=import1" defer></script>
+<script src="/ajd-inventory.js?v=import1" defer></script>
+<link rel="stylesheet" href="/ajd-logo.css?v=20261026-home1"><script src="/ajd-pricing.js?v=import1" defer></script>
 <!-- AJD opening animation: decorative and never blocks the page. -->
 <style>
 :root{--ajd-open-bg:#f1f7fa;--ajd-open-glow:#cde6ef;--ajd-open-accent:#287e9a;--ajd-open-ink:#173648;}
@@ -95,6 +97,7 @@ html.ajd-opening-enabled .ajd-opening{position:fixed;inset:0;z-index:2147483647;
     <h1 id="invPageTitle">Parts &amp; inventory</h1>
     <div class="inv-hero-buttons">
      <button type="button" id="heroNewButton"><span aria-hidden="true">＋</span> Add Inventory Item</button>
+     <button type="button" class="secondary" id="importOpen" aria-expanded="false" aria-controls="importPanel">Import from a link</button>
      <a class="inv-hero-secondary" href="/store" target="_blank" rel="noopener noreferrer">↗ View Customer Store</a>
     </div>
    </div>
@@ -124,6 +127,30 @@ html.ajd-opening-enabled .ajd-opening{position:fixed;inset:0;z-index:2147483647;
     <label><span class="inv-sr-only">Filter category</span><select id="typeFilter"><option value="all">All Categories</option><option>Part</option><option>Accessory</option><option>Tool</option><option>Supply</option><option>Other</option></select></label>
     <label><span class="inv-sr-only">Filter stock and storefront status</span><select id="statusFilter"><option value="active">Active Inventory</option><option value="low">Low Stock</option><option value="out">Out of Stock</option><option value="live">On Storefront</option><option value="hidden">Storefront Hidden</option><option value="unpublished">Not Published</option><option value="archived">Archived</option><option value="all">All Records</option></select></label>
     <label><span class="inv-sr-only">Sort inventory</span><select id="sortFilter"><option value="updated">Recently Updated</option><option value="name">Name A–Z</option><option value="quantity-low">Lowest Stock</option><option value="quantity-high">Highest Stock</option><option value="value">Highest Inventory Value</option></select></label>
+   </div>
+  </section>
+
+  <section id="importPanel" class="panel imp" hidden aria-labelledby="importTitle">
+   <div class="imp-head"><h2 id="importTitle">Import from a link</h2><button type="button" class="secondary" id="importClose">Close</button></div>
+   <form id="importForm" class="imp-find">
+    <label for="importUrl">Link to a store page</label>
+    <div><input id="importUrl" type="text" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="2000" placeholder="supplier.com/screens" aria-describedby="importHint" required><button type="submit" id="importFind">Find items</button></div>
+    <p id="importHint">Use a category page or a single item. Nothing is added until you choose it.</p>
+   </form>
+   <p id="importStatus" class="imp-status" role="status" aria-live="polite" hidden></p>
+   <div id="importResults" hidden>
+    <div class="imp-settings">
+     <label>Category<select id="importType"><option value="Accessory">Accessory</option><option value="Part">Repair part</option><option value="Tool">Tool</option><option value="Supply">Supply</option><option value="Other">Other</option></select></label>
+     <label>Condition<select id="importCondition"></select></label>
+     <label>Markup %<input id="importMarkup" type="number" inputmode="decimal" min="0" max="10000" step="1"></label>
+     <label>In stock, each<input id="importQuantity" type="number" inputmode="numeric" min="0" max="1000000" step="1" value="1"></label>
+    </div>
+    <p class="imp-note">Your price is their price plus the markup, and you can change it on any item. Their price is saved as your private cost. Items with 0 in stock show as out of stock.</p>
+    <label class="imp-check"><input type="checkbox" id="importPublish" checked><span>Show in the customer store right away</span></label>
+    <div class="imp-tools"><input id="importSearch" type="search" placeholder="Search these items" aria-label="Search these items"><button type="button" class="secondary" id="importAll">Select all</button></div>
+    <ul id="importList" class="imp-list"></ul>
+    <button type="button" class="secondary" id="importMore" hidden>Load the next page</button>
+    <div class="imp-bar"><button type="button" id="importAdd" disabled>Choose items to add</button></div>
    </div>
   </section>
 

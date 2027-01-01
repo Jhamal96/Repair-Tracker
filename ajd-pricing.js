@@ -3,6 +3,7 @@
 const KEY='ajd_pricing_presets_v1';
 const defaults={Part:40,Accessory:100,Tool:30,Supply:50,Other:40,'Phone Case':100,'Screen Protector':200,'Charging Cable':75,'Wall Charger':60,'Replacement Screen':40,'Refurbished Phone':20,'Laptop / Tablet':15};
 function rules(){try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return {...defaults}}}
+window.AJDPricing={rules};
 function save(o){try{localStorage.setItem(KEY,JSON.stringify(o));return true}catch{return false}}
 const round=n=>Math.round((Number(n)||0)*100)/100;
 const fmt=n=>round(n).toFixed(2);
