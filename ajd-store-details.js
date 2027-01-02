@@ -59,7 +59,7 @@ function open(product,initialIndex=0,trigger=document.activeElement){
  $('ajdProductAvailability').textContent=available?'Available · '+quantity+' in stock':'Currently out of stock';
  $('ajdProductAvailability').classList.toggle('is-unavailable',!available);
  const facts=$('ajdProductFacts');facts.replaceChildren();
- for(const [label,value] of [['Category',current.category],['Brand',current.brand],['Model',current.model],['Series',current.device_family],['Capacity',current.capacity],['Color',current.color],['Condition',current.condition]]){
+ for(const [label,value] of [['Category',window.AJDShopGroups?.label(current.group)||current.category],['Brand',current.brand],['Model',current.model],['Series',current.device_family],['Capacity',current.capacity],['Color',current.color],['Condition',current.condition]]){
   if(String(value||'').trim())facts.append(node('dt',label),node('dd',value));
  }
  $('ajdProductDescription').textContent=current.description||'Contact the shop for more information about this item.';
